@@ -1,0 +1,13 @@
+{
+  "root": true,
+  "title": "Astros DCA",
+  "description": "NAVI Astros DCA SDK",
+  "pages": [
+    "index",
+    "create-order",
+    "query-orders",
+    "cancel-order",
+    "simulate",
+    "[Api Reference](/typedoc/modules/_naviprotocol_astros-dca-sdk.html)"
+  ]
+}
