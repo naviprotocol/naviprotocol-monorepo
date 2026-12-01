@@ -50,7 +50,7 @@ const coins = {
 }
 
 describe('swap test', () => {
-  it('targets the Cetus v17 integrate package', async () => {
+  it('targets the Cetus v18 integrate package', async () => {
     const txb = createTransaction(coins.sui.holder)
     const amount = txb.pure.u64(1)
 
@@ -61,7 +61,7 @@ describe('swap test', () => {
 
     expect(txb.getData().commands.at(-1)).toMatchObject({
       MoveCall: {
-        package: '0x9ee0534b703b14457aee7698ea3a07a5080f954ed2b7e9910fbb7a55506824fa',
+        package: '0x664e941873ab88f2564ee7a4b1367d4bea554d0a6a6a7328142c02b5fc82fc78',
         module: 'router',
         function: 'swap'
       }

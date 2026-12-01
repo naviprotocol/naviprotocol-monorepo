@@ -1,0 +1,55 @@
+{
+ "sender": "0x60dd01bc037e2c1ea2aaf02187701f9f4453ba323338d2f2f521957065b0984d",
+ "rows": [
+  {
+   "case": "SUI->stSUI->SUI 10 SUI",
+   "sdkOk": true,
+   "refOk": true,
+   "received": "9998999999",
+   "reference": "9998999999",
+   "sameState": true,
+   "result": "pass",
+   "attempts": 1
+  },
+  {
+   "case": "SUI->stSUI 500 SUI",
+   "sdkOk": true,
+   "refOk": true,
+   "received": "480089803247",
+   "reference": "480089803247",
+   "sameState": true,
+   "result": "pass",
+   "attempts": 1
+  },
+  {
+   "case": "SUI->afSUI->SUI 20 SUI",
+   "sdkOk": true,
+   "refOk": true,
+   "received": "19818092539",
+   "reference": "19818092539",
+   "sameState": true,
+   "result": "pass",
+   "attempts": 1
+  },
+  {
+   "case": "SUI->afSUI 500 SUI",
+   "sdkOk": true,
+   "refOk": true,
+   "received": "463980243713",
+   "reference": "463980243713",
+   "sameState": true,
+   "result": "pass",
+   "attempts": 1
+  },
+  {
+   "case": "WAL->haWAL 50734 WAL",
+   "sdkOk": true,
+   "refOk": true,
+   "received": "50578120113581",
+   "reference": "50578120113581",
+   "sameState": true,
+   "result": "pass",
+   "attempts": 1
+  }
+ ]
+}

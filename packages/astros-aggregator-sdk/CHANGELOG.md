@@ -1,5 +1,20 @@
 # @naviprotocol/astros-aggregator-sdk
 
+## 2.0.11
+
+### Patch Changes
+
+- Cetus swaps call integrate v18 (`0x664e9418…`, links CLMM v16 and move-stl v6) instead of v17.
+  Cetus raises the CLMM GlobalConfig package version from 15 to 16 before 2026-12-11; from then on
+  v17 (CLMM v15) aborts with code 10. v18 takes the same `router::swap` arguments and returns the
+  same amounts as v17 while the GlobalConfig is still at 15.
+- Cetus DLMM calls package v11 (`0xd556a257…`). The `Versioned` object moved to 11 on 2026-11-27,
+  so v10 (2.0.10 and `2.0.10-preview.20261125.bcf5b22`) aborts. The backend returns cetusDlmm
+  routes only to `find_routes` version 21 and above.
+- Bump the `find_routes` client version from 20 to 21 for backend capability gating.
+- 2.0.10 was never published as a release (only `2.0.10-preview.20261125.bcf5b22`); 2.0.11 is the
+  first release with the 2.0.10 changes below.
+
 ## 2.0.10
 
 ### Patch Changes

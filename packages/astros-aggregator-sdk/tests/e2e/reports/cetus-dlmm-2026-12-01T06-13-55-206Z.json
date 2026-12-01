@@ -1,0 +1,156 @@
+{
+  "sender": "0x60dd01bc037e2c1ea2aaf02187701f9f4453ba323338d2f2f521957065b0984d",
+  "receiver": "0x000000000000000000000000000000000000000000000000000000000000beef",
+  "package": "0xd556a2571807fd67c1ad2aacd8f599db71da558edaef992caa64de96f5ce3cb5",
+  "failed": 0,
+  "rawFile": "tests/e2e/reports/cetus-dlmm-2026-12-01T06-13-55-206Z.raw.json",
+  "rows": [
+    {
+      "case": "SUI->USDC 5 SUI",
+      "from": "0x2::sui::SUI",
+      "target": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "a2b": false,
+      "pathAmounts": [
+        "5000000000"
+      ],
+      "sdkOk": true,
+      "sdkError": null,
+      "poolVersion": "1119239408",
+      "nowMs": "1796105627032",
+      "received": "3375008",
+      "swapEvents": [
+        {
+          "partner": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "ref_fee": "0",
+          "amount_in": "5000000000",
+          "amount_out": "3375008"
+        }
+      ],
+      "tightSlippageOk": true,
+      "tightSameState": true,
+      "tightReceived": "3375008",
+      "result": "pass",
+      "rawPoolVersion": "1119239408",
+      "rawGroups": 67
+    },
+    {
+      "case": "SUI->USDC 3000 SUI",
+      "from": "0x2::sui::SUI",
+      "target": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "a2b": false,
+      "pathAmounts": [
+        "3000000000000"
+      ],
+      "sdkOk": true,
+      "sdkError": null,
+      "poolVersion": "1119239408",
+      "nowMs": "1796105628940",
+      "received": "2024715171",
+      "swapEvents": [
+        {
+          "partner": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "ref_fee": "0",
+          "amount_in": "3000000000000",
+          "amount_out": "2024715171"
+        }
+      ],
+      "tightSlippageOk": true,
+      "tightSameState": true,
+      "tightReceived": "2024715171",
+      "result": "pass",
+      "rawPoolVersion": "1119239408",
+      "rawGroups": 67
+    },
+    {
+      "case": "USDC->SUI 50 USDC",
+      "from": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "target": "0x2::sui::SUI",
+      "a2b": true,
+      "pathAmounts": [
+        "50000000"
+      ],
+      "sdkOk": true,
+      "sdkError": null,
+      "poolVersion": "1119239408",
+      "nowMs": "1796105631182",
+      "received": "73115866426",
+      "swapEvents": [
+        {
+          "partner": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "ref_fee": "0",
+          "amount_in": "50000000",
+          "amount_out": "73115866426"
+        }
+      ],
+      "tightSlippageOk": true,
+      "tightSameState": true,
+      "tightReceived": "73115866426",
+      "result": "pass",
+      "rawPoolVersion": "1119239408",
+      "rawGroups": 67
+    },
+    {
+      "case": "USDC->SUI 20000 USDC",
+      "from": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "target": "0x2::sui::SUI",
+      "a2b": true,
+      "pathAmounts": [
+        "20000000000"
+      ],
+      "sdkOk": true,
+      "sdkError": null,
+      "poolVersion": "1119239408",
+      "nowMs": "1796105632638",
+      "received": "29246346570772",
+      "swapEvents": [
+        {
+          "partner": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "ref_fee": "0",
+          "amount_in": "20000000000",
+          "amount_out": "29246346570772"
+        }
+      ],
+      "tightSlippageOk": true,
+      "tightSameState": true,
+      "tightReceived": "29246346570772",
+      "result": "pass",
+      "rawPoolVersion": "1119239408",
+      "rawGroups": 67
+    },
+    {
+      "case": "SUI->USDC 2 paths 300+700 SUI",
+      "from": "0x2::sui::SUI",
+      "target": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "a2b": false,
+      "pathAmounts": [
+        "300000000000",
+        "700000000000"
+      ],
+      "sdkOk": true,
+      "sdkError": null,
+      "poolVersion": "1119239408",
+      "nowMs": "1796105634153",
+      "received": "674998523",
+      "swapEvents": [
+        {
+          "partner": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "ref_fee": "0",
+          "amount_in": "300000000000",
+          "amount_out": "202499568"
+        },
+        {
+          "partner": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "ref_fee": "0",
+          "amount_in": "700000000000",
+          "amount_out": "472498955"
+        }
+      ],
+      "tightSlippageOk": true,
+      "tightSameState": true,
+      "tightReceived": "674998523",
+      "result": "pass",
+      "rawPoolVersion": "1119239408",
+      "rawGroups": 67
+    }
+  ]
+}
