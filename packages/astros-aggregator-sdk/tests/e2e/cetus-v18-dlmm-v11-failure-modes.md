@@ -1,6 +1,6 @@
 # Cetus integrate v18 + DLMM v11（失败清单）
 
-ENG-5208。2.0.10 正式版：Cetus CLMM 走 integrate v18（链接 CLMM v16 / move-stl v6），Cetus DLMM 走 v11；`find_routes` 的 version 从 20 提到 21。
+ENG-5208。2.0.11：Cetus CLMM 走 integrate v18（链接 CLMM v16 / move-stl v6），Cetus DLMM 走 v11；`find_routes` 的 version 从 20 提到 21。
 
 ## 背景（2026-12-01 链上核对，checkpoint 351102549）
 
@@ -28,5 +28,5 @@ ENG-5208。2.0.10 正式版：Cetus CLMM 走 integrate v18（链接 CLMM v16 / m
 | S10 | preview 客户端（version 20、DLMM v10）拿到 DLMM 路线 | 每笔 abort | 后端 cetusDlmm 门槛提到 21；引擎在 Versioned ≠ 10 时本来也拒绝 cetusDlmm | 后端代码审查 + Stage |
 | S11 | CLMM v16 每次 swap 多读子对象（pending 检查、BitmapState 检查、末 tick 邻居） | 后端按 v15 计数会少算，大单子对象超限 abort | 后端引擎执行版本改为 16（只多不少，对 v17 老客户端也安全） | 后端 `tests/e2e/children/cetus-v16-legacy.ts` 7/7 |
 | S12 | CLMM v16 下池子有 `pending_add_liquidity` 或已迁移到 bitmap | abort 35 / 13 | 后端引擎拒绝这些池子（#823） | 后端代码审查 |
-| S13 | 2.0.9 / preview 老客户端仍走 v17 | GlobalConfig 提到 16 后所有 Cetus 路线 abort 10 | 前端尽快换 2.0.10 正式版；后端按 GlobalConfig 隔离老客户端由二期升级哨兵负责 | 不在本次范围 |
+| S13 | 2.0.9 / preview 老客户端仍走 v17 | GlobalConfig 提到 16 后所有 Cetus 路线 abort 10 | 前端尽快换 2.0.11；后端按 GlobalConfig 隔离老客户端由二期升级哨兵负责 | 不在本次范围 |
 | R1 | 回退 | — | 前端回退到 2.0.9（不受 DLMM / Aftermath 影响，Cetus 在 12-11 强制前可用） | — |

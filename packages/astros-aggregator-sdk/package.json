@@ -1,6 +1,6 @@
 {
   "name": "@naviprotocol/astros-aggregator-sdk",
-  "version": "2.0.10",
+  "version": "2.0.11",
   "description": "NAVI Astros Aggregator SDK",
   "license": "MIT",
   "type": "module",
