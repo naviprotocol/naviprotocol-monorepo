@@ -1,0 +1,163 @@
+{
+ "source": "engine-quotes-2026-12-01T07-00-22-395Z.json",
+ "cp": 351111436,
+ "sender": "0x60dd01bc037e2c1ea2aaf02187701f9f4453ba323338d2f2f521957065b0984d",
+ "rows": [
+  {
+   "pair": "SUI>USDC",
+   "usd": 1000,
+   "providers": [
+    "alphafi",
+    "bluefin",
+    "cetus",
+    "momentum"
+   ],
+   "routes": 5,
+   "hops": 6,
+   "quoted": "997550121",
+   "received": "997504571",
+   "receivedVsQuoteBp": -0.45,
+   "ok": true,
+   "error": null
+  },
+  {
+   "pair": "SUI>USDC",
+   "usd": 20000,
+   "providers": [
+    "cetus",
+    "deepbook",
+    "bluefin",
+    "momentum"
+   ],
+   "routes": 5,
+   "hops": 5,
+   "quoted": "19941451386",
+   "received": "19948079116",
+   "receivedVsQuoteBp": 3.32,
+   "ok": true,
+   "error": null
+  },
+  {
+   "pair": "USDC>SUI",
+   "usd": 1000,
+   "providers": [
+    "deepbook"
+   ],
+   "routes": 1,
+   "hops": 1,
+   "quoted": "1477400000000",
+   "received": "1476800000000",
+   "receivedVsQuoteBp": -4.06,
+   "ok": true,
+   "error": null
+  },
+  {
+   "pair": "USDC>SUI",
+   "usd": 20000,
+   "providers": [
+    "deepbook"
+   ],
+   "routes": 1,
+   "hops": 1,
+   "quoted": "29538300000000",
+   "received": "29524500000000",
+   "receivedVsQuoteBp": -4.67,
+   "ok": true,
+   "error": null
+  },
+  {
+   "pair": "USDC>AUSD",
+   "usd": 1000,
+   "providers": [
+    "cetus",
+    "aftermath",
+    "afSui",
+    "bluefin",
+    "alphafi",
+    "deepbook"
+   ],
+   "routes": 4,
+   "hops": 12,
+   "quoted": "675420543",
+   "received": "674942335",
+   "receivedVsQuoteBp": -7.08,
+   "ok": true,
+   "error": null
+  },
+  {
+   "pair": "USDC>AUSD",
+   "usd": 20000,
+   "providers": [
+    "deepbook",
+    "afSui",
+    "aftermath",
+    "bluefin"
+   ],
+   "routes": 2,
+   "hops": 5,
+   "quoted": "3051471371",
+   "received": "3050867845",
+   "receivedVsQuoteBp": -1.97,
+   "ok": true,
+   "error": null
+  },
+  {
+   "pair": "SUI>AFSUI",
+   "usd": 1000,
+   "providers": [
+    "cetus",
+    "afSui"
+   ],
+   "routes": 2,
+   "hops": 2,
+   "quoted": "1372742100534",
+   "received": "1372740274853",
+   "receivedVsQuoteBp": -0.01,
+   "ok": true,
+   "error": null
+  },
+  {
+   "pair": "SUI>AFSUI",
+   "usd": 20000,
+   "providers": [
+    "afSui"
+   ],
+   "routes": 1,
+   "hops": 1,
+   "quoted": "27454452290765",
+   "received": "27454452290765",
+   "receivedVsQuoteBp": 0,
+   "ok": true,
+   "error": null
+  },
+  {
+   "pair": "SUI>STSUI",
+   "usd": 1000,
+   "providers": [
+    "alphafi"
+   ],
+   "routes": 1,
+   "hops": 1,
+   "quoted": "1420383928735",
+   "received": "1420383835789",
+   "receivedVsQuoteBp": 0,
+   "ok": true,
+   "error": null
+  },
+  {
+   "pair": "SUI>STSUI",
+   "usd": 20000,
+   "providers": [
+    "alphafi"
+   ],
+   "routes": 1,
+   "hops": 1,
+   "quoted": "28407678574721",
+   "received": "28407676715798",
+   "receivedVsQuoteBp": 0,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "failed": 0
+}
