@@ -1,0 +1,111 @@
+{
+  "mode": "synthetic",
+  "grpc": "fullnode.mainnet.sui.io",
+  "sender": "0x60dd01bc037e2c1ea2aaf02187701f9f4453ba323338d2f2f521957065b0984d",
+  "aftermathPackageId": "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7",
+  "failed": 0,
+  "rows": [
+    {
+      "case": "SUI->afSUI 10 SUI",
+      "routes": 1,
+      "hops": 1,
+      "nonAftermath": 0,
+      "quoteOut": "9276044694",
+      "sdkOk": true,
+      "calledPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "received": "9276044694",
+      "receivedMinusQuote": "0",
+      "referenceOut": "9276044694",
+      "sameState": true,
+      "result": "pass",
+      "attempts": 1
+    },
+    {
+      "case": "SUI->USDC 100 SUI",
+      "routes": 1,
+      "hops": 1,
+      "nonAftermath": 0,
+      "quoteOut": "67402543",
+      "sdkOk": true,
+      "calledPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "received": "67402543",
+      "receivedMinusQuote": "0",
+      "referenceOut": "67402543",
+      "sameState": true,
+      "result": "pass",
+      "attempts": 1
+    },
+    {
+      "case": "USDC->SUI 50 USDC",
+      "routes": 1,
+      "hops": 1,
+      "nonAftermath": 0,
+      "quoteOut": "73384742299",
+      "sdkOk": true,
+      "calledPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "received": "73384742299",
+      "receivedMinusQuote": "0",
+      "referenceOut": "73384742299",
+      "sameState": true,
+      "result": "pass",
+      "attempts": 1
+    },
+    {
+      "case": "SUI->haSUI 8-coin",
+      "routes": 1,
+      "hops": 1,
+      "nonAftermath": 0,
+      "quoteOut": "4575956130",
+      "sdkOk": true,
+      "calledPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "received": "4575956130",
+      "receivedMinusQuote": "0",
+      "referenceOut": "4575956130",
+      "sameState": true,
+      "result": "pass",
+      "attempts": 1
+    },
+    {
+      "case": "SUI->USDC stable 3-coin",
+      "routes": 1,
+      "hops": 1,
+      "nonAftermath": 0,
+      "quoteOut": "6481",
+      "sdkOk": true,
+      "calledPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "received": "6481",
+      "receivedMinusQuote": "0",
+      "referenceOut": "6481",
+      "sameState": true,
+      "result": "pass",
+      "attempts": 1
+    },
+    {
+      "case": "SUI->afSUI->SUI 2 hops",
+      "routes": 1,
+      "hops": 2,
+      "nonAftermath": 0,
+      "quoteOut": "19629873942",
+      "sdkOk": true,
+      "calledPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "received": "19629873942",
+      "receivedMinusQuote": "0",
+      "referenceOut": "19629873942",
+      "sameState": true,
+      "result": "pass",
+      "attempts": 1
+    }
+  ]
+}

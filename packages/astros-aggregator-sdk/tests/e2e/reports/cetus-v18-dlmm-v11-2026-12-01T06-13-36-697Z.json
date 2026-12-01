@@ -1,0 +1,134 @@
+{
+ "sender": "0x60dd01bc037e2c1ea2aaf02187701f9f4453ba323338d2f2f521957065b0984d",
+ "cetusType": "0x1eabed72c53feb3805120a081dc15963c204dc8d091542592abaf7a35689b2fb::pool::Pool<0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC,0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI>",
+ "dlmmType": "0x5664f9d3fd82c84023870cfbda8ea84e14c8dd56ce557ad2116e0668581a682b::pool::Pool<0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC,0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI>",
+ "a": [
+  {
+   "case": "SUI->USDC 5 SUI",
+   "attempt": 1,
+   "v18": {
+    "ok": true,
+    "error": null,
+    "versions": {
+     "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105": "1119257795"
+    },
+    "received": "3378835"
+   },
+   "v17": {
+    "ok": true,
+    "error": null,
+    "versions": {
+     "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105": "1119257795"
+    },
+    "received": "3378835"
+   },
+   "samePoolVersion": true,
+   "pass": true
+  },
+  {
+   "case": "SUI->USDC 3000 SUI",
+   "attempt": 1,
+   "v18": {
+    "ok": true,
+    "error": null,
+    "versions": {
+     "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105": "1119257795"
+    },
+    "received": "2027292309"
+   },
+   "v17": {
+    "ok": true,
+    "error": null,
+    "versions": {
+     "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105": "1119257795"
+    },
+    "received": "2027292309"
+   },
+   "samePoolVersion": true,
+   "pass": true
+  },
+  {
+   "case": "SUI->USDC 100000 SUI",
+   "attempt": 1,
+   "v18": {
+    "ok": true,
+    "error": null,
+    "versions": {
+     "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105": "1119257795"
+    },
+    "received": "67566915266"
+   },
+   "v17": {
+    "ok": true,
+    "error": null,
+    "versions": {
+     "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105": "1119257795"
+    },
+    "received": "67566915266"
+   },
+   "samePoolVersion": true,
+   "pass": true
+  }
+ ],
+ "b": {
+  "case": "SUI->USDC 5 SUI",
+  "v10": {
+   "ok": false,
+   "error": "{\"$kind\":\"MoveAbort\",\"message\":\"MoveAbort in 6th command, 'EVersionDeprecated': Version deprecated, in '0x6b989f9b05bd11a00f1c7779443d66802c5e71631f59e87be5d2a616991f151e::versioned::check_version' (line 124)\",\"command\":5,\"MoveAbort\":{\"abortCode\":\"13906834706919391234\",\"location\":{\"package\":\"0x6b989f9b05bd11a00f1c7779443d66802c5e71631f59e87be5d2a616991f151e\",\"module\":\"versioned\",\"function\":1,\"instruction\":8,\"functionName\":\"check_version\"},\"cleverError\":{\"lineNumber\":124,\"constantName\":\"EVersionD",
+   "versions": {
+    "0x64e590b0e4d4f7dfc7ae9fae8e9983cd80ad83b658d8499bf550a9d4f6667076": "1119239408"
+   },
+   "received": "0"
+  },
+  "v11": {
+   "ok": true,
+   "error": null,
+   "versions": {
+    "0x64e590b0e4d4f7dfc7ae9fae8e9983cd80ad83b658d8499bf550a9d4f6667076": "1119239408"
+   },
+   "received": "3375008"
+  },
+  "pass": true
+ },
+ "c": {
+  "case": "SUI->USDC 200 via Cetus CLMM + 50 via DLMM",
+  "ok": true,
+  "error": null,
+  "versions": {
+   "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105": "1119257795",
+   "0x64e590b0e4d4f7dfc7ae9fae8e9983cd80ad83b658d8499bf550a9d4f6667076": "1119239408"
+  },
+  "received": "168903309",
+  "pass": true
+ },
+ "d": {
+  "cetusDeps": [
+   "0x11ea791d82b5742cc8cab0bf7946035c97d9001d7c3803a93f119753da66f526",
+   "0x1eabed72c53feb3805120a081dc15963c204dc8d091542592abaf7a35689b2fb",
+   "0x714a63a0dba6da4f017b42d5d0fb78867f18bcde904868e51d951a5a6f5b7f57",
+   "0xbe21a06129308e0495431d12286127897aff07a8ade3970495a4404d97f9eaaa"
+  ],
+  "sharers": [
+   {
+    "address": "0xd075338d105482f1527cbfd363d6413558f184dec36d9138a70261e87f486e9c",
+    "shared": [
+     "0x714a63a0dba6da4f017b42d5d0fb78867f18bcde904868e51d951a5a6f5b7f57"
+    ]
+   }
+  ],
+  "untested": [],
+  "mixed": {
+   "case": "SUI->USDC 150 Cetus CLMM + 100 Bluefin + 50 DLMM",
+   "ok": true,
+   "error": null,
+   "versions": {
+    "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105": "1119258125",
+    "0x15dbcac854b1fc68fc9467dbd9ab34270447aabd8cc0e04a5864d95ccb86b74a": "1119258125",
+    "0x64e590b0e4d4f7dfc7ae9fae8e9983cd80ad83b658d8499bf550a9d4f6667076": "1119239408"
+   },
+   "received": "202742167"
+  },
+  "pass": true
+ },
+ "pass": true
+}

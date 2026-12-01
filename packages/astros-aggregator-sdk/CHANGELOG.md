@@ -6,13 +6,18 @@
 
 - Aftermath swaps call amm v5 (`0x93056cd8…`) `swap::swap_exact_in` instead of v2. Since
   2026-11-13 the Aftermath PoolRegistry is at protocol version 4; v2 requires exactly 2 and
-  aborts with code 40, v4 accepts at most 3. The v5 entry keeps the same arguments. Bump the
-  `find_routes` client version from 18 to 20 for backend capability gating.
-- New swap sources, gated on the backend at `find_routes` version 19 (this release sends 20, so
-  it receives them): Cetus DLMM (`Dex.CETUS_DLMM`), alphafi stSUI, haWAL, afSUI and FlowX AMM v2
-  (`Dex.FLOWX_AMM`). Cetus DLMM calls package v10, which must match the on-chain `Versioned`
-  object; if Cetus bumps it, the backend stops returning cetusDlmm routes until the SDK and the
-  backend are both updated.
+  aborts with code 40, v4 accepts at most 3. The v5 entry keeps the same arguments.
+- New swap sources, gated on the backend at `find_routes` version 19: Cetus DLMM
+  (`Dex.CETUS_DLMM`), alphafi stSUI, haWAL, afSUI and FlowX AMM v2 (`Dex.FLOWX_AMM`).
+- Cetus swaps call integrate v18 (`0x664e9418…`, links CLMM v16 and move-stl v6) instead of v17.
+  Cetus raises the CLMM GlobalConfig package version from 15 to 16 before 2026-12-11; from then on
+  v17 (CLMM v15) aborts with code 10. v18 takes the same `router::swap` arguments and returns the
+  same amounts as v17 while the GlobalConfig is still at 15.
+- Cetus DLMM calls package v11 (`0xd556a257…`). The `Versioned` object moved to 11 on 2026-11-27,
+  so v10 (used by `2.0.10-preview.20261125.bcf5b22`) aborts. The backend returns cetusDlmm routes
+  only to `find_routes` version 21 and above.
+- `find_routes` client version: 18 -> 21 (20 for Aftermath v5, 21 for Cetus integrate v18 / DLMM
+  v11).
 - `buildSwapWithoutServiceFee` now throws `Unsupported provider: <name>` for a route hop it cannot
   build, instead of skipping the hop and failing later in `mergeCoins` with a type mismatch.
 

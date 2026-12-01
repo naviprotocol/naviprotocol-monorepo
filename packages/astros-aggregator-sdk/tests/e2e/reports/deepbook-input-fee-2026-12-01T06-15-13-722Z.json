@@ -1,0 +1,104 @@
+{
+ "agApi": "https://open-aggregator-api.naviprotocol.io",
+ "sender": "0x60dd01bc037e2c1ea2aaf02187701f9f4453ba323338d2f2f521957065b0984d",
+ "receiver": "0x000000000000000000000000000000000000000000000000000000000000beef",
+ "time": "2026-12-01T06-15-13-722Z",
+ "rows": [
+  {
+   "case": "SUI->USDC 20 SUI",
+   "routes": 1,
+   "hops": 2,
+   "quoteOut": "13501950",
+   "sdkOk": true,
+   "touchesDeepPool": false,
+   "received": "13501950",
+   "referenceOut": "13501950",
+   "sameState": true,
+   "result": "pass"
+  },
+  {
+   "case": "SUI->USDC 3000 SUI",
+   "routes": 1,
+   "hops": 1,
+   "quoteOut": "2027356086",
+   "sdkOk": true,
+   "touchesDeepPool": false,
+   "received": "2029193120",
+   "referenceOut": "2029193120",
+   "sameState": true,
+   "result": "pass"
+  },
+  {
+   "case": "SUI->DEEP 50 SUI",
+   "routes": 1,
+   "hops": 1,
+   "quoteOut": "2884000000",
+   "sdkOk": true,
+   "touchesDeepPool": false,
+   "received": "2884000000",
+   "referenceOut": "2884000000",
+   "sameState": true,
+   "result": "pass"
+  },
+  {
+   "case": "SUI->hBTC 500 SUI",
+   "routes": 1,
+   "hops": 2,
+   "quoteOut": "560000",
+   "sdkOk": true,
+   "touchesDeepPool": false,
+   "received": "560000",
+   "referenceOut": "560000",
+   "sameState": true,
+   "result": "pass"
+  },
+  {
+   "case": "USDC->SUI 5000 USDC",
+   "routes": 1,
+   "hops": 1,
+   "quoteOut": "7376600000000",
+   "sdkOk": true,
+   "touchesDeepPool": false,
+   "received": "7385200000000",
+   "referenceOut": "7385200000000",
+   "sameState": true,
+   "result": "pass"
+  },
+  {
+   "case": "USDC->hBTC 5000 USDC",
+   "routes": 1,
+   "hops": 1,
+   "quoteOut": "8284000",
+   "sdkOk": true,
+   "touchesDeepPool": false,
+   "received": "8284000",
+   "referenceOut": "8284000",
+   "sameState": true,
+   "result": "pass"
+  },
+  {
+   "case": "DEEP->SUI 20000 DEEP",
+   "routes": 1,
+   "hops": 2,
+   "quoteOut": "344500000000",
+   "sdkOk": true,
+   "touchesDeepPool": false,
+   "received": "345300000000",
+   "referenceOut": "345300000000",
+   "sameState": true,
+   "result": "pass"
+  },
+  {
+   "case": "DEEP->USDC 20000 DEEP",
+   "routes": 1,
+   "hops": 1,
+   "quoteOut": "233249420",
+   "sdkOk": true,
+   "touchesDeepPool": false,
+   "received": "233800000",
+   "referenceOut": "233800000",
+   "sameState": true,
+   "result": "pass"
+  }
+ ]
+}

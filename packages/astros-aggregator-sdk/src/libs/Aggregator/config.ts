@@ -30,10 +30,11 @@ export const AggregatorConfig = {
   slippageConfig: '0xd2aaed9e264080e9725992af038e882e28fe17fd9bc98a52a25e71206e5c16f5',
 
   // Cetus DEX configuration
-  // Cetus integrate package v17 (links CLMM v15). It must track the CLMM GlobalConfig
-  // package_version (currently 15): integrate v16 links CLMM v14 and aborts with code 10
-  // in config::checked_package_version.
-  cetusPackageId: '0x9ee0534b703b14457aee7698ea3a07a5080f954ed2b7e9910fbb7a55506824fa',
+  // Cetus integrate package v18 (links CLMM v16 and move-stl v6). It must link a CLMM at or
+  // above the GlobalConfig package_version (15 on 2026-12-01; Cetus raises it to 16 before
+  // 2026-12-11, after which integrate v17 / CLMM v15 aborts with code 10 in
+  // config::checked_package_version). Same router::swap arguments as v17.
+  cetusPackageId: '0x664e941873ab88f2564ee7a4b1367d4bea554d0a6a6a7328142c02b5fc82fc78',
   cetusConfigId: '0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f',
 
   // Turbos DEX configuration
@@ -117,11 +118,11 @@ export const AggregatorConfig = {
   magmaAlmmFactory: '0xedb456e93e423dd75a8ddebedd9974bb661195043027e32ce01649d6ccee74cf',
 
   // Cetus DLMM configuration (protocol package, original 0x5664f9d3…).
-  // cetusDlmmPublishedAt is the latest package (v10). It must track Versioned.version (currently 10):
-  // versioned::check_version aborts in packages whose version constant is below it. When Cetus bumps
-  // Versioned, the backend stops returning cetusDlmm routes (its engine only prices version 10) until
-  // both this address and the backend are updated.
-  cetusDlmmPublishedAt: '0x6b989f9b05bd11a00f1c7779443d66802c5e71631f59e87be5d2a616991f151e',
+  // cetusDlmmPublishedAt is the latest package (v11, links move-stl v6 like integrate v18). It must
+  // track Versioned.version (11 since 2026-11-27): versioned::check_version aborts in packages whose
+  // version constant is below it, so v10 no longer executes. The backend returns cetusDlmm routes only
+  // to clients at find_routes version 21 and only once its engine prices Versioned 11.
+  cetusDlmmPublishedAt: '0xd556a2571807fd67c1ad2aacd8f599db71da558edaef992caa64de96f5ce3cb5',
   cetusDlmmGlobalConfig: '0xf31b605d117f959b9730e8c07b08b856cb05143c5e81d5751c90d2979e82f599',
   cetusDlmmVersioned: '0x05370b2d656612dd5759cbe80463de301e3b94a921dfc72dd9daa2ecdeb2d0a8',
 

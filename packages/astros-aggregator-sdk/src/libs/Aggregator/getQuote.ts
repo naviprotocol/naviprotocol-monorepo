@@ -63,8 +63,9 @@ export async function getQuoteInternal(
     // the router API can keep incompatible Cetus/DeepBook routes away from older clients once
     // the corresponding backend capability gate is enabled. 19 adds Cetus DLMM, AlphaFi (stSUI),
     // haWAL, afSUI and FlowX AMM; 20 calls Aftermath amm v5 (older clients call v2, which aborts
-    // with code 40 since the 2026-11-13 PoolRegistry upgrade). Gates are cumulative, so 20 covers 19.
-    version: '20'
+    // with code 40 since the 2026-11-13 PoolRegistry upgrade); 21 calls Cetus integrate v18 (CLMM v16)
+    // and Cetus DLMM v11 (v10 aborts since Versioned moved to 11). Gates are cumulative.
+    version: '21'
   }).toString()
 
   // Construct dex provider string if dexList is provided
