@@ -12,6 +12,7 @@ import {
   ZERO_BYTES32,
   getCctpChain
 } from './constants'
+import { getUnconfirmedBurnHash } from './errors'
 import { bytes32Equals, expectedMintRecipient, isBytes32Hex, isChainUsdc } from './encoding'
 
 export type CctpBurnParams = {
@@ -185,7 +186,15 @@ export async function swap(
   walletConnection: WalletConnection
 ): Promise<CctpSwapResult> {
   const { info, source } = assertCctpQuote(quote, toAddress)
-  const hash = await burn({ quote, info, source, fromAddress, walletConnection })
+  let hash: string
+  try {
+    hash = await burn({ quote, info, source, fromAddress, walletConnection })
+  } catch (error) {
+    // Broadcast but unconfirmed: report anyway so a burn that did land is still tracked
+    const sentHash = getUnconfirmedBurnHash(error)
+    if (sentHash) await reportWithRetry(info.quoteId, sentHash)
+    throw error
+  }
   const reported = await reportWithRetry(info.quoteId, hash)
   return { hash, reported }
 }

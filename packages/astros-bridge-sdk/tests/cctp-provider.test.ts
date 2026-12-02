@@ -387,6 +387,16 @@ describe('swap', () => {
     expect(reportCctpTransaction).not.toHaveBeenCalled()
   })
 
+  it('still reports a burn that was sent but not confirmed, then rethrows', async () => {
+    const error = Object.assign(new Error('not confirmed'), {
+      code: 'CCTP_BURN_UNCONFIRMED',
+      txHash: '0xsent'
+    })
+    burnFromEvm.mockRejectedValueOnce(error)
+    await expect(swap(quote(), 'from', EVM_TO, wallet)).rejects.toBe(error)
+    expect(reportCctpTransaction).toHaveBeenCalledWith('q-1', '0xsent')
+  })
+
   it('returns reported: false instead of throwing when reporting fails', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
     reportCctpTransaction.mockRejectedValue(
