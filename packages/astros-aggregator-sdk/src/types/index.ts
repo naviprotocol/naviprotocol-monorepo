@@ -192,6 +192,11 @@ export type Quote = {
   target: string
   /** List of DEXes used in the routes */
   dexList: Dex[]
+  /**
+   * Contract addresses the router approves for the DEXes in these routes (router API, optional).
+   * Used only after the SDK verifies their on-chain lineage; see libs/Aggregator/routeContracts.ts.
+   */
+  contracts?: { v: number; items: Record<string, { package: string; api: number }> }
   /** Source token information */
   from_token?: {
     /** Token contract address */

@@ -1,5 +1,20 @@
 # @naviprotocol/astros-aggregator-sdk
 
+## 2.0.12
+
+### Patch Changes
+
+- Contract addresses delivered with the route: when the `find_routes` response carries
+  `contracts: { v: 1, items: { <dex>: { package, api } } }`, the swap for that DEX calls the
+  delivered package instead of the built-in one, so an address-only protocol upgrade no longer
+  needs an SDK release. A delivered package is used only if the DEX is overridable, the address
+  is well formed, `api` matches the interface this SDK builds, and its on-chain original id is one
+  of the DEX's official lineages (only the holder of that UpgradeCap can publish into it). Any
+  other case, a failed lookup or a lookup slower than 5 s falls back to the built-in address.
+- The override is scoped to one transaction build; concurrent builds keep their own targets and
+  `AggregatorConfig` is never mutated.
+- No `find_routes` version change: older SDKs ignore `contracts`.
+
 ## 2.0.11
 
 ### Patch Changes

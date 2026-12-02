@@ -22,3 +22,6 @@ export * from './swapPTB'
 
 // Export utility functions
 export * from './utils'
+
+// Contract addresses delivered with the route
+export { setRouteContractLookup, type OriginLookup, type RouteContracts } from './routeContracts'
