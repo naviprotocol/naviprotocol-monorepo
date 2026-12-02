@@ -183,6 +183,12 @@ describe('burnFromSui', () => {
     })
   })
 
+  it("ignores preswapRouting: 'mayan' (CCTP only takes USDC, no pre-swap)", async () => {
+    await expect(burnFromSui(params({}, { preswapRouting: 'mayan' }))).resolves.toBe('DIGEST')
+    expect(provider.executeTransaction).toHaveBeenCalledTimes(1)
+    expect(provider.core.simulateTransaction).toHaveBeenCalledTimes(1)
+  })
+
   it('sets the sender and gasBudget; builds with buildClient when given', async () => {
     const buildClient = makeProvider().core
     const build = vi.mocked(Transaction.prototype.build)
