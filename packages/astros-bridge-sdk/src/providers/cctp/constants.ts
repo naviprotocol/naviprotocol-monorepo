@@ -55,3 +55,11 @@ export const CCTP_QUOTE_MAX_AGE_MS = 5 * 60 * 1000
 
 /** Delays between report retries */
 export const CCTP_REPORT_RETRY_DELAYS_MS = [1000, 2000, 4000] as const
+
+/**
+ * Original (first published) Sui StablecoinHandler package. Only used in the `handler::Auth`
+ * type argument: a Move type is identified by the package that first defined it, so upgrades
+ * never change it. Call targets use the current packages from `info_for_bridge.suiPackages`.
+ */
+export const SUI_STABLECOIN_HANDLER_ORIGINAL =
+  '0x185ed207c4d64fc594882ab927f9f3c6ff957aad03df8a731ba64378faeeb2bf'
