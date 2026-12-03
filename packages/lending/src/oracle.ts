@@ -122,7 +122,7 @@ async function getOnChainPriceInfo(
       continue
     }
 
-    const pythInfo = pythInfos.find((v) => v.priceInfoObject == data.objectId)
+    const pythInfo = pythInfos.find((v) => v.priceInfoObject === data.objectId)
     if (!pythInfo) {
       console.warn(`unable to find pyth info from array, priceInfoObject: ${data.objectId}`)
       continue
