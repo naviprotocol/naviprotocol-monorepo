@@ -302,6 +302,22 @@ export async function updateOraclePricesPTB(
         tx.pure.address(priceFeed.feedId) // Price feed ID
       ]
     })
+    if (priceFeed.compositeFeeds) {
+      for (const compositeFeed of priceFeed.compositeFeeds) {
+        tx.moveCall({
+          target: `${config.oracle.packageId}::oracle_pro::${config.oracle.updateFunction ?? 'update_single_price_v2'}`,
+          arguments: [
+            tx.object('0x6'),
+            tx.object(config.oracle.oracleConfig),
+            tx.object(config.oracle.priceOracle),
+            tx.object(config.oracle.supraOracleHolder),
+            tx.object(compositeFeed.pythPriceInfoObject),
+            tx.object(config.oracle.switchboardAggregator),
+            tx.pure.address(compositeFeed.feedId)
+          ]
+        })
+      }
+    }
   }
   return tx
 }

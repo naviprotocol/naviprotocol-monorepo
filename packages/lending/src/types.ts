@@ -490,6 +490,12 @@ export type OraclePriceFeed = {
    * Absent on an asset's own price feed.
    */
   ratioOracleId?: number
+  compositeFeeds?: {
+    /** Pyth price feed ID */
+    feedId: string
+    /** Pyth price info object */
+    pythPriceInfoObject: string
+  }[]
 }
 
 /**
