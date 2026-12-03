@@ -24,16 +24,22 @@ for e in entries:
     if o is None:
         rows.append({**e, "status": "MISSING"}); ok = False; continue
     c = o["asMoveObject"]["contents"]
-    holder = o["owner"].get("address", {}).get("address") if o["owner"]["__typename"] == "AddressOwner" else o["owner"]["__typename"]
-    r = {**e, "type": c["type"]["repr"], "field_id": norm(c["json"]["id"]), "field_owner": norm(c["json"]["owner"]), "holder": holder and norm(holder)}
+    kind = o["owner"]["__typename"]
+    holder = norm(o["owner"]["address"]["address"]) if kind == "AddressOwner" else None
+    r = {**e, "type": c["type"]["repr"], "field_id": norm(c["json"]["id"]), "field_owner": norm(c["json"]["owner"]), "owner_kind": kind, "holder": holder}
     r["type_ok"] = r["type"] == CAP_TYPE
     r["owner_eq_id"] = r["field_owner"] == r["field_id"] == e["cap"]
     r["held_by_wallet"] = r["holder"] == e["wallet"]
-    ok &= r["type_ok"] and r["owner_eq_id"]
+    r["ok"] = r["type_ok"] and r["owner_eq_id"] and r["held_by_wallet"]
+    ok &= r["ok"]
     rows.append(r)
 
 for r in rows:
     mark = "FOCUS" if r["wallet"] == FOCUS else "     "
     print(mark, r["key"], r["cap"][:14], "type_ok=%s owner_eq_id=%s held_by_wallet=%s" % (r.get("type_ok"), r.get("owner_eq_id"), r.get("held_by_wallet")))
-print("entries:", len(rows), "wallets:", len({r['wallet'] for r in rows}), "ALL owner==id:", ok)
+print("entries:", len(rows), "wallets:", len({r['wallet'] for r in rows}), "ALL type_ok, owner==id and held by wallet:", ok)
+for r in rows:
+    if not r.get("ok"):
+        print("FAIL", r["key"], r["cap"], r.get("status") or "type_ok=%s owner_eq_id=%s held_by_wallet=%s holder=%s" % (r["type_ok"], r["owner_eq_id"], r["held_by_wallet"], r["holder"] or r["owner_kind"]))
 json.dump(rows, open(sys.argv[1], "w"), indent=2)
+sys.exit(0 if ok else 1)

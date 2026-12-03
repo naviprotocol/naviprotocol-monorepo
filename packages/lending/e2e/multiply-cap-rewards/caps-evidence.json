@@ -6,10 +6,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xf1ca1e572ff82b62bcc9afd7d3e3c302bc77d351eaa35565cc11c351ff19eb91",
     "field_owner": "0xf1ca1e572ff82b62bcc9afd7d3e3c302bc77d351eaa35565cc11c351ff19eb91",
+    "owner_kind": "AddressOwner",
     "holder": "0x26efea0a1894ae1b1452a29bdd07f02438e87da018cca1d7cab53b97c1b5db99",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xf3688d380056850573dac189869fff6e1ef681cd670ab131445746c0d3a80854",
@@ -18,10 +20,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x61a3a3a6e87856f4e06a19fa44276469ab1d6460ddc24721cd69b7762d79a5be",
     "field_owner": "0x61a3a3a6e87856f4e06a19fa44276469ab1d6460ddc24721cd69b7762d79a5be",
+    "owner_kind": "AddressOwner",
     "holder": "0xf3688d380056850573dac189869fff6e1ef681cd670ab131445746c0d3a80854",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xf3688d380056850573dac189869fff6e1ef681cd670ab131445746c0d3a80854",
@@ -30,10 +34,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x0a9a7b56f5df2867161a5af5d9c47ba036aaabd788f9e1609792e5c5aa304465",
     "field_owner": "0x0a9a7b56f5df2867161a5af5d9c47ba036aaabd788f9e1609792e5c5aa304465",
+    "owner_kind": "AddressOwner",
     "holder": "0xf3688d380056850573dac189869fff6e1ef681cd670ab131445746c0d3a80854",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xf3688d380056850573dac189869fff6e1ef681cd670ab131445746c0d3a80854",
@@ -42,10 +48,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x4127ec46eb45a1736d7413fd0755d72182ba71a23243ff0b586a5838cc13a4dd",
     "field_owner": "0x4127ec46eb45a1736d7413fd0755d72182ba71a23243ff0b586a5838cc13a4dd",
+    "owner_kind": "AddressOwner",
     "holder": "0xf3688d380056850573dac189869fff6e1ef681cd670ab131445746c0d3a80854",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
@@ -54,10 +62,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xae1423fef2e5b0bd9198e272e9e57ab29177807d5e775a388a54e46dde0a0923",
     "field_owner": "0xae1423fef2e5b0bd9198e272e9e57ab29177807d5e775a388a54e46dde0a0923",
+    "owner_kind": "AddressOwner",
     "holder": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
@@ -66,10 +76,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xca4fbc66bad5f308bc2bc3e84b782eb5292af541a9386b0ca2e6da330242aa0a",
     "field_owner": "0xca4fbc66bad5f308bc2bc3e84b782eb5292af541a9386b0ca2e6da330242aa0a",
+    "owner_kind": "AddressOwner",
     "holder": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
@@ -78,10 +90,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xc2aa46e74bb54797356a4d046df0966abf1ee09599a55e978eb69daadcba2e12",
     "field_owner": "0xc2aa46e74bb54797356a4d046df0966abf1ee09599a55e978eb69daadcba2e12",
+    "owner_kind": "AddressOwner",
     "holder": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
@@ -90,10 +104,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x057cfb8eda4d3935e443d0e198e972b60551c47f0cbae1704044677b034cfa85",
     "field_owner": "0x057cfb8eda4d3935e443d0e198e972b60551c47f0cbae1704044677b034cfa85",
+    "owner_kind": "AddressOwner",
     "holder": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
@@ -102,10 +118,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x1d47761563f9e66247c5bea32635a9bd8b0cc3e8a1a75bb2e4af1ec768662172",
     "field_owner": "0x1d47761563f9e66247c5bea32635a9bd8b0cc3e8a1a75bb2e4af1ec768662172",
+    "owner_kind": "AddressOwner",
     "holder": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
@@ -114,10 +132,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x5b7dd69fcc3b06592f6718e52cc90718d400c955f9d0835f149b2329f8bbb5f9",
     "field_owner": "0x5b7dd69fcc3b06592f6718e52cc90718d400c955f9d0835f149b2329f8bbb5f9",
+    "owner_kind": "AddressOwner",
     "holder": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
@@ -126,10 +146,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x83c478fb131c04db3898a4efe34b44b65d7884a69391679a80a72ee17add591e",
     "field_owner": "0x83c478fb131c04db3898a4efe34b44b65d7884a69391679a80a72ee17add591e",
+    "owner_kind": "AddressOwner",
     "holder": "0xbb1e78e2e84f3744e2289b9d828b24d801635e48f598616dfe92d9cd25455bc0",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
@@ -138,10 +160,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x0acb275a64bf4536111427b5f1f8b151e9641c4915548ce7617750b7a3673ff7",
     "field_owner": "0x0acb275a64bf4536111427b5f1f8b151e9641c4915548ce7617750b7a3673ff7",
+    "owner_kind": "AddressOwner",
     "holder": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
@@ -150,10 +174,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x53e095ae1f632257372e23a2f54002499a107dfdeae63100c117e3891f072327",
     "field_owner": "0x53e095ae1f632257372e23a2f54002499a107dfdeae63100c117e3891f072327",
+    "owner_kind": "AddressOwner",
     "holder": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
@@ -162,10 +188,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x90e5e4226add16f2a0ebead877efda722eba09ed51b74ba9d52016e74578696c",
     "field_owner": "0x90e5e4226add16f2a0ebead877efda722eba09ed51b74ba9d52016e74578696c",
+    "owner_kind": "AddressOwner",
     "holder": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
@@ -174,10 +202,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c",
     "field_owner": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c",
+    "owner_kind": "AddressOwner",
     "holder": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
@@ -186,10 +216,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd",
     "field_owner": "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd",
+    "owner_kind": "AddressOwner",
     "holder": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
@@ -198,10 +230,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09",
     "field_owner": "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09",
+    "owner_kind": "AddressOwner",
     "holder": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
@@ -210,10 +244,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910",
     "field_owner": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910",
+    "owner_kind": "AddressOwner",
     "holder": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
@@ -222,10 +258,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07",
     "field_owner": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07",
+    "owner_kind": "AddressOwner",
     "holder": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xb63f43844a683e4be1157fb456c0cc8d38dedeb8b6c54d25d0b57662f144813e",
@@ -234,10 +272,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x440df25db2dc2403996c03e52989968f2864edff6b8e4ca56885652bc8f1c857",
     "field_owner": "0x440df25db2dc2403996c03e52989968f2864edff6b8e4ca56885652bc8f1c857",
+    "owner_kind": "AddressOwner",
     "holder": "0xb63f43844a683e4be1157fb456c0cc8d38dedeb8b6c54d25d0b57662f144813e",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x7dde7a73abac19a98fca965dd133b8e6c5459c2001ec5640f08f51221992f5d3",
@@ -246,10 +286,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x0aee7d6e4deeb469c630a76534893a18e3a58e31efde7d4a33a4bf5bc727726b",
     "field_owner": "0x0aee7d6e4deeb469c630a76534893a18e3a58e31efde7d4a33a4bf5bc727726b",
+    "owner_kind": "AddressOwner",
     "holder": "0x7dde7a73abac19a98fca965dd133b8e6c5459c2001ec5640f08f51221992f5d3",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x715cadfcd7273cce7c36230063fc0cf44c5e62f3d2422d16c1a36d52498f084a",
@@ -258,10 +300,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x60bffe0ca53a773d39680d299ccb0b48c8ecae39daac949002f1eebc49912b88",
     "field_owner": "0x60bffe0ca53a773d39680d299ccb0b48c8ecae39daac949002f1eebc49912b88",
+    "owner_kind": "AddressOwner",
     "holder": "0x715cadfcd7273cce7c36230063fc0cf44c5e62f3d2422d16c1a36d52498f084a",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x352fc553dccea4a6a2c69539ea05129dbf1dd29ba8e04953789578b80a749f4b",
@@ -270,10 +314,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xa716227dac812add60fc98a514eddbab72e361c22830fba87ff2a6c0bde4b865",
     "field_owner": "0xa716227dac812add60fc98a514eddbab72e361c22830fba87ff2a6c0bde4b865",
+    "owner_kind": "AddressOwner",
     "holder": "0x352fc553dccea4a6a2c69539ea05129dbf1dd29ba8e04953789578b80a749f4b",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x352fc553dccea4a6a2c69539ea05129dbf1dd29ba8e04953789578b80a749f4b",
@@ -282,10 +328,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x668840c23cba8e195a39a2b0f49a86b4721bc744dc94918d0ffe6fee79a14bdb",
     "field_owner": "0x668840c23cba8e195a39a2b0f49a86b4721bc744dc94918d0ffe6fee79a14bdb",
+    "owner_kind": "AddressOwner",
     "holder": "0x352fc553dccea4a6a2c69539ea05129dbf1dd29ba8e04953789578b80a749f4b",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x352fc553dccea4a6a2c69539ea05129dbf1dd29ba8e04953789578b80a749f4b",
@@ -294,10 +342,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x466705df67d1e4a31f82051af1d88e12409a002ddabf329b8c80dce8bf8fe527",
     "field_owner": "0x466705df67d1e4a31f82051af1d88e12409a002ddabf329b8c80dce8bf8fe527",
+    "owner_kind": "AddressOwner",
     "holder": "0x352fc553dccea4a6a2c69539ea05129dbf1dd29ba8e04953789578b80a749f4b",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x352fc553dccea4a6a2c69539ea05129dbf1dd29ba8e04953789578b80a749f4b",
@@ -306,10 +356,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x766d0dd6006240592056a89e448bca45c6f115b1e9d95d80b15aba0a941c7e4d",
     "field_owner": "0x766d0dd6006240592056a89e448bca45c6f115b1e9d95d80b15aba0a941c7e4d",
+    "owner_kind": "AddressOwner",
     "holder": "0x352fc553dccea4a6a2c69539ea05129dbf1dd29ba8e04953789578b80a749f4b",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x352fc553dccea4a6a2c69539ea05129dbf1dd29ba8e04953789578b80a749f4b",
@@ -318,10 +370,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xc6852be4752209cdcc95ffe73b56344f4886dfd1cba43897d81f4346a6b7f812",
     "field_owner": "0xc6852be4752209cdcc95ffe73b56344f4886dfd1cba43897d81f4346a6b7f812",
+    "owner_kind": "AddressOwner",
     "holder": "0x352fc553dccea4a6a2c69539ea05129dbf1dd29ba8e04953789578b80a749f4b",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x36cfe3b61e071980948f92847dbb325252c3f0d3ce5339c4af69d421f4d56136",
@@ -330,10 +384,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x5bf8815d317e2e2e481ed0f7a077f27ae48624b34b7fbce9473b1047d3a02239",
     "field_owner": "0x5bf8815d317e2e2e481ed0f7a077f27ae48624b34b7fbce9473b1047d3a02239",
+    "owner_kind": "AddressOwner",
     "holder": "0x36cfe3b61e071980948f92847dbb325252c3f0d3ce5339c4af69d421f4d56136",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xc41d2d2b2988e00f9b64e7c41a5e70ef58a3ef835703eeb6bf1bd17a9497d9fe",
@@ -342,10 +398,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x702bf2f9c894bbbd1dbbc4cd9c41db649b3378cf7032f614151c3dcb4b8fc966",
     "field_owner": "0x702bf2f9c894bbbd1dbbc4cd9c41db649b3378cf7032f614151c3dcb4b8fc966",
+    "owner_kind": "AddressOwner",
     "holder": "0xc41d2d2b2988e00f9b64e7c41a5e70ef58a3ef835703eeb6bf1bd17a9497d9fe",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xc41d2d2b2988e00f9b64e7c41a5e70ef58a3ef835703eeb6bf1bd17a9497d9fe",
@@ -354,10 +412,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x643038199b7f0e992da123498b58a6ccede74d1916aa943f1ecf82605c5ae414",
     "field_owner": "0x643038199b7f0e992da123498b58a6ccede74d1916aa943f1ecf82605c5ae414",
+    "owner_kind": "AddressOwner",
     "holder": "0xc41d2d2b2988e00f9b64e7c41a5e70ef58a3ef835703eeb6bf1bd17a9497d9fe",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xc41d2d2b2988e00f9b64e7c41a5e70ef58a3ef835703eeb6bf1bd17a9497d9fe",
@@ -366,10 +426,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x9f888acf13a9a60c9cd413ca6292b7e4c0ae5c23f643940d61c5876fd35610e7",
     "field_owner": "0x9f888acf13a9a60c9cd413ca6292b7e4c0ae5c23f643940d61c5876fd35610e7",
+    "owner_kind": "AddressOwner",
     "holder": "0xc41d2d2b2988e00f9b64e7c41a5e70ef58a3ef835703eeb6bf1bd17a9497d9fe",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xc41d2d2b2988e00f9b64e7c41a5e70ef58a3ef835703eeb6bf1bd17a9497d9fe",
@@ -378,10 +440,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xe139f93feff21d4ff719646b9e0048d4d028f5f4fffebb5c2b38bbc002858552",
     "field_owner": "0xe139f93feff21d4ff719646b9e0048d4d028f5f4fffebb5c2b38bbc002858552",
+    "owner_kind": "AddressOwner",
     "holder": "0xc41d2d2b2988e00f9b64e7c41a5e70ef58a3ef835703eeb6bf1bd17a9497d9fe",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x86016e03c7405f8c15eb5b85c3315a003c06d449b6474ef0fceefaa0cc2b29a0",
@@ -390,10 +454,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x4f7d8c4d9f3c7e322d15917c9b5380aa2e9776b2a02105040321ad471d6e09e8",
     "field_owner": "0x4f7d8c4d9f3c7e322d15917c9b5380aa2e9776b2a02105040321ad471d6e09e8",
+    "owner_kind": "AddressOwner",
     "holder": "0x86016e03c7405f8c15eb5b85c3315a003c06d449b6474ef0fceefaa0cc2b29a0",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x870bc8517746602166261c12b31c7180ae8fef9614a64dce096a6abc7d80b597",
@@ -402,10 +468,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x10d9dd0d2d913b3a43f82fb2f509f84cdf9c073529bd89650ac3035934579a11",
     "field_owner": "0x10d9dd0d2d913b3a43f82fb2f509f84cdf9c073529bd89650ac3035934579a11",
+    "owner_kind": "AddressOwner",
     "holder": "0x870bc8517746602166261c12b31c7180ae8fef9614a64dce096a6abc7d80b597",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x1ce9d16c008255dae0c7950437517e38391aa151c5b5a38084e77a010cb28b7b",
@@ -414,10 +482,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x3afc100d67b71c9ee6689c498b79c3be15ce1dce46663a1c41b1ebd76e54f571",
     "field_owner": "0x3afc100d67b71c9ee6689c498b79c3be15ce1dce46663a1c41b1ebd76e54f571",
+    "owner_kind": "AddressOwner",
     "holder": "0x1ce9d16c008255dae0c7950437517e38391aa151c5b5a38084e77a010cb28b7b",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x1ce9d16c008255dae0c7950437517e38391aa151c5b5a38084e77a010cb28b7b",
@@ -426,10 +496,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0x07b0cc30105e9d36bb1898c5c3bb57a3c95df87c41def6bf35de0c3a473cbe31",
     "field_owner": "0x07b0cc30105e9d36bb1898c5c3bb57a3c95df87c41def6bf35de0c3a473cbe31",
+    "owner_kind": "AddressOwner",
     "holder": "0x1ce9d16c008255dae0c7950437517e38391aa151c5b5a38084e77a010cb28b7b",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x858127347d30f78bf813e8835380506dd3744306b306abacaaf923725edd6aca",
@@ -438,10 +510,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xf436f54c8d1760ed03415caeca5dbb25ec08deb42e330343c2b9c2083bc0f60f",
     "field_owner": "0xf436f54c8d1760ed03415caeca5dbb25ec08deb42e330343c2b9c2083bc0f60f",
+    "owner_kind": "AddressOwner",
     "holder": "0x858127347d30f78bf813e8835380506dd3744306b306abacaaf923725edd6aca",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0xf4b26237c072917e67594efbc1db3c7b061fbe5d92f59c5aac2b033ebb39a347",
@@ -450,10 +524,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xeb27c5955c00abde1876727a69c11460b362b578b33f4edf2d7d6468b9a38d6a",
     "field_owner": "0xeb27c5955c00abde1876727a69c11460b362b578b33f4edf2d7d6468b9a38d6a",
+    "owner_kind": "AddressOwner",
     "holder": "0xf4b26237c072917e67594efbc1db3c7b061fbe5d92f59c5aac2b033ebb39a347",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x439f285f559997df4b4ad42c282581b1ca991631ab020a29c8031a0849b7e30f",
@@ -462,10 +538,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xdbb18a5a39d78b7f158342fc99c5ff842cd0eb89614e00afcc77e99182cacae4",
     "field_owner": "0xdbb18a5a39d78b7f158342fc99c5ff842cd0eb89614e00afcc77e99182cacae4",
+    "owner_kind": "AddressOwner",
     "holder": "0x439f285f559997df4b4ad42c282581b1ca991631ab020a29c8031a0849b7e30f",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x439f285f559997df4b4ad42c282581b1ca991631ab020a29c8031a0849b7e30f",
@@ -474,10 +552,12 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xcd2a53237693848b17c5e719fd198f2cf9a535173317b39748f5ecb57539eca9",
     "field_owner": "0xcd2a53237693848b17c5e719fd198f2cf9a535173317b39748f5ecb57539eca9",
+    "owner_kind": "AddressOwner",
     "holder": "0x439f285f559997df4b4ad42c282581b1ca991631ab020a29c8031a0849b7e30f",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   },
   {
     "wallet": "0x439f285f559997df4b4ad42c282581b1ca991631ab020a29c8031a0849b7e30f",
@@ -486,9 +566,11 @@
     "type": "0x66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap",
     "field_id": "0xd876ccd5799e47a54a4ca90d0be3bd741b336747bd98702f540f7fab8f7668bb",
     "field_owner": "0xd876ccd5799e47a54a4ca90d0be3bd741b336747bd98702f540f7fab8f7668bb",
+    "owner_kind": "AddressOwner",
     "holder": "0x439f285f559997df4b4ad42c282581b1ca991631ab020a29c8031a0849b7e30f",
     "type_ok": true,
     "owner_eq_id": true,
-    "held_by_wallet": true
+    "held_by_wallet": true,
+    "ok": true
   }
 ]
