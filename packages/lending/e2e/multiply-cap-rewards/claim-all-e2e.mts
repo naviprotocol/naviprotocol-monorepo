@@ -10,11 +10,13 @@ const WALLET = process.argv[2]
 const OUT = process.argv[3]
 const fail = (msg: string) => { console.error('FAIL', msg); process.exitCode = 1 }
 
-const caps = await getUserMultiplyCaps(WALLET)
+const multiplyCaps = await getUserMultiplyCaps(WALLET)
+const caps = multiplyCaps.map((c) => c.accountCap)
+const accountOwner = new Map(multiplyCaps.map((c) => [c.accountCap, c.accountOwner]))
 const rewards = await getUserAvailableLendingRewards(WALLET, { markets: Object.values(MARKETS) as any })
 const capRewards = rewards.filter((r) => r.accountCap && caps.includes(r.accountCap))
 console.log(`Multiply Caps: ${caps.length}; reward rows: ${rewards.length}, of which on Multiply Caps: ${capRewards.length}`)
-for (const r of capRewards) if (r.owner !== WALLET || r.address !== r.accountCap) fail(`bad owner/address on ${r.accountCap}`)
+for (const r of capRewards) if (r.owner !== WALLET || r.address !== accountOwner.get(r.accountCap!)) fail(`bad owner/address on ${r.accountCap}`)
 if (!capRewards.length) fail('no Multiply Cap rewards returned')
 
 async function simulate(mode: 'standard' | 'customCoinReceive') {

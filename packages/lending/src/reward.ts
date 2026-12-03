@@ -40,7 +40,7 @@ import BigNumber from 'bignumber.js'
 import packageJson from '../package.json'
 import { DEFAULT_MARKET_IDENTITY, getMarketConfig, loadMarketConfigs, MARKETS } from './market'
 import { getUserEModeCaps } from './emode'
-import { getUserMultiplyCaps } from './account-cap'
+import { getUserMultiplyCaps, type MultiplyCap } from './account-cap'
 import { buildNaviOpenApiUrl, mergeServiceHeaders, resolveNaviOpenApiEndpoint } from './services'
 
 async function getLendingRewardsBatch(
@@ -196,9 +196,12 @@ export async function getUserAvailableLendingRewards(
   // back to an empty array, silently dropping Cap reward tasks (and masking
   // real endpoint/RPC errors). Throw so callers are aware instead of
   // returning incomplete results.
-  const [emodeCaps, multiplyCaps]: [EModeCap[], string[]] = await Promise.all([
-    getUserEModeCaps(address, options),
-    getUserMultiplyCaps(address, options)
+  // Cap lists change when the wallet opens a position, so they are cached for a few minutes, not
+  // for the life of the process.
+  const capOptions = { ...options, cacheTime: DEFAULT_CACHE_TIME }
+  const [emodeCaps, multiplyCaps]: [EModeCap[], MultiplyCap[]] = await Promise.all([
+    getUserEModeCaps(address, capOptions),
+    getUserMultiplyCaps(address, capOptions)
   ])
 
   const tasks: Parameters<typeof getLendingRewardsBatch>[1] = markets
@@ -226,14 +229,17 @@ export async function getUserAvailableLendingRewards(
         })
     )
     .concat(
-      // The Registry does not say which market a Multiply Cap lends in, so query each one.
+      // A Multiply Cap lends in its strategy's market only. A strategy this SDK does not know yet
+      // has no market here, so every requested market is queried rather than missing its rewards.
       multiplyCaps.flatMap((cap) =>
-        markets.map((market) => ({
-          address: cap,
-          owner: address,
-          market: market.key,
-          accountCap: cap
-        }))
+        markets
+          .filter((market) => !cap.market || market.key === cap.market)
+          .map((market) => ({
+            address: cap.accountOwner,
+            owner: address,
+            market: market.key,
+            accountCap: cap.accountCap
+          }))
       )
     )
 
