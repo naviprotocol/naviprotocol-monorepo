@@ -53,10 +53,11 @@ export const AggregatorConfig = {
   clockAddress: '0x6',
 
   // Aftermath DEX configuration
-  // amm v5 package. swap::swap_exact_in keeps the v2 signature but runs pool_registry::assert_correct_package:
-  // PoolRegistry.protocol_version must be <= 4 (abort 63) and not paused (abort 64). Since 2026-11-13 the registry is 4,
-  // so the old v2 package (0xc4049b2d…, requires == 2) aborts with code 40 and v4 (0x3a6928bd…, accepts <= 3) with 63.
-  aftermathPackageId: '0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7',
+  // amm v6 package (original id 0xefe170ec…). swap::swap_exact_in keeps the v2/v5 signature and runs
+  // pool_registry::assert_correct_package: PoolRegistry.protocol_version must be <= 5 (abort 63) and not paused
+  // (abort 64). Since 2026-12-02 the registry is 5, so v5 (0x93056cd8…, accepts <= 4) aborts with code 63; before
+  // that, v2 (0xc4049b2d…, requires == 2) aborted with 40 from 2026-11-13.
+  aftermathPackageId: '0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf',
   aftermathPoolRegistry: '0xfcc774493db2c45c79f688f88d28023a3e7d98e4ee9f48bbf5c7990f651577ae',
   aftermathFeeVault: '0xf194d9b1bcad972e45a7dd67dd49b3ee1e3357a00a50850c52cd51bb450e13b4',
   aftermathTreasury: '0x28e499dff5e864a2eafe476269a4f5035f1c16f338da7be18b103499abf271ce',
