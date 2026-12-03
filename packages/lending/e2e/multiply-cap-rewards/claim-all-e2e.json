@@ -1,0 +1,514 @@
+{
+  "wallet": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+  "at": "2026-12-03T06:22:15.279Z",
+  "caps": [
+    "0x0acb275a64bf4536111427b5f1f8b151e9641c4915548ce7617750b7a3673ff7",
+    "0x53e095ae1f632257372e23a2f54002499a107dfdeae63100c117e3891f072327",
+    "0x90e5e4226add16f2a0ebead877efda722eba09ed51b74ba9d52016e74578696c",
+    "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c",
+    "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd",
+    "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09",
+    "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910",
+    "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07"
+  ],
+  "rewards": [
+    {
+      "assetId": 5,
+      "assetCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 1,
+      "userClaimableReward": 0.000717501,
+      "ruleIds": [
+        "0xda416fe656205ece152240771fe58b301d0c9a0ae43817b7f0cc0faa2742a60e"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x88690a9372eb123ee5ecb23b1abebe0f07e4d0026f9e1ddaec015567443f7209",
+      "emodeId": 0,
+      "accountCap": "0x88690a9372eb123ee5ecb23b1abebe0f07e4d0026f9e1ddaec015567443f7209"
+    },
+    {
+      "assetId": 0,
+      "assetCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.00026749,
+      "ruleIds": [
+        "0x5b10e899f50236ab1b2ea4210fbc5d6026967115c80840bd111d52b6b5fbc437"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x88690a9372eb123ee5ecb23b1abebe0f07e4d0026f9e1ddaec015567443f7209",
+      "emodeId": 0,
+      "accountCap": "0x88690a9372eb123ee5ecb23b1abebe0f07e4d0026f9e1ddaec015567443f7209"
+    },
+    {
+      "assetId": 34,
+      "assetCoinType": "0x44f838219cf67b058f3b37907b655f226153c18e33dfcd0da559a844fea9b1c1::usdsui::USDSUI",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 1,
+      "userClaimableReward": 0.000616825,
+      "ruleIds": [
+        "0x1983d7fa873cb720c54de1d2cd11a117284f728249449962be6e16859d6c3fc3"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "assetId": 24,
+      "assetCoinType": "0x356a26eb9e012a68958082340d4c4116e7f55615cf27affcff209cf0ae544f59::wal::WAL",
+      "rewardCoinType": "0x356a26eb9e012a68958082340d4c4116e7f55615cf27affcff209cf0ae544f59::wal::WAL",
+      "option": 1,
+      "userClaimableReward": 0.113998852,
+      "ruleIds": [
+        "0x16ec55403d7c6589123f415fc75103d467876ff5b9a16904fe0bbc4b21852401"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "assetId": 15,
+      "assetCoinType": "0xdeeb7a4662eec9f2f3def03fb937a663dddaa2e215b8078a284d026b7946c270::deep::DEEP",
+      "rewardCoinType": "0xdeeb7a4662eec9f2f3def03fb937a663dddaa2e215b8078a284d026b7946c270::deep::DEEP",
+      "option": 1,
+      "userClaimableReward": 0.001397,
+      "ruleIds": [
+        "0x871691f5e5e0c11fdeb94de4e49b1636b8ec2d601d16ea620f6bc8d376d2d1a5"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "assetId": 0,
+      "assetCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 1,
+      "userClaimableReward": 0.000012675,
+      "ruleIds": [
+        "0xd483f186fa678d5f93912f5960f97f29796c12902245b79b9b7a87a4ca407e5a"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "assetId": 34,
+      "assetCoinType": "0x44f838219cf67b058f3b37907b655f226153c18e33dfcd0da559a844fea9b1c1::usdsui::USDSUI",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.000443788,
+      "ruleIds": [
+        "0x8de2a8cd2441fa8e8ed91b16b79835ecfd4204f651f5e07ef6889e45903863c4"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0xffa9adbdfde666da5e4157776d4c9381ba99363624f453a27f6bd22c36f2136a",
+      "emodeId": 1,
+      "accountCap": "0xffa9adbdfde666da5e4157776d4c9381ba99363624f453a27f6bd22c36f2136a"
+    },
+    {
+      "assetId": 0,
+      "assetCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.000316855,
+      "ruleIds": [
+        "0x5b10e899f50236ab1b2ea4210fbc5d6026967115c80840bd111d52b6b5fbc437"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x90e5e4226add16f2a0ebead877efda722eba09ed51b74ba9d52016e74578696c",
+      "accountCap": "0x90e5e4226add16f2a0ebead877efda722eba09ed51b74ba9d52016e74578696c"
+    },
+    {
+      "assetId": 10,
+      "assetCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.000005627,
+      "ruleIds": [
+        "0xcff23ed914830f2ed00b649dc7f784575f91921b3aba40114e31bceef839318d"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x584ac01ecedda459ec5ab64ffc6a3a5f01c8879e948986869942c217e1fc0a96",
+      "emodeId": 4,
+      "accountCap": "0x584ac01ecedda459ec5ab64ffc6a3a5f01c8879e948986869942c217e1fc0a96"
+    },
+    {
+      "assetId": 1,
+      "assetCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.001354773,
+      "ruleIds": [
+        "0x6748851395b1366fad30f0170d62da759e7519e151c84ce0487d49029e8242bf"
+      ],
+      "market": "wbtc-usdc",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "assetId": 34,
+      "assetCoinType": "0x44f838219cf67b058f3b37907b655f226153c18e33dfcd0da559a844fea9b1c1::usdsui::USDSUI",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 1,
+      "userClaimableReward": 0.000061883,
+      "ruleIds": [
+        "0x1983d7fa873cb720c54de1d2cd11a117284f728249449962be6e16859d6c3fc3"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x070a2baffa3ae48985153318c49feed2aecc082a7f2f1f3a8fd292210c6ee3b5",
+      "emodeId": 2,
+      "accountCap": "0x070a2baffa3ae48985153318c49feed2aecc082a7f2f1f3a8fd292210c6ee3b5"
+    },
+    {
+      "assetId": 10,
+      "assetCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.000031767,
+      "ruleIds": [
+        "0xcff23ed914830f2ed00b649dc7f784575f91921b3aba40114e31bceef839318d"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x070a2baffa3ae48985153318c49feed2aecc082a7f2f1f3a8fd292210c6ee3b5",
+      "emodeId": 2,
+      "accountCap": "0x070a2baffa3ae48985153318c49feed2aecc082a7f2f1f3a8fd292210c6ee3b5"
+    },
+    {
+      "assetId": 5,
+      "assetCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 1,
+      "userClaimableReward": 0.000098691,
+      "ruleIds": [
+        "0xda416fe656205ece152240771fe58b301d0c9a0ae43817b7f0cc0faa2742a60e"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09",
+      "accountCap": "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09"
+    },
+    {
+      "assetId": 0,
+      "assetCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.000047389,
+      "ruleIds": [
+        "0x5b10e899f50236ab1b2ea4210fbc5d6026967115c80840bd111d52b6b5fbc437"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09",
+      "accountCap": "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09"
+    },
+    {
+      "assetId": 5,
+      "assetCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 1,
+      "userClaimableReward": 0.001120302,
+      "ruleIds": [
+        "0xda416fe656205ece152240771fe58b301d0c9a0ae43817b7f0cc0faa2742a60e"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910",
+      "accountCap": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910"
+    },
+    {
+      "assetId": 0,
+      "assetCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.001190886,
+      "ruleIds": [
+        "0x5b10e899f50236ab1b2ea4210fbc5d6026967115c80840bd111d52b6b5fbc437"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910",
+      "accountCap": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910"
+    },
+    {
+      "assetId": 10,
+      "assetCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.000043432,
+      "ruleIds": [
+        "0xcff23ed914830f2ed00b649dc7f784575f91921b3aba40114e31bceef839318d"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x3c86b5e475311f38a417c71d379262763b301156121e83afe44c8b5083d2ef6a",
+      "emodeId": 6,
+      "accountCap": "0x3c86b5e475311f38a417c71d379262763b301156121e83afe44c8b5083d2ef6a"
+    },
+    {
+      "assetId": 6,
+      "assetCoinType": "0xbde4ba4c2e274a60ce15c1cfff9e5c42e41654ac8b6d906a57efa4bd3c29f47d::hasui::HASUI",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 1,
+      "userClaimableReward": 0.000625208,
+      "ruleIds": [
+        "0xd791f19aa9596724a9c7ac54b29d8c697ee8927960471af839981957b9271be2"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c",
+      "accountCap": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c"
+    },
+    {
+      "assetId": 0,
+      "assetCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.000513812,
+      "ruleIds": [
+        "0x5b10e899f50236ab1b2ea4210fbc5d6026967115c80840bd111d52b6b5fbc437"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c",
+      "accountCap": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c"
+    },
+    {
+      "assetId": 10,
+      "assetCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.000023421,
+      "ruleIds": [
+        "0xcff23ed914830f2ed00b649dc7f784575f91921b3aba40114e31bceef839318d"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0xaea871f7d9c09efec6e6aaed4fd24ead5ec006aca58c35e3a201ed16018cdb0f",
+      "emodeId": 8,
+      "accountCap": "0xaea871f7d9c09efec6e6aaed4fd24ead5ec006aca58c35e3a201ed16018cdb0f"
+    },
+    {
+      "assetId": 34,
+      "assetCoinType": "0x44f838219cf67b058f3b37907b655f226153c18e33dfcd0da559a844fea9b1c1::usdsui::USDSUI",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 1,
+      "userClaimableReward": 0.000104827,
+      "ruleIds": [
+        "0x1983d7fa873cb720c54de1d2cd11a117284f728249449962be6e16859d6c3fc3"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd",
+      "accountCap": "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd"
+    },
+    {
+      "assetId": 10,
+      "assetCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.000019975,
+      "ruleIds": [
+        "0xcff23ed914830f2ed00b649dc7f784575f91921b3aba40114e31bceef839318d"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd",
+      "accountCap": "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd"
+    },
+    {
+      "assetId": 34,
+      "assetCoinType": "0x44f838219cf67b058f3b37907b655f226153c18e33dfcd0da559a844fea9b1c1::usdsui::USDSUI",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 1,
+      "userClaimableReward": 0.00767836,
+      "ruleIds": [
+        "0x1983d7fa873cb720c54de1d2cd11a117284f728249449962be6e16859d6c3fc3"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07",
+      "accountCap": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07"
+    },
+    {
+      "assetId": 10,
+      "assetCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.0077491,
+      "ruleIds": [
+        "0xcff23ed914830f2ed00b649dc7f784575f91921b3aba40114e31bceef839318d"
+      ],
+      "market": "main",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07",
+      "accountCap": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07"
+    },
+    {
+      "assetId": 1,
+      "assetCoinType": "0x34469c8accdd673df02600265cbbad3688577f0e716866e257f88d448d463492::eearn::EEARN",
+      "rewardCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "option": 1,
+      "userClaimableReward": 0.000024,
+      "ruleIds": [
+        "0xd2ff0aefd23b2a49ac632969a969acfb82b5caeca06fec43daf46df56c0fabff"
+      ],
+      "market": "eearn-usdc",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "assetId": 0,
+      "assetCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "rewardCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "option": 3,
+      "userClaimableReward": 0.000003,
+      "ruleIds": [
+        "0xb9ac1bd86628bfe2c52505882cfca0e0b7eb9a3dd4cffd0b865c64908d61ddd7"
+      ],
+      "market": "eearn-usdc",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "assetId": 1,
+      "assetCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "rewardCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "option": 3,
+      "userClaimableReward": 0.00061687,
+      "ruleIds": [
+        "0x264d4ca65547dff6746cc21827d5ae0c918455db15a73f9309f709424628446a"
+      ],
+      "market": "vsui-usdc",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "assetId": 1,
+      "assetCoinType": "0x9d297676e7a4b771ab023291377b2adfaa4938fb9080b8d12430e4b108b836a9::xaum::XAUM",
+      "rewardCoinType": "0xdeeb7a4662eec9f2f3def03fb937a663dddaa2e215b8078a284d026b7946c270::deep::DEEP",
+      "option": 1,
+      "userClaimableReward": 0.201761,
+      "ruleIds": [
+        "0x3d16229393714af6890ee4653c864d87266a991a4ef23191355cf846b76e0697"
+      ],
+      "market": "rwa",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "assetId": 2,
+      "assetCoinType": "0x64bddec0f898ccaa022b8a6e0a5f75d80f53177b87a9795dd15aefe9ac12ee6c::xagm::XAGM",
+      "rewardCoinType": "0xdeeb7a4662eec9f2f3def03fb937a663dddaa2e215b8078a284d026b7946c270::deep::DEEP",
+      "option": 1,
+      "userClaimableReward": 0.066433,
+      "ruleIds": [
+        "0xc3acb6e83e9626c8bf3961d6983fe3b89ad7cdb1b4ab1afa69ddba7617e86b91"
+      ],
+      "market": "rwa",
+      "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    }
+  ],
+  "simulations": [
+    {
+      "mode": "standard",
+      "ok": true,
+      "error": null,
+      "capArgs": [
+        "0x88690a9372eb123ee5ecb23b1abebe0f07e4d0026f9e1ddaec015567443f7209",
+        "0xffa9adbdfde666da5e4157776d4c9381ba99363624f453a27f6bd22c36f2136a",
+        "0x90e5e4226add16f2a0ebead877efda722eba09ed51b74ba9d52016e74578696c",
+        "0x584ac01ecedda459ec5ab64ffc6a3a5f01c8879e948986869942c217e1fc0a96",
+        "0x070a2baffa3ae48985153318c49feed2aecc082a7f2f1f3a8fd292210c6ee3b5",
+        "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09",
+        "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910",
+        "0x3c86b5e475311f38a417c71d379262763b301156121e83afe44c8b5083d2ef6a",
+        "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c",
+        "0xaea871f7d9c09efec6e6aaed4fd24ead5ec006aca58c35e3a201ed16018cdb0f",
+        "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd",
+        "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07"
+      ],
+      "changes": [
+        {
+          "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+          "coinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+          "amount": "-47313140"
+        },
+        {
+          "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+          "coinType": "0x356a26eb9e012a68958082340d4c4116e7f55615cf27affcff209cf0ae544f59::wal::WAL",
+          "amount": "113999733"
+        },
+        {
+          "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+          "coinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+          "amount": "23661569"
+        },
+        {
+          "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+          "coinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+          "amount": "27"
+        },
+        {
+          "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+          "coinType": "0xdeeb7a4662eec9f2f3def03fb937a663dddaa2e215b8078a284d026b7946c270::deep::DEEP",
+          "amount": "269592"
+        }
+      ]
+    },
+    {
+      "mode": "customCoinReceive",
+      "ok": true,
+      "error": null,
+      "capArgs": [
+        "0x88690a9372eb123ee5ecb23b1abebe0f07e4d0026f9e1ddaec015567443f7209",
+        "0xffa9adbdfde666da5e4157776d4c9381ba99363624f453a27f6bd22c36f2136a",
+        "0x90e5e4226add16f2a0ebead877efda722eba09ed51b74ba9d52016e74578696c",
+        "0x584ac01ecedda459ec5ab64ffc6a3a5f01c8879e948986869942c217e1fc0a96",
+        "0x070a2baffa3ae48985153318c49feed2aecc082a7f2f1f3a8fd292210c6ee3b5",
+        "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09",
+        "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910",
+        "0x3c86b5e475311f38a417c71d379262763b301156121e83afe44c8b5083d2ef6a",
+        "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c",
+        "0xaea871f7d9c09efec6e6aaed4fd24ead5ec006aca58c35e3a201ed16018cdb0f",
+        "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd",
+        "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07"
+      ],
+      "changes": [
+        {
+          "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+          "coinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+          "amount": "-47293140"
+        },
+        {
+          "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+          "coinType": "0x356a26eb9e012a68958082340d4c4116e7f55615cf27affcff209cf0ae544f59::wal::WAL",
+          "amount": "114000250"
+        },
+        {
+          "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+          "coinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+          "amount": "23661662"
+        },
+        {
+          "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+          "coinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+          "amount": "27"
+        },
+        {
+          "owner": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+          "coinType": "0xdeeb7a4662eec9f2f3def03fb937a663dddaa2e215b8078a284d026b7946c270::deep::DEEP",
+          "amount": "269593"
+        }
+      ]
+    }
+  ]
+}

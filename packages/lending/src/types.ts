@@ -158,9 +158,16 @@ export type LendingReward = {
   /** Asset identifier */
   assetId: number
   market: string
+  /** Wallet that receives the claimed reward */
   owner: string
+  /** Lending account the reward accrued to: the wallet, or an AccountCap's address */
   address: string
   emodeId?: number
+  /**
+   * Set when the reward accrued to an AccountCap (E-Mode or Multiply). It is claimed with
+   * `claim_reward_with_account_cap` on this Cap and paid to `owner`.
+   */
+  accountCap?: string
 }
 
 /**
