@@ -33,10 +33,10 @@ export interface Strategy {
 export type Action =
   | { type: 'open'; amount: string; targetLeverage: string; inputCoinType?: string }
   | { type: 'add_principal'; amount: string; targetLeverage?: string; inputCoinType?: string }
-  | { type: 'remove_principal'; amount: string; targetLeverage?: string }
+  | { type: 'remove_principal'; amount: string; targetLeverage?: string; outputCoinType?: string }
   | { type: 'set_leverage'; targetLeverage: string }
   | { type: 'repay' | 'add_collateral'; amount: string }
-  | { type: 'close' }
+  | { type: 'close'; outputCoinType?: string }
 export interface Constraints {
   minHealthFactor: string
   maxSlippageBps: number

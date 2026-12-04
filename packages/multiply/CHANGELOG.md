@@ -1,5 +1,16 @@
 # @naviprotocol/multiply
 
+## 0.4.0
+
+### Minor Changes
+
+- Choose the coin paid out by `remove_principal` and `close`.
+
+  - Add optional `outputCoinType` to `remove_principal` and `close`. It defaults to the principal and must be in `acceptedInputCoinTypes`, otherwise the quote fails with `UNSUPPORTED_OUTPUT_COIN`. The quote's `action` echoes the normalized coin, also when the request omitted it, so the checksum binds it.
+  - With the collateral as output (for example vSUI on a SUI-principal vSUI/SUI strategy), the decrease uses the existing collateral-payout path: withdraw collateral, sell only what repays the debt, pay the rest as collateral, plus any debt remainder. `close` withdraws the live collateral balance on chain, so the swap is smaller than a full exit to the debt coin. A `close` with no transferable collateral keeps the previous path; the coin is only validated and echoed.
+  - `estimate.outputs` / `minOutputs` and the build-time minimum-output guard use the payout coin. `remove_principal.amount` is in the selected coin's atoms.
+  - Builds check that a stored `remove_principal` / `close` payout coin is accepted by the strategy.
+
 ## 0.3.1
 
 ### Patch Changes

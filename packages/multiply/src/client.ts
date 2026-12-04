@@ -47,8 +47,10 @@ import {
   check,
   checksum,
   coinType,
+  collateralPayout,
   jsonCopy,
   minOutputGuard,
+  payoutCoinType,
   sameCoin,
   uint
 } from './utils'
@@ -264,6 +266,15 @@ export function createMultiplyClient(options: MultiplyOptions = {}) {
         'Input coin is not accepted by this strategy'
       )
       action = { ...action, inputCoinType }
+    }
+    if (action.type === 'remove_principal' || action.type === 'close') {
+      const outputCoinType = coinType(action.outputCoinType ?? strategy.principalCoinType)
+      check(
+        strategy.acceptedInputCoinTypes!.includes(outputCoinType),
+        'UNSUPPORTED_OUTPUT_COIN',
+        'Output coin is not accepted by this strategy'
+      )
+      action = { ...action, outputCoinType }
     }
     const cap = findCap(await loadCaps(owner), strategy)
     check(
@@ -963,18 +974,19 @@ export function createMultiplyClient(options: MultiplyOptions = {}) {
         else debtOutput = repayChange
       }
       if (debtOutput) debtOutput = repayFlash(debtOutput)
-      const principalOutput = sameCoin(s.principalCoinType, s.collateralCoinType)
-        ? collateral
-        : debtOutput
+      const payoutOutput = collateralPayout(s, q.action, e.snapshot) ? collateral : debtOutput
       const dust =
         q.action.type === 'close' && isDustClose(s, now, fresh) && isDustClose(s, e.snapshot, fresh)
       if (!dust) {
-        check(principalOutput, 'INVALID_QUOTE', 'Missing principal output')
-        if (q.action.type === 'remove_principal')
-          minOutputGuard(tx, principalOutput, q.action.amount)
+        check(payoutOutput, 'INVALID_QUOTE', 'Missing payout output')
+        if (q.action.type === 'remove_principal') minOutputGuard(tx, payoutOutput, q.action.amount)
       }
       for (const minimum of q.estimate.minOutputs) {
-        if (dust && minimum.amount === '0' && sameCoin(minimum.coinType, s.principalCoinType))
+        if (
+          dust &&
+          minimum.amount === '0' &&
+          sameCoin(minimum.coinType, payoutCoinType(s, q.action))
+        )
           continue
         const coin = sameCoin(minimum.coinType, s.collateralCoinType) ? collateral : debtOutput
         check(coin, 'INVALID_QUOTE', 'Missing minimum output coin')
