@@ -1,5 +1,12 @@
 # @naviprotocol/wallet-client
 
+## 2.0.14
+
+### Patch Changes
+
+- Updated dependencies [086369f]
+  - @naviprotocol/lending@2.2.2
+
 ## 2.0.13
 
 ### Patch Changes
