@@ -1,0 +1,350 @@
+{
+  "wallet": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+  "at": "2026-12-03T08:23:27.843Z",
+  "walletRewards": [
+    {
+      "market": "main",
+      "asset": "USDC",
+      "reward": "CERT",
+      "amount": 0.000005693,
+      "address": "0x584ac01ecedda459ec5ab64ffc6a3a5f01c8879e948986869942c217e1fc0a96",
+      "emodeId": 4
+    },
+    {
+      "market": "main",
+      "asset": "USDC",
+      "reward": "CERT",
+      "amount": 0.000023698,
+      "address": "0xaea871f7d9c09efec6e6aaed4fd24ead5ec006aca58c35e3a201ed16018cdb0f",
+      "emodeId": 8
+    },
+    {
+      "market": "main",
+      "asset": "USDC",
+      "reward": "CERT",
+      "amount": 0.000043947,
+      "address": "0x3c86b5e475311f38a417c71d379262763b301156121e83afe44c8b5083d2ef6a",
+      "emodeId": 6
+    },
+    {
+      "market": "main",
+      "asset": "USDSUI",
+      "reward": "CERT",
+      "amount": 0.000449098,
+      "address": "0xffa9adbdfde666da5e4157776d4c9381ba99363624f453a27f6bd22c36f2136a",
+      "emodeId": 1
+    },
+    {
+      "market": "main",
+      "asset": "USDSUI",
+      "reward": "CERT",
+      "amount": 0.000062633,
+      "address": "0x070a2baffa3ae48985153318c49feed2aecc082a7f2f1f3a8fd292210c6ee3b5",
+      "emodeId": 2
+    },
+    {
+      "market": "main",
+      "asset": "USDC",
+      "reward": "CERT",
+      "amount": 0.000032144,
+      "address": "0x070a2baffa3ae48985153318c49feed2aecc082a7f2f1f3a8fd292210c6ee3b5",
+      "emodeId": 2
+    },
+    {
+      "market": "eearn-usdc",
+      "asset": "EEARN",
+      "reward": "USDC",
+      "amount": 0.000025,
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "market": "eearn-usdc",
+      "asset": "USDC",
+      "reward": "USDC",
+      "amount": 0.000003,
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "market": "main",
+      "asset": "HASUI",
+      "reward": "CERT",
+      "amount": 0.000629989,
+      "address": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c"
+    },
+    {
+      "market": "main",
+      "asset": "SUI",
+      "reward": "CERT",
+      "amount": 0.000517909,
+      "address": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c"
+    },
+    {
+      "market": "main",
+      "asset": "SUI",
+      "reward": "CERT",
+      "amount": 0.000318242,
+      "address": "0x90e5e4226add16f2a0ebead877efda722eba09ed51b74ba9d52016e74578696c"
+    },
+    {
+      "market": "main",
+      "asset": "USDSUI",
+      "reward": "CERT",
+      "amount": 0.000104827,
+      "address": "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd"
+    },
+    {
+      "market": "main",
+      "asset": "USDC",
+      "reward": "CERT",
+      "amount": 0.000019975,
+      "address": "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd"
+    },
+    {
+      "market": "main",
+      "asset": "CERT",
+      "reward": "CERT",
+      "amount": 0.000098691,
+      "address": "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09"
+    },
+    {
+      "market": "main",
+      "asset": "SUI",
+      "reward": "CERT",
+      "amount": 0.000047389,
+      "address": "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09"
+    },
+    {
+      "market": "main",
+      "asset": "CERT",
+      "reward": "CERT",
+      "amount": 0.000726181,
+      "address": "0x88690a9372eb123ee5ecb23b1abebe0f07e4d0026f9e1ddaec015567443f7209",
+      "emodeId": 0
+    },
+    {
+      "market": "main",
+      "asset": "SUI",
+      "reward": "CERT",
+      "amount": 0.000270584,
+      "address": "0x88690a9372eb123ee5ecb23b1abebe0f07e4d0026f9e1ddaec015567443f7209",
+      "emodeId": 0
+    },
+    {
+      "market": "main",
+      "asset": "USDSUI",
+      "reward": "CERT",
+      "amount": 0.000624302,
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "market": "main",
+      "asset": "WAL",
+      "reward": "WAL",
+      "amount": 0.115357367,
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "market": "main",
+      "asset": "DEEP",
+      "reward": "DEEP",
+      "amount": 0.001414,
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "market": "main",
+      "asset": "SUI",
+      "reward": "CERT",
+      "amount": 0.000012825,
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "market": "main",
+      "asset": "CERT",
+      "reward": "CERT",
+      "amount": 0.001128488,
+      "address": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910"
+    },
+    {
+      "market": "main",
+      "asset": "SUI",
+      "reward": "CERT",
+      "amount": 0.001198276,
+      "address": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910"
+    },
+    {
+      "market": "main",
+      "asset": "USDSUI",
+      "reward": "CERT",
+      "amount": 0.007762456,
+      "address": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07"
+    },
+    {
+      "market": "main",
+      "asset": "USDC",
+      "reward": "CERT",
+      "amount": 0.007831822,
+      "address": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07"
+    },
+    {
+      "market": "vsui-usdc",
+      "asset": "USDC",
+      "reward": "CERT",
+      "amount": 0.000624393,
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "market": "wbtc-usdc",
+      "asset": "USDC",
+      "reward": "CERT",
+      "amount": 0.001371079,
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "market": "rwa",
+      "asset": "XAUM",
+      "reward": "DEEP",
+      "amount": 0.204135,
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    },
+    {
+      "market": "rwa",
+      "asset": "XAGM",
+      "reward": "DEEP",
+      "amount": 0.067238,
+      "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db"
+    }
+  ],
+  "perCap": [
+    {
+      "key": "200001",
+      "cap": "0x0acb275a64bf4536111427b5f1f8b151e9641c4915548ce7617750b7a3673ff7",
+      "inWalletQuery": false,
+      "rows": []
+    },
+    {
+      "key": "100001",
+      "cap": "0x53e095ae1f632257372e23a2f54002499a107dfdeae63100c117e3891f072327",
+      "inWalletQuery": false,
+      "rows": []
+    },
+    {
+      "key": "300001",
+      "cap": "0x90e5e4226add16f2a0ebead877efda722eba09ed51b74ba9d52016e74578696c",
+      "inWalletQuery": true,
+      "rows": [
+        {
+          "market": "main",
+          "asset": "SUI",
+          "reward": "CERT",
+          "amount": 0.000318243,
+          "address": "0x90e5e4226add16f2a0ebead877efda722eba09ed51b74ba9d52016e74578696c"
+        }
+      ]
+    },
+    {
+      "key": "500001",
+      "cap": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c",
+      "inWalletQuery": true,
+      "rows": [
+        {
+          "market": "main",
+          "asset": "HASUI",
+          "reward": "CERT",
+          "amount": 0.000629992,
+          "address": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c"
+        },
+        {
+          "market": "main",
+          "asset": "SUI",
+          "reward": "CERT",
+          "amount": 0.000517912,
+          "address": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c"
+        }
+      ]
+    },
+    {
+      "key": "700001",
+      "cap": "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd",
+      "inWalletQuery": true,
+      "rows": [
+        {
+          "market": "main",
+          "asset": "USDSUI",
+          "reward": "CERT",
+          "amount": 0.000104827,
+          "address": "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd"
+        },
+        {
+          "market": "main",
+          "asset": "USDC",
+          "reward": "CERT",
+          "amount": 0.000019975,
+          "address": "0xe88f36ce2eec42f99bdfedc01a5cbaa30d8be910f0a95018a4c6c0e8242bfedd"
+        }
+      ]
+    },
+    {
+      "key": "400001",
+      "cap": "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09",
+      "inWalletQuery": true,
+      "rows": [
+        {
+          "market": "main",
+          "asset": "CERT",
+          "reward": "CERT",
+          "amount": 0.000098691,
+          "address": "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09"
+        },
+        {
+          "market": "main",
+          "asset": "SUI",
+          "reward": "CERT",
+          "amount": 0.000047389,
+          "address": "0x3e4942d691c3e2fa71b95fc3904490854901b17a189efda5072f76946efd7d09"
+        }
+      ]
+    },
+    {
+      "key": "400002",
+      "cap": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910",
+      "inWalletQuery": true,
+      "rows": [
+        {
+          "market": "main",
+          "asset": "CERT",
+          "reward": "CERT",
+          "amount": 0.001128497,
+          "address": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910"
+        },
+        {
+          "market": "main",
+          "asset": "SUI",
+          "reward": "CERT",
+          "amount": 0.001198284,
+          "address": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910"
+        }
+      ]
+    },
+    {
+      "key": "700002",
+      "cap": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07",
+      "inWalletQuery": true,
+      "rows": [
+        {
+          "market": "main",
+          "asset": "USDSUI",
+          "reward": "CERT",
+          "amount": 0.007762562,
+          "address": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07"
+        },
+        {
+          "market": "main",
+          "asset": "USDC",
+          "reward": "CERT",
+          "amount": 0.007831927,
+          "address": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07"
+        }
+      ]
+    }
+  ]
+}

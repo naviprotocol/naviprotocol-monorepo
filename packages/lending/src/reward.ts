@@ -40,6 +40,7 @@ import BigNumber from 'bignumber.js'
 import packageJson from '../package.json'
 import { DEFAULT_MARKET_IDENTITY, getMarketConfig, loadMarketConfigs, MARKETS } from './market'
 import { getUserEModeCaps } from './emode'
+import { getUserMultiplyCaps, type MultiplyCap } from './account-cap'
 import { buildNaviOpenApiUrl, mergeServiceHeaders, resolveNaviOpenApiEndpoint } from './services'
 
 async function getLendingRewardsBatch(
@@ -49,6 +50,7 @@ async function getLendingRewardsBatch(
     market: string
     owner: string
     emodeId?: number
+    accountCap?: string
   }[],
   options?: Partial<SuiClientOption & EnvOption & ServiceOption>
 ): Promise<LendingReward[]> {
@@ -77,6 +79,7 @@ async function getLendingRewardsBatch(
     owner: string
     address: string
     emodeId?: number
+    accountCap?: string
   }[] = []
 
   // Per-task independent devInspect: previously all market + EMode cap moveCalls
@@ -152,7 +155,8 @@ async function getLendingRewardsBatch(
               market: task.market,
               owner: task.owner,
               address: task.address,
-              emodeId: task.emodeId
+              emodeId: task.emodeId,
+              accountCap: task.accountCap
             })
           }
         }
@@ -188,13 +192,19 @@ export async function getUserAvailableLendingRewards(
     return getMarketConfig(identity, { env: options?.env || 'prod' })
   })
 
-  // Do not silently swallow E-Mode cap failures: the previous catch fell back to
-  // an empty array, silently dropping E-Mode-related reward tasks (and masking
+  // Do not silently swallow E-Mode or Multiply cap failures: the previous catch fell
+  // back to an empty array, silently dropping Cap reward tasks (and masking
   // real endpoint/RPC errors). Throw so callers are aware instead of
   // returning incomplete results.
-  const emodeCaps: EModeCap[] = await getUserEModeCaps(address, options)
+  // Cap lists change when the wallet opens a position, so they are cached for a few minutes, not
+  // for the life of the process.
+  const capOptions = { ...options, cacheTime: DEFAULT_CACHE_TIME }
+  const [emodeCaps, multiplyCaps]: [EModeCap[], MultiplyCap[]] = await Promise.all([
+    getUserEModeCaps(address, capOptions),
+    getUserMultiplyCaps(address, capOptions)
+  ])
 
-  const tasks = markets
+  const tasks: Parameters<typeof getLendingRewardsBatch>[1] = markets
     .map((market) => {
       return {
         address,
@@ -213,9 +223,24 @@ export async function getUserAvailableLendingRewards(
             address: cap.accountCap,
             owner: address,
             market: market.key,
-            emodeId: cap.emodeId
+            emodeId: cap.emodeId,
+            accountCap: cap.accountCap
           }
         })
+    )
+    .concat(
+      // A Multiply Cap lends in its strategy's market only. A strategy this SDK does not know yet
+      // has no market here, so every requested market is queried rather than missing its rewards.
+      multiplyCaps.flatMap((cap) =>
+        markets
+          .filter((market) => !cap.market || market.key === cap.market)
+          .map((market) => ({
+            address: cap.accountOwner,
+            owner: address,
+            market: market.key,
+            accountCap: cap.accountCap
+          }))
+      )
     )
 
   return await getLendingRewardsBatch(address, tasks, options)
@@ -397,8 +422,9 @@ export async function claimLendingRewardsPTB(
       amount: number
       market: string
       owner: string
-      address: string
       isEMode: boolean
+      /** The Cap the reward accrued to; claimed with it and paid to `owner` */
+      accountCap?: string
     }
   >()
 
@@ -415,8 +441,9 @@ export async function claimLendingRewardsPTB(
           amount: 0,
           market,
           owner,
-          address,
-          isEMode: typeof emodeId !== 'undefined'
+          isEMode: typeof emodeId !== 'undefined',
+          // Rewards built before `accountCap` existed carry only `emodeId`; their `address` is the Cap.
+          accountCap: reward.accountCap ?? (typeof emodeId !== 'undefined' ? address : undefined)
         })
       }
 
@@ -432,7 +459,7 @@ export async function claimLendingRewardsPTB(
   // Process each reward coin type
   for (const [
     rewardCoinType,
-    { assetIds, ruleIds, amount, market, owner, address, isEMode }
+    { assetIds, ruleIds, amount, market, owner, isEMode, accountCap }
   ] of rewardMap) {
     const config = await getConfig({
       ...options,
@@ -461,8 +488,9 @@ export async function claimLendingRewardsPTB(
     if (options?.customCoinReceive) {
       let rewardBalance
 
-      // Claim rewards with or without account capability
-      if (options.accountCap) {
+      // A reward that accrued to a Cap is claimed with that Cap, whatever `options.accountCap` says.
+      const claimCap = accountCap ?? options.accountCap
+      if (claimCap) {
         rewardBalance = tx.moveCall({
           target: `${config.package}::incentive_v3::claim_reward_with_account_cap`,
           arguments: [
@@ -472,21 +500,7 @@ export async function claimLendingRewardsPTB(
             tx.object(matchedRewardFund), // Reward fund
             tx.pure.vector('string', assetIds), // Asset IDs
             tx.pure.vector('address', ruleIds), // Rule IDs
-            parseTxValue(options.accountCap, tx.object) // Account capability
-          ],
-          typeArguments: [coinType]
-        })
-      } else if (isEMode) {
-        rewardBalance = tx.moveCall({
-          target: `${config.package}::incentive_v3::claim_reward_with_account_cap`,
-          arguments: [
-            tx.object('0x06'), // Clock object
-            tx.object(config.incentiveV3), // Incentive V3 contract
-            tx.object(config.storage), // Protocol storage
-            tx.object(matchedRewardFund), // Reward fund
-            tx.pure.vector('string', assetIds), // Asset IDs
-            tx.pure.vector('address', ruleIds), // Rule IDs
-            parseTxValue(address, tx.object) // Account capability
+            parseTxValue(claimCap, tx.object) // Account capability
           ],
           typeArguments: [coinType]
         })
@@ -551,7 +565,8 @@ export async function claimLendingRewardsPTB(
       }
     } else {
       // Standard reward claiming without custom handling
-      if (!!options?.accountCap || isEMode) {
+      const claimCap = accountCap ?? options?.accountCap
+      if (claimCap) {
         const rewardBalance = tx.moveCall({
           target: `${config.package}::incentive_v3::claim_reward_with_account_cap`,
           arguments: [
@@ -561,7 +576,7 @@ export async function claimLendingRewardsPTB(
             tx.object(matchedRewardFund), // Reward fund
             tx.pure.vector('string', assetIds), // Asset IDs
             tx.pure.vector('address', ruleIds), // Rule IDs
-            parseTxValue(options?.accountCap || address, tx.object) // Account capability
+            parseTxValue(claimCap, tx.object) // Account capability
           ],
           typeArguments: [coinType]
         })
@@ -574,7 +589,7 @@ export async function claimLendingRewardsPTB(
 
         tx.transferObjects(
           [rewardCoin],
-          parseTxValue(options?.accountCap || owner, tx.pure.address)
+          parseTxValue(accountCap ? owner : options?.accountCap || owner, tx.pure.address)
         )
       } else {
         tx.moveCall({
