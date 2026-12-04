@@ -6,7 +6,7 @@
  */
 
 import { getConfig, DEFAULT_CACHE_TIME } from './config'
-import type { CacheOption, EnvOption, SuiClientOption } from './types'
+import type { CacheOption, EnvOption, ServiceOption, SuiClientOption } from './types'
 import { Transaction, TransactionResult } from '@mysten/sui/transactions'
 import { bcs } from '@mysten/sui/bcs'
 import { normalizeStructTag, normalizeSuiAddress } from '@mysten/sui/utils'
@@ -14,10 +14,13 @@ import {
   devInspectTransaction,
   multiGetSuiObjects,
   parseTxValue,
+  requestHeaders,
   suiClient,
   withCache,
   withSingleton
 } from './utils'
+import { getMarketConfig } from './market'
+import { buildNaviOpenApiUrl, mergeServiceHeaders, resolveNaviOpenApiEndpoint } from './services'
 
 /**
  * Create an account capability transaction in the PTB (Programmable Transaction Block)
@@ -70,11 +73,14 @@ export const MULTIPLY_CAP_REGISTRY = Object.freeze({
 })
 
 /**
- * The lending market each Multiply strategy lends in, by Registry strategy id. A Cap only ever
- * holds a position in its strategy's market. Taken from the open-api strategy registry, retired
- * strategies included: 1 vsui-sui and 2 hasui-sui (isolated markets), 3 short-sui, 4 vSUI/SUI,
- * 5 haSUI/SUI, 6 long-sui and 7 USDSUI/USDC (main market). Every version of a strategy id has
- * lent in the same market.
+ * The lending market each Multiply strategy lends in, by Registry strategy id, as of this SDK
+ * release. A Cap only ever holds a position in its strategy's market. Retired strategies
+ * included: 1 vsui-sui and 2 hasui-sui (isolated markets), 3 short-sui, 4 vSUI/SUI, 5 haSUI/SUI,
+ * 6 long-sui and 7 USDSUI/USDC (main market). Every version of a strategy id has lent in the same
+ * market.
+ *
+ * Strategies added later come from open-api, see `getMultiplyStrategyMarkets`; this table is the
+ * fallback when open-api cannot be read.
  */
 export const MULTIPLY_STRATEGY_MARKETS: Readonly<Record<number, string>> = Object.freeze({
   1: 'vsui-sui',
@@ -86,6 +92,76 @@ export const MULTIPLY_STRATEGY_MARKETS: Readonly<Record<number, string>> = Objec
   7: 'main'
 })
 
+const MULTIPLY_CONFIG_TIMEOUT = 5000
+
+/**
+ * Strategy id → market from open-api's `/navi/multiply/config`, which lists every registered
+ * strategy. A strategy id listed under two markets, or under a market this SDK cannot resolve,
+ * maps to undefined, so its Caps are queried in every market. Throws on any failure.
+ */
+const fetchMultiplyStrategyMarkets = withCache(
+  withSingleton(
+    async (
+      options: Partial<ServiceOption & CacheOption>
+    ): Promise<Record<number, string | undefined>> => {
+      // The endpoint answers any query parameter with 400.
+      const url = buildNaviOpenApiUrl('/navi/multiply/config', options)
+      const controller = new AbortController()
+      const timer = setTimeout(() => controller.abort(), MULTIPLY_CONFIG_TIMEOUT)
+      const json: any = await fetch(url, {
+        headers: mergeServiceHeaders(requestHeaders, resolveNaviOpenApiEndpoint(options)),
+        signal: controller.signal
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`)
+          return res.json()
+        })
+        .finally(() => clearTimeout(timer))
+      const strategies = json?.data?.strategies
+      if (!Array.isArray(strategies)) throw new Error('Invalid /navi/multiply/config response')
+
+      const markets: Record<number, string | undefined> = {}
+      for (const strategy of strategies) {
+        const id = Number(strategy?.registryKey?.strategyNumericId)
+        if (!Number.isSafeInteger(id)) throw new Error('Invalid /navi/multiply/config response')
+        let market: string | undefined = strategy?.market
+        try {
+          market = getMarketConfig(market as string, { env: 'prod' }).key
+        } catch {
+          market = undefined
+        }
+        markets[id] = id in markets && markets[id] !== market ? undefined : market
+      }
+      return markets
+    }
+  )
+)
+
+/**
+ * The market of each Multiply strategy id: open-api's strategy config over the built-in
+ * `MULTIPLY_STRATEGY_MARKETS`, so a strategy added after this SDK release still maps to its
+ * market. Never throws: when open-api cannot be read it returns the built-in table and logs a
+ * warning. A strategy id missing from both, or mapped to undefined, has no known market.
+ */
+export const getMultiplyStrategyMarkets = async (
+  options?: Partial<ServiceOption & CacheOption>
+): Promise<Readonly<Record<number, string | undefined>>> => {
+  try {
+    const loaded = await fetchMultiplyStrategyMarkets({
+      cacheTime: DEFAULT_CACHE_TIME,
+      ...(options?.services ? { services: options.services } : {}),
+      ...(options?.disableCache ? { disableCache: true } : {})
+    })
+    return { ...MULTIPLY_STRATEGY_MARKETS, ...loaded }
+  } catch (error) {
+    console.warn(
+      '[@naviprotocol/lending] Failed to load Multiply strategies, using the built-in markets',
+      error
+    )
+    return MULTIPLY_STRATEGY_MARKETS
+  }
+}
+
 export type MultiplyCap = {
   /** AccountCap object id, held by the wallet; the claim is made with it */
   accountCap: string
@@ -93,7 +169,7 @@ export type MultiplyCap = {
   accountOwner: string
   strategyNumericId: number
   strategyVersion: number
-  /** The market the Cap lends in, or undefined for a strategy id this SDK does not know yet */
+  /** The market the Cap lends in, or undefined when its strategy's market is not known */
   market?: string
 }
 
@@ -106,6 +182,7 @@ export type MultiplyCap = {
  * than one strategy is returned once.
  *
  * Each Cap holds its own lending account, so its rewards accrue to `accountOwner`, not the wallet.
+ * Its market comes from `getMultiplyStrategyMarkets`, so open-api's `services` option applies.
  *
  * @returns The Caps with their strategy and market; empty off prod, where there is no Multiply Registry
  */
@@ -113,11 +190,13 @@ export const getUserMultiplyCaps = withCache(
   withSingleton(
     async (
       address: string,
-      options?: Partial<SuiClientOption & EnvOption & CacheOption>
+      options?: Partial<SuiClientOption & EnvOption & CacheOption & ServiceOption>
     ): Promise<MultiplyCap[]> => {
       if ((options?.env ?? 'prod') !== 'prod') return []
       const client = options?.client ?? suiClient
       const wallet = normalizeSuiAddress(address)
+      // Read alongside the Registry; never throws.
+      const strategyMarkets = getMultiplyStrategyMarkets(options)
       const tx = new Transaction()
       tx.moveCall({
         target: `${MULTIPLY_CAP_REGISTRY.packageId}::multiply_registry::find_user_mul_account_caps`,
@@ -139,10 +218,11 @@ export const getUserMultiplyCaps = withCache(
 
       // One entry per Cap. A Cap under strategies in different markets keeps no market, so it is
       // queried in every market.
+      const marketOf = await strategyMarkets
       const registered = new Map<string, Omit<MultiplyCap, 'accountOwner'>>()
       capIds.forEach((id, i) => {
         const accountCap = normalizeSuiAddress(id)
-        const market = MULTIPLY_STRATEGY_MARKETS[Number(ids[i])]
+        const market = marketOf[Number(ids[i])]
         const seen = registered.get(accountCap)
         if (seen) {
           if (seen.market !== market) seen.market = undefined

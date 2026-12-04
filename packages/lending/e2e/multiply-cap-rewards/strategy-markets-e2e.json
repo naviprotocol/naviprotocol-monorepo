@@ -1,0 +1,196 @@
+{
+  "openApi": "https://open-api.naviprotocol.io/api",
+  "wallet": "0xc41d2d2b2988e00f9b64e7c41a5e70ef58a3ef835703eeb6bf1bd17a9497d9fe",
+  "at": "2026-12-04T06:36:32.126Z",
+  "config": {
+    "configVersion": "43d13bee9c0c3028fed1a1a6e5a759b0a8178e5c8950b51340db90d859b97d0b",
+    "strategies": [
+      {
+        "id": "main-vsui-sui",
+        "market": "main",
+        "registryKey": {
+          "strategyNumericId": "4",
+          "strategyVersion": "2"
+        }
+      },
+      {
+        "id": "main-hasui-sui",
+        "market": "main",
+        "registryKey": {
+          "strategyNumericId": "5",
+          "strategyVersion": "1"
+        }
+      },
+      {
+        "id": "main-usdsui-usdc",
+        "market": "main",
+        "registryKey": {
+          "strategyNumericId": "7",
+          "strategyVersion": "2"
+        }
+      },
+      {
+        "id": "isolated-vsui-sui",
+        "market": "vsui-sui",
+        "registryKey": {
+          "strategyNumericId": "9",
+          "strategyVersion": "1"
+        }
+      }
+    ],
+    "sdkMarkets": {
+      "1": "vsui-sui",
+      "2": "hasui-sui",
+      "3": "main",
+      "4": "main",
+      "5": "main",
+      "6": "main",
+      "7": "main",
+      "9": "vsui-sui"
+    },
+    "requests": [
+      "https://open-api.naviprotocol.io/api/navi/multiply/config"
+    ]
+  },
+  "down": {
+    "sdkMarkets": {
+      "1": "vsui-sui",
+      "2": "hasui-sui",
+      "3": "main",
+      "4": "main",
+      "5": "main",
+      "6": "main",
+      "7": "main"
+    },
+    "warnings": [
+      "[@naviprotocol/lending] Failed to load Multiply strategies, using the built-in markets TypeError: fetch failed"
+    ]
+  },
+  "prod": {
+    "status": 200,
+    "sdkMarkets": {
+      "1": "vsui-sui",
+      "2": "hasui-sui",
+      "3": "main",
+      "4": "main",
+      "5": "main",
+      "6": "main",
+      "7": "main",
+      "9": "vsui-sui"
+    },
+    "warnings": []
+  },
+  "rewards": {
+    "caps": [
+      {
+        "accountCap": "0x702bf2f9c894bbbd1dbbc4cd9c41db649b3378cf7032f614151c3dcb4b8fc966",
+        "strategyNumericId": 4,
+        "strategyVersion": 1,
+        "market": "main",
+        "accountOwner": "0x702bf2f9c894bbbd1dbbc4cd9c41db649b3378cf7032f614151c3dcb4b8fc966",
+        "marketWhenDown": "main"
+      },
+      {
+        "accountCap": "0x643038199b7f0e992da123498b58a6ccede74d1916aa943f1ecf82605c5ae414",
+        "strategyNumericId": 6,
+        "strategyVersion": 1,
+        "market": "main",
+        "accountOwner": "0x643038199b7f0e992da123498b58a6ccede74d1916aa943f1ecf82605c5ae414",
+        "marketWhenDown": "main"
+      },
+      {
+        "accountCap": "0x9f888acf13a9a60c9cd413ca6292b7e4c0ae5c23f643940d61c5876fd35610e7",
+        "strategyNumericId": 4,
+        "strategyVersion": 2,
+        "market": "main",
+        "accountOwner": "0x9f888acf13a9a60c9cd413ca6292b7e4c0ae5c23f643940d61c5876fd35610e7",
+        "marketWhenDown": "main"
+      },
+      {
+        "accountCap": "0xe139f93feff21d4ff719646b9e0048d4d028f5f4fffebb5c2b38bbc002858552",
+        "strategyNumericId": 5,
+        "strategyVersion": 1,
+        "market": "main",
+        "accountOwner": "0xe139f93feff21d4ff719646b9e0048d4d028f5f4fffebb5c2b38bbc002858552",
+        "marketWhenDown": "main"
+      },
+      {
+        "accountCap": "0xed7a3b0edcea524b356bb42e2e8bc9be476ee854251b10ad97f51be3a62ed318",
+        "strategyNumericId": 9,
+        "strategyVersion": 1,
+        "market": "vsui-sui",
+        "accountOwner": "0xed7a3b0edcea524b356bb42e2e8bc9be476ee854251b10ad97f51be3a62ed318",
+        "marketWhenDown": null
+      }
+    ],
+    "marketsQueriedPerCap": {
+      "config": {
+        "0x702bf2f9c894bbbd1dbbc4cd9c41db649b3378cf7032f614151c3dcb4b8fc966": 1,
+        "0x643038199b7f0e992da123498b58a6ccede74d1916aa943f1ecf82605c5ae414": 1,
+        "0x9f888acf13a9a60c9cd413ca6292b7e4c0ae5c23f643940d61c5876fd35610e7": 1,
+        "0xe139f93feff21d4ff719646b9e0048d4d028f5f4fffebb5c2b38bbc002858552": 1,
+        "0xed7a3b0edcea524b356bb42e2e8bc9be476ee854251b10ad97f51be3a62ed318": 1
+      },
+      "down": {
+        "0x702bf2f9c894bbbd1dbbc4cd9c41db649b3378cf7032f614151c3dcb4b8fc966": 1,
+        "0x643038199b7f0e992da123498b58a6ccede74d1916aa943f1ecf82605c5ae414": 1,
+        "0x9f888acf13a9a60c9cd413ca6292b7e4c0ae5c23f643940d61c5876fd35610e7": 1,
+        "0xe139f93feff21d4ff719646b9e0048d4d028f5f4fffebb5c2b38bbc002858552": 1,
+        "0xed7a3b0edcea524b356bb42e2e8bc9be476ee854251b10ad97f51be3a62ed318": 13
+      }
+    },
+    "rows": {
+      "config": 16,
+      "down": 16
+    },
+    "newCapRowsWhenDown": [],
+    "sameRows": true
+  },
+  "badConfig": {
+    "served": [
+      {
+        "market": "main",
+        "registryKey": {
+          "strategyNumericId": "4",
+          "strategyVersion": "2"
+        }
+      },
+      {
+        "market": "main",
+        "registryKey": {
+          "strategyNumericId": "5",
+          "strategyVersion": "1"
+        }
+      },
+      {
+        "market": "main",
+        "registryKey": {
+          "strategyNumericId": "7",
+          "strategyVersion": "2"
+        }
+      },
+      {
+        "market": "no-such-market",
+        "registryKey": {
+          "strategyNumericId": "9",
+          "strategyVersion": "1"
+        }
+      },
+      {
+        "market": "vsui-sui",
+        "registryKey": {
+          "strategyNumericId": "5",
+          "strategyVersion": "2"
+        }
+      }
+    ],
+    "sdkMarkets": {
+      "1": "vsui-sui",
+      "2": "hasui-sui",
+      "3": "main",
+      "4": "main",
+      "6": "main",
+      "7": "main"
+    }
+  }
+}
