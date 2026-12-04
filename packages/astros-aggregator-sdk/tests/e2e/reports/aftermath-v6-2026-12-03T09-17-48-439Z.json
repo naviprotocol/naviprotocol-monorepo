@@ -1,0 +1,236 @@
+{
+  "mode": "synthetic",
+  "grpc": "fullnode.mainnet.sui.io",
+  "sender": "0x60dd01bc037e2c1ea2aaf02187701f9f4453ba323338d2f2f521957065b0984d",
+  "aftermathPackageId": "0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf",
+  "failed": 0,
+  "rows": [
+    {
+      "case": "SUI->afSUI 10 SUI",
+      "routes": 1,
+      "hops": 1,
+      "nonAftermath": 0,
+      "quoteOut": "9291047901",
+      "sdkOk": true,
+      "calledPackages": [
+        "0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf"
+      ],
+      "received": "9291047901",
+      "receivedMinusQuote": "0",
+      "referenceOut": "9291047901",
+      "sameState": true,
+      "controlPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "controlError": "{\"$kind\":\"MoveAbort\",\"message\":\"MoveAbort in 5th command, abort code: 63, in '0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7::pool_registry::assert_correct_package' (instruction 17)\",\"command\":4,\"MoveAbort\":{\"abortCode\":\"63\",\"location\":{\"package\":\"0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7\",\"module\":\"pool_registry\",\"function\":18,\"instruction\":17,\"functio",
+      "controlAborts63": true,
+      "result": "pass",
+      "attempts": 1
+    },
+    {
+      "case": "SUI->USDC 100 SUI",
+      "routes": 1,
+      "hops": 1,
+      "nonAftermath": 0,
+      "quoteOut": "62930934",
+      "sdkOk": true,
+      "calledPackages": [
+        "0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf"
+      ],
+      "received": "62930934",
+      "receivedMinusQuote": "0",
+      "referenceOut": "62930934",
+      "sameState": true,
+      "controlPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "controlError": "{\"$kind\":\"MoveAbort\",\"message\":\"MoveAbort in 5th command, abort code: 63, in '0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7::pool_registry::assert_correct_package' (instruction 17)\",\"command\":4,\"MoveAbort\":{\"abortCode\":\"63\",\"location\":{\"package\":\"0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7\",\"module\":\"pool_registry\",\"function\":18,\"instruction\":17,\"functio",
+      "controlAborts63": true,
+      "result": "pass",
+      "attempts": 1
+    },
+    {
+      "case": "USDC->SUI 50 USDC",
+      "routes": 1,
+      "hops": 1,
+      "nonAftermath": 0,
+      "quoteOut": "78608124542",
+      "sdkOk": true,
+      "calledPackages": [
+        "0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf"
+      ],
+      "received": "78608124542",
+      "receivedMinusQuote": "0",
+      "referenceOut": "78608124542",
+      "sameState": true,
+      "controlPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "controlError": "{\"$kind\":\"MoveAbort\",\"message\":\"MoveAbort in 6th command, abort code: 63, in '0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7::pool_registry::assert_correct_package' (instruction 17)\",\"command\":5,\"MoveAbort\":{\"abortCode\":\"63\",\"location\":{\"package\":\"0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7\",\"module\":\"pool_registry\",\"function\":18,\"instruction\":17,\"functio",
+      "controlAborts63": true,
+      "result": "pass",
+      "attempts": 1
+    },
+    {
+      "case": "SUI->haSUI 8-coin",
+      "routes": 1,
+      "hops": 1,
+      "nonAftermath": 0,
+      "quoteOut": "4578995169",
+      "sdkOk": true,
+      "calledPackages": [
+        "0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf"
+      ],
+      "received": "4578995169",
+      "receivedMinusQuote": "0",
+      "referenceOut": "4578995169",
+      "sameState": true,
+      "controlPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "controlError": "{\"$kind\":\"MoveAbort\",\"message\":\"MoveAbort in 5th command, abort code: 63, in '0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7::pool_registry::assert_correct_package' (instruction 17)\",\"command\":4,\"MoveAbort\":{\"abortCode\":\"63\",\"location\":{\"package\":\"0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7\",\"module\":\"pool_registry\",\"function\":18,\"instruction\":17,\"functio",
+      "controlAborts63": true,
+      "result": "pass",
+      "attempts": 1
+    },
+    {
+      "case": "SUI->USDC stable 3-coin",
+      "routes": 1,
+      "hops": 1,
+      "nonAftermath": 0,
+      "quoteOut": "6176",
+      "sdkOk": true,
+      "calledPackages": [
+        "0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf"
+      ],
+      "received": "6176",
+      "receivedMinusQuote": "0",
+      "referenceOut": "6176",
+      "sameState": true,
+      "controlPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "controlError": "{\"$kind\":\"MoveAbort\",\"message\":\"MoveAbort in 5th command, abort code: 63, in '0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7::pool_registry::assert_correct_package' (instruction 17)\",\"command\":4,\"MoveAbort\":{\"abortCode\":\"63\",\"location\":{\"package\":\"0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7\",\"module\":\"pool_registry\",\"function\":18,\"instruction\":17,\"functio",
+      "controlAborts63": true,
+      "result": "pass",
+      "attempts": 1
+    },
+    {
+      "case": "SUI->afSUI->SUI 2 hops",
+      "routes": 1,
+      "hops": 2,
+      "nonAftermath": 0,
+      "quoteOut": "19635176951",
+      "sdkOk": true,
+      "calledPackages": [
+        "0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf"
+      ],
+      "received": "19635176951",
+      "receivedMinusQuote": "0",
+      "referenceOut": "19635176951",
+      "sameState": true,
+      "controlPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "controlError": "{\"$kind\":\"MoveAbort\",\"message\":\"MoveAbort in 5th command, abort code: 63, in '0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7::pool_registry::assert_correct_package' (instruction 17)\",\"command\":4,\"MoveAbort\":{\"abortCode\":\"63\",\"location\":{\"package\":\"0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7\",\"module\":\"pool_registry\",\"function\":18,\"instruction\":17,\"functio",
+      "controlAborts63": true,
+      "result": "pass",
+      "attempts": 1
+    },
+    {
+      "case": "SUI->afSUI->AUSD 2 hops",
+      "routes": 1,
+      "hops": 2,
+      "nonAftermath": 0,
+      "quoteOut": "10744158",
+      "sdkOk": true,
+      "calledPackages": [
+        "0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf"
+      ],
+      "received": "10744158",
+      "receivedMinusQuote": "0",
+      "referenceOut": "10744158",
+      "sameState": true,
+      "controlPackages": [
+        "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+      ],
+      "controlError": "{\"$kind\":\"MoveAbort\",\"message\":\"MoveAbort in 5th command, abort code: 63, in '0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7::pool_registry::assert_correct_package' (instruction 17)\",\"command\":4,\"MoveAbort\":{\"abortCode\":\"63\",\"location\":{\"package\":\"0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7\",\"module\":\"pool_registry\",\"function\":18,\"instruction\":17,\"functio",
+      "controlAborts63": true,
+      "result": "pass",
+      "attempts": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "A5 getQuoteInternal sends find_routes version=22",
+      "ok": true,
+      "informational": false,
+      "detail": {
+        "versions": [
+          "22"
+        ]
+      }
+    },
+    {
+      "name": "A6 prod find_routes (version 22) SUI->USDC builds and simulates",
+      "ok": true,
+      "informational": false,
+      "detail": {
+        "providers": [
+          "alphafi",
+          "bluefin"
+        ],
+        "amount_out": 632292,
+        "success": true
+      }
+    },
+    {
+      "name": "A7 delivered v6 (= built-in) is accepted",
+      "ok": true,
+      "informational": false,
+      "detail": [
+        {
+          "dex": "aftermath",
+          "used": "delivered",
+          "package": "0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf"
+        }
+      ]
+    },
+    {
+      "name": "A7 built-in v5 + delivered v6 → lineage accepted, calls v6, succeeds",
+      "ok": true,
+      "informational": false,
+      "detail": {
+        "decisions": [
+          {
+            "dex": "aftermath",
+            "used": "delivered",
+            "package": "0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf"
+          }
+        ],
+        "packages": [
+          "0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf"
+        ],
+        "success": true
+      }
+    },
+    {
+      "name": "A7 built-in restored after the lagging build",
+      "ok": true,
+      "informational": false,
+      "detail": "0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf"
+    },
+    {
+      "name": "A8 built-in v6 + delivered v5 → accepted (same lineage), aborts 63 (known; backend must deliver v6)",
+      "ok": true,
+      "informational": true,
+      "detail": {
+        "packages": [
+          "0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7"
+        ],
+        "success": false,
+        "error": "{\"$kind\":\"MoveAbort\",\"message\":\"MoveAbort in 5th command, abort code: 63, in '0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7::pool_registry::assert_correct_package' (instruction 17)\",\"command\":4,\"MoveAbort\":{\"abortCode\":\"63\",\"location\":{\"package\":\"0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7\",\"module\":\"pool_registry\",\"function\":18,\"instruction\":17,\"functio"
+      }
+    }
+  ]
+}

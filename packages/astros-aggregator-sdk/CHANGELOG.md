@@ -1,5 +1,27 @@
 # @naviprotocol/astros-aggregator-sdk
 
+## 2.0.12
+
+### Patch Changes
+
+- Contract addresses delivered with the route: when the `find_routes` response carries
+  `contracts: { v: 1, items: { <dex>: { package, api } } }`, the swap for that DEX calls the
+  delivered package instead of the built-in one, so an address-only protocol upgrade no longer
+  needs an SDK release. A delivered package is used only if the DEX is overridable, the address
+  is well formed, `api` matches the interface this SDK builds, and its on-chain original id is one
+  of the DEX's official lineages (only the holder of that UpgradeCap can publish into it). Any
+  other case, a failed lookup or a lookup slower than 5 s falls back to the built-in address.
+- The override is scoped to one transaction build; concurrent builds keep their own targets and
+  `AggregatorConfig` is never mutated.
+- Older SDKs ignore `contracts`.
+- Aftermath swaps call amm v6 (`0xe52057ba…`) `swap::swap_exact_in` instead of v5. Since
+  2026-12-02 the Aftermath PoolRegistry is at protocol version 5 and v5 (accepts at most 4)
+  aborts with code 63 in `pool_registry::assert_correct_package`, so 2.0.10 / 2.0.11 can no longer
+  swap through Aftermath. v6 keeps the same `swap_exact_in` signature and swap path (same original
+  id `0xefe170ec…`, so the route contracts also accept a delivered v6).
+- Bump the `find_routes` client version from 21 to 22: the backend returns Aftermath routes only
+  to version 22 and above.
+
 ## 2.0.11
 
 ### Patch Changes

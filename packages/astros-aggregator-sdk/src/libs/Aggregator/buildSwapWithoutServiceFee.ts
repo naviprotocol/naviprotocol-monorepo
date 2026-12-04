@@ -2,28 +2,29 @@ import { Transaction, TransactionResult } from '@mysten/sui/transactions'
 import { Quote, SingleCoinTransactionResult } from '../../types'
 import { AggregatorConfig } from './config'
 import { Dex } from '../../types'
-import { makeCETUSPTB } from './Dex/cetus'
-import { makeTurbosPTB } from './Dex/turbos'
-import { makeKriyaV2PTB } from './Dex/KriyaV2'
-import { makeKriyaV3PTB } from './Dex/kriyaV3'
-import { makeAftermathPTB } from './Dex/aftermath'
-import { makeDeepbookPTB } from './Dex/deepbook'
-import { makeBluefinPTB } from './Dex/bluefin'
-import { makeMAGMAPTB } from './Dex/magma'
-import { makeVSUIPTB } from './Dex/vSui'
-import { makeAlphafiPTB } from './Dex/alphafi'
-import { makeHaWalPTB } from './Dex/haWal'
-import { makeAfSuiPTB } from './Dex/afSui'
-import { makeFlowxAmmPTB } from './Dex/flowxAmm'
-import { makeHASUIPTB } from './Dex/haSui'
-import { makeMomentumPTB } from './Dex/momentum'
+import { makeCETUSPTB as _makeCETUSPTB } from './Dex/cetus'
+import { makeTurbosPTB as _makeTurbosPTB } from './Dex/turbos'
+import { makeKriyaV2PTB as _makeKriyaV2PTB } from './Dex/KriyaV2'
+import { makeKriyaV3PTB as _makeKriyaV3PTB } from './Dex/kriyaV3'
+import { makeAftermathPTB as _makeAftermathPTB } from './Dex/aftermath'
+import { makeDeepbookPTB as _makeDeepbookPTB } from './Dex/deepbook'
+import { makeBluefinPTB as _makeBluefinPTB } from './Dex/bluefin'
+import { makeMAGMAPTB as _makeMAGMAPTB } from './Dex/magma'
+import { makeVSUIPTB as _makeVSUIPTB } from './Dex/vSui'
+import { makeAlphafiPTB as _makeAlphafiPTB } from './Dex/alphafi'
+import { makeHaWalPTB as _makeHaWalPTB } from './Dex/haWal'
+import { makeAfSuiPTB as _makeAfSuiPTB } from './Dex/afSui'
+import { makeFlowxAmmPTB as _makeFlowxAmmPTB } from './Dex/flowxAmm'
+import { makeHASUIPTB as _makeHASUIPTB } from './Dex/haSui'
+import { makeMomentumPTB as _makeMomentumPTB } from './Dex/momentum'
 import { getRemotePositiveSlippageSetting } from './getPositiveSlippageSetting'
-import { makeFLOWXPTB } from './Dex/flowx'
-import { makeMAGMAALMMPTB } from './Dex/magmaAlmm'
-import { makeCetusDlmmPTB } from './Dex/cetusDlmm'
+import { makeFLOWXPTB as _makeFLOWXPTB } from './Dex/flowx'
+import { makeMAGMAALMMPTB as _makeMAGMAALMMPTB } from './Dex/magmaAlmm'
+import { makeCetusDlmmPTB as _makeCetusDlmmPTB } from './Dex/cetusDlmm'
 import { parsePoolTypeArgs } from './utils'
 import { moveCallTransferNonzero } from '../PTB/commonFunctions'
 import type { SwapOptions } from '../../types'
+import { resolveRouteContracts, scopedBuilder } from './routeContracts'
 /**
  * Build a swap transaction without service fee
  * @param userAddress - The address of the user
@@ -48,6 +49,29 @@ export async function buildSwapWithoutServiceFee(
   const tokenA = quote.from
   const tokenB = quote.target
   const allPaths = JSON.parse(JSON.stringify(quote.routes))
+
+  // Contract addresses delivered with the route (see routeContracts.ts): each DEX builder runs with
+  // its verified override applied only for the duration of the call; anything unverified uses the built-in address.
+  const { overrides, decisions } = await resolveRouteContracts(quote)
+  if (ifPrint && decisions.length) console.log('route contracts:', decisions)
+  const makeCETUSPTB = scopedBuilder(overrides, Dex.CETUS, _makeCETUSPTB)
+  const makeTurbosPTB = scopedBuilder(overrides, Dex.TURBOS, _makeTurbosPTB)
+  const makeKriyaV2PTB = scopedBuilder(overrides, Dex.KRIYA_V2, _makeKriyaV2PTB)
+  const makeKriyaV3PTB = scopedBuilder(overrides, Dex.KRIYA_V3, _makeKriyaV3PTB)
+  const makeAftermathPTB = scopedBuilder(overrides, Dex.AFTERMATH, _makeAftermathPTB)
+  const makeDeepbookPTB = scopedBuilder(overrides, Dex.DEEPBOOK, _makeDeepbookPTB)
+  const makeBluefinPTB = scopedBuilder(overrides, Dex.BLUEFIN, _makeBluefinPTB)
+  const makeMAGMAPTB = scopedBuilder(overrides, Dex.MAGMA, _makeMAGMAPTB)
+  const makeVSUIPTB = scopedBuilder(overrides, Dex.VSUI, _makeVSUIPTB)
+  const makeAlphafiPTB = scopedBuilder(overrides, Dex.ALPHAFI, _makeAlphafiPTB)
+  const makeHaWalPTB = scopedBuilder(overrides, Dex.HAWAL, _makeHaWalPTB)
+  const makeAfSuiPTB = scopedBuilder(overrides, Dex.AFSUI, _makeAfSuiPTB)
+  const makeFlowxAmmPTB = scopedBuilder(overrides, Dex.FLOWX_AMM, _makeFlowxAmmPTB)
+  const makeHASUIPTB = scopedBuilder(overrides, Dex.HASUI, _makeHASUIPTB)
+  const makeMomentumPTB = scopedBuilder(overrides, Dex.MOMENTUM, _makeMomentumPTB)
+  const makeFLOWXPTB = scopedBuilder(overrides, Dex.FLOWX, _makeFLOWXPTB)
+  const makeMAGMAALMMPTB = scopedBuilder(overrides, Dex.MAGMA_ALMM, _makeMAGMAALMMPTB)
+  const makeCetusDlmmPTB = scopedBuilder(overrides, Dex.CETUS_DLMM, _makeCetusDlmmPTB)
 
   if (ifPrint) {
     console.log(`tokenA: ${tokenA}, tokenB: ${tokenB}`)
