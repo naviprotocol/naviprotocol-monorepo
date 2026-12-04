@@ -1,7 +1,17 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import type { AxiosAdapter, AxiosResponse } from 'axios'
 import { apiInstance } from '../src/config'
-import { BRIDGE_QUOTE_CAPABILITIES, getQuote, getTransaction, getWalletTransactions } from '../src'
+import {
+  BRIDGE_QUOTE_CAPABILITIES,
+  claim,
+  getQuote,
+  getSupportChains,
+  getSupportTokens,
+  getTransaction,
+  searchSupportTokens,
+  getWalletTransactions,
+  reportCctpTransaction
+} from '../src'
 
 const suiToken = {
   address: '0xsui',
@@ -47,7 +57,7 @@ afterEach(() => {
 
 describe('bridge API DTOs', () => {
   it('declares the quote types this SDK can execute', () => {
-    expect(BRIDGE_QUOTE_CAPABILITIES).toEqual({ fastMctp: '1' })
+    expect(BRIDGE_QUOTE_CAPABILITIES).toEqual({ fastMctp: '1', cctp: '1' })
   })
 
   it('requests quotes with v2 token params and normalizes string chain ids', async () => {
@@ -61,8 +71,12 @@ describe('bridge API DTOs', () => {
         amount: '1000000000',
         slippageBps: 50,
         referrerBps: 3,
-        fastMctp: '1'
+        fastMctp: '1',
+        cctp: '1'
       })
+      // not requested → not sent (axios drops undefined params)
+      expect(config.params.cctpMode).toBeUndefined()
+      expect(config.params.toAddress).toBeUndefined()
 
       return jsonResponse(config, {
         data: {
@@ -162,5 +176,73 @@ describe('bridge API DTOs', () => {
     await expect(getWalletTransactions('0xsender', 2, 5)).resolves.toEqual({
       transactions: [transaction]
     })
+  })
+
+  it('passes cctpMode and toAddress through to find_routes', async () => {
+    apiInstance.defaults.adapter = async (config) => {
+      expect(config.params).toMatchObject({
+        cctpMode: 'standard',
+        toAddress: '0xrecipient',
+        cctp: '1',
+        fastMctp: '1'
+      })
+      return jsonResponse(config, { data: { routes: [] } })
+    }
+
+    await expect(
+      getQuote(suiToken, usdcToken, '1', { cctpMode: 'standard', toAddress: '0xrecipient' })
+    ).resolves.toEqual({ routes: [] })
+  })
+
+  it('reports a CCTP transaction', async () => {
+    apiInstance.defaults.adapter = async (config) => {
+      expect(config.method).toBe('post')
+      expect(config.url).toBe('/bridge-swap/cctp/transactions')
+      expect(JSON.parse(config.data)).toEqual({ quoteId: 'q-1', txHash: '0xabc' })
+      return jsonResponse(config, { data: {} })
+    }
+
+    await expect(reportCctpTransaction('q-1', '0xabc')).resolves.toBeUndefined()
+  })
+
+  it('surfaces report failures to the caller', async () => {
+    apiInstance.defaults.adapter = async () => {
+      throw Object.assign(new Error('Request failed with status code 409'), {
+        response: { status: 409 }
+      })
+    }
+
+    await expect(reportCctpTransaction('q-1', '0xabc')).rejects.toThrow('409')
+  })
+
+  it('requests a claim and returns the transaction, encoding the hash', async () => {
+    const transaction = { id: 'a/b', bridgeProvider: 'cctp' }
+    apiInstance.defaults.adapter = async (config) => {
+      expect(config.method).toBe('post')
+      expect(config.url).toBe('/bridge-swap/transaction/a%2Fb/claim')
+      return jsonResponse(config, { data: { transaction } })
+    }
+
+    await expect(claim('a/b')).resolves.toEqual(transaction)
+  })
+
+  it('lists chains and tokens with the bridge scene', async () => {
+    const seen: unknown[] = []
+    apiInstance.defaults.adapter = async (config) => {
+      seen.push([config.url, config.params])
+      if (config.url === '/chains/list') return jsonResponse(config, { data: { chains: ['c'] } })
+      return jsonResponse(config, { data: { list: ['t'] } })
+    }
+
+    await expect(getSupportChains()).resolves.toEqual(['c'])
+    await expect(getSupportTokens(1999)).resolves.toEqual(['t'])
+    await expect(getSupportTokens(1, 2, 5)).resolves.toEqual(['t'])
+    await expect(searchSupportTokens(1, 'usd')).resolves.toEqual(['t'])
+    expect(seen).toEqual([
+      ['/chains/list', undefined],
+      ['/coins/support-token-list', { chain: 1999, page: 1, pageSize: 100, scene: 'bridge' }],
+      ['/coins/support-token-list', { chain: 1, page: 2, pageSize: 5, scene: 'bridge' }],
+      ['/coins/search', { chain: 1, keyword: 'usd', page: 1, pageSize: 30, scene: 'bridge' }]
+    ])
   })
 })
