@@ -1,0 +1,1300 @@
+{
+  "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+  "strategy": {
+    "id": "isolated-vsui-sui",
+    "registryKey": {
+      "strategyNumericId": "9",
+      "strategyVersion": "1"
+    },
+    "market": "vsui-sui",
+    "principalCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "collateralCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+    "debtCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "acceptedInputCoinTypes": [
+      "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT"
+    ]
+  },
+  "action": {
+    "type": "close",
+    "outputCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI"
+  },
+  "constraints": {
+    "minHealthFactor": "1.05",
+    "maxSlippageBps": 50
+  },
+  "expiresAt": 1796381171783,
+  "estimate": {
+    "inputs": [],
+    "outputs": [
+      {
+        "coinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+        "amount": "1056963106"
+      }
+    ],
+    "minOutputs": [
+      {
+        "coinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+        "amount": "1040821258"
+      }
+    ],
+    "healthFactor": null,
+    "leverage": null
+  },
+  "execution": {
+    "version": 4,
+    "funding": {
+      "kind": "none"
+    },
+    "snapshot": {
+      "collateralAmount": "2976640795",
+      "debtAmount": "2128633649",
+      "protocolCollateralAmount": "2976640795",
+      "protocolDebtAmount": "2128633649"
+    },
+    "market": {
+      "config": {
+        "package": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+        "storage": "0xafb982de1a436b1cc8a14ecd2d787762599b65d3a6b75b84b10939b1e17d9381",
+        "incentiveV2": "0xf87a8acb8b81d14307894d12595541a73f19933f88e1326d5be349c7a6f7559c",
+        "incentiveV3": "0x5a1d3333b37d206033bb49859d306e546cc8d9b81a0c854d899752227a91a2de",
+        "priceOracle": "0x1568865ed9a0b5ec414220e8f79b3d04c77acc82358f6e5ae4635687392ffbef",
+        "reserveParentId": "0xe6d4c6610b86ce7735ea754596d71d72d10c7980b5052fc3c8cdf8d09fea9b4b",
+        "uiGetter": "0xb2835db2b74f8ca7785582f26b1edaf01abeef39a8c1837561fa92db77feaec1",
+        "flashloanConfig": "0x1604482977ce1b31369326ec0405495ff37edc22977be21a7045f1642a5a0c30",
+        "flashloanSupportedAssets": "0x41eb8f448229fc251dadcfec9ac10035693cec1d1a59156d89984e28d9fc823d",
+        "oracle": {
+          "packageId": "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+          "updateFunction": "update_single_price_v3",
+          "hermesEndpoint": "https://open-api.naviprotocol.io/api/pyth-hermes-proxy",
+          "priceOracle": "0x1568865ed9a0b5ec414220e8f79b3d04c77acc82358f6e5ae4635687392ffbef",
+          "oracleAdminCap": "0x7204e37882baf10f31b66cd1ac78ac65b3b8ad29c265d1e474fb4b24ccd6d5b7",
+          "oracleConfig": "0x1afe1cb83634f581606cc73c4487ddd8cc39a944b951283af23f7d69d5589478",
+          "pythStateId": "0x03719fae774ddab3cfcaa53bbc046f0cbe21410019b6280811bf3f9f4b05839d",
+          "wormholeStateId": "0xdbca52b9fb4f712e25f61f974586d93ac541bcf8389564f0323bb07215168b5c",
+          "supraOracleHolder": "0xaa0315f0748c1f24ddb2b45f7939cff40f7a8104af5ccbc4a1d32f870c0b4105",
+          "sender": "0x39c70d4ce3ce769a46f46ad80184a88bc25be9b49545751f5425796ef0c3d9ba",
+          "gasObject": "0x1e30410559ed83708ee1bb6b21e3a1dae96f1768ce35ed8233590b130ddc0086",
+          "switchboardAggregator": "0x1fa7566f40f93cdbafd5a029a231e06664219444debb59beec2fe3f19ca08b7e",
+          "feeds": [
+            {
+              "oracleId": 0,
+              "assetId": 0,
+              "coinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+              "feedId": "0x2cab9b151ca1721624b09b421cc57d0bb26a1feb5da1f821492204b098ec35c9",
+              "pythPriceFeedId": "0x23d7315113f5b1d3ba7a83604c44b94d79f4fd69af77f804fc7f920a6dc65744",
+              "pythPriceInfoObject": "0x89b2add829cb6fcd017153fff428bc9faec4d06d643ecfc435af5b55a9e987f0",
+              "priceDecimal": 9,
+              "supraPairId": 90
+            },
+            {
+              "oracleId": 1,
+              "assetId": 1,
+              "coinType": "0x5d4b302506645c37ff133b98c4b50a5ae14841659738d6d733d59d0d217a93bf::coin::COIN",
+              "feedId": "0x70a79226dda5c080378b639d1bb540ddea64761629aa4ad7355d79266d55af61",
+              "pythPriceFeedId": "0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a",
+              "pythPriceInfoObject": "0x6ddfc6f9921e55998cbc2e68f78eba897981d79ac17f66c5277bc38954a2a3f8",
+              "priceDecimal": 6,
+              "supraPairId": 47
+            },
+            {
+              "oracleId": 2,
+              "assetId": 2,
+              "coinType": "0xc060006111016b8a020ad5b33834984a437aaa7d3c74c18e09a95d48aceab08c::coin::COIN",
+              "feedId": "0xf72d8933873bb4e5bfa1edbfa9ff6443ec5fac25c1d99ba2ef37f50a125826f3",
+              "pythPriceFeedId": "0x2b89b9dc8fdf9f34709a5b106b472f0f39bb6ca9ce04b0fd7f2e971688e2e53b",
+              "pythPriceInfoObject": "0x939e666c48cfac89418f69a24cb857263d4c520f90d94ea0770e295b9857961e",
+              "priceDecimal": 6,
+              "supraPairId": 48
+            },
+            {
+              "oracleId": 3,
+              "assetId": 3,
+              "coinType": "0xaf8cd5edc19c4512f4259f0bee101a40d41ebed738ade5874359610ef8eeced5::coin::COIN",
+              "feedId": "0x44d92366eba1f1652ec81f34585406726bef267565a2db1664ffd5ef18e21693",
+              "pythPriceFeedId": "0xff61491a931112ddf1bd8147cd1b641375f79f5825126d665480874634fd0ace",
+              "pythPriceInfoObject": "0x88d7ef5396b1f885ed347f97f3b58daae8a424122668e96bdb4ee847cff62adf",
+              "priceDecimal": 8,
+              "supraPairId": 1
+            },
+            {
+              "oracleId": 4,
+              "assetId": 4,
+              "coinType": "0x06864a6f921804860930db6ddbe2e16acdf8504495ea7481637a1c8b9a8fe54b::cetus::CETUS",
+              "feedId": "0x5ac98fc1e6723af2a6d9a68a5d771654a6043f9c4d2b836b2d5fb4832a3be4f2",
+              "pythPriceFeedId": "0xe5b274b2611143df055d6e7cd8d93fe1961716bcd4dca1cad87a83bc1e78c1ef",
+              "pythPriceInfoObject": "0xb14bce71ba7e52cd52947f236604ece40f7a58a1cdf0435c8b94cf6f2d84d302",
+              "priceDecimal": 9,
+              "supraPairId": 93
+            },
+            {
+              "oracleId": 5,
+              "assetId": 5,
+              "coinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+              "feedId": "0x086bb5540047b3c77ae5e2f9b811c7ef085517a73510f776753c8ee83d19e62c",
+              "pythPriceFeedId": "0x23d7315113f5b1d3ba7a83604c44b94d79f4fd69af77f804fc7f920a6dc65744",
+              "pythPriceInfoObject": "0x89b2add829cb6fcd017153fff428bc9faec4d06d643ecfc435af5b55a9e987f0",
+              "priceDecimal": 9,
+              "supraPairId": 90
+            },
+            {
+              "oracleId": 6,
+              "assetId": 6,
+              "coinType": "0xbde4ba4c2e274a60ce15c1cfff9e5c42e41654ac8b6d906a57efa4bd3c29f47d::hasui::HASUI",
+              "feedId": "0xac934a2a2d406085e7f73b460221fe1b11935864605ba58cdbb8e21c15f12acd",
+              "pythPriceFeedId": "0x23d7315113f5b1d3ba7a83604c44b94d79f4fd69af77f804fc7f920a6dc65744",
+              "pythPriceInfoObject": "0x89b2add829cb6fcd017153fff428bc9faec4d06d643ecfc435af5b55a9e987f0",
+              "priceDecimal": 9,
+              "supraPairId": 90
+            },
+            {
+              "oracleId": 7,
+              "assetId": 7,
+              "coinType": "0xa99b8952d4f7d947ea77fe0ecdcc9e5fc0bcab2841d6e2a5aa00c3044e5544b5::navx::NAVX",
+              "feedId": "0x4324c797d2f19eff517c24adec8b92aa2d282e44f3a5cafb36d6c4b30d7f2dca",
+              "pythPriceFeedId": "0x88250f854c019ef4f88a5c073d52a18bb1c6ac437033f5932cd017d24917ab46",
+              "pythPriceInfoObject": "0x9b9aeb630697368ca228f3353b34b4f4b1bbc1fbdbd7417b01765cb93013de12",
+              "priceDecimal": 9,
+              "supraPairId": 408
+            },
+            {
+              "oracleId": 8,
+              "assetId": 8,
+              "coinType": "0x027792d9fed7f9844eb4839566001bb6f6cb4804f66aa2da6fe1ee242d896881::coin::COIN",
+              "feedId": "0x1bf4727242a61d892feef6616d3e40a3bd24b64b5deb884054e86cb9360556c4",
+              "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+              "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+              "priceDecimal": 8,
+              "supraPairId": 0
+            },
+            {
+              "oracleId": 9,
+              "assetId": 9,
+              "coinType": "0x2053d08c1e2bd02791056171aab0fd12bd7cd7efad2ab8f6b9c8902f14df2ff2::ausd::AUSD",
+              "feedId": "0x9a0656e1e10a0cdf3f03dce9db9ad931f51dc6eac2e52ebfbf535dfbcf8100ef",
+              "pythPriceFeedId": "0xd9912df360b5b7f21a122f15bdd5e27f62ce5e72bd316c291f7c86620e07fb2a",
+              "pythPriceInfoObject": "0xfaec36b7b45f96ed1b949ed45758dfa73d071f48509e550eec41ad3cfa00d1bd",
+              "priceDecimal": 6,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 10,
+              "assetId": 10,
+              "coinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+              "feedId": "0xe120611435395f144b4bcc4466a00b6b26d7a27318f96e148648852a9dd6b31c",
+              "pythPriceFeedId": "0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a",
+              "pythPriceInfoObject": "0x6ddfc6f9921e55998cbc2e68f78eba897981d79ac17f66c5277bc38954a2a3f8",
+              "priceDecimal": 6,
+              "supraPairId": 47
+            },
+            {
+              "oracleId": 11,
+              "assetId": 11,
+              "coinType": "0xd0e89b2af5e4910726fbcd8b8dd37bb79b29e5f83f7491bca830e94f7f226d29::eth::ETH",
+              "feedId": "0x9a6ffc707270286e98e8d0f654ce38f69efbc302ac98e2deb11fbad2211600f0",
+              "pythPriceFeedId": "0xff61491a931112ddf1bd8147cd1b641375f79f5825126d665480874634fd0ace",
+              "pythPriceInfoObject": "0x88d7ef5396b1f885ed347f97f3b58daae8a424122668e96bdb4ee847cff62adf",
+              "priceDecimal": 8,
+              "supraPairId": 1
+            },
+            {
+              "oracleId": 12,
+              "assetId": 12,
+              "coinType": "0x960b531667636f39e85867775f52f6b1f220a058c4de786905bdf761e06a56bb::usdy::USDY",
+              "feedId": "0x11ddf2ac1868d493e2487deeb2a0c2791bb7ca69632c8c5fefe85e09390be093",
+              "pythPriceFeedId": "0xe393449f6aff8a4b6d3e1165a7c9ebec103685f3b41e60db4277b5b6d10e7326",
+              "pythPriceInfoObject": "0xc2510434d7228514383b8ed25aff3f50a7ba58df50345f8fc3b06bf64e4e1397",
+              "priceDecimal": 6,
+              "supraPairId": 185
+            },
+            {
+              "oracleId": 13,
+              "assetId": 13,
+              "coinType": "0x5145494a5f5100e645e4b0aa950fa6b68f614e8c59e17bc5ded3495123a79178::ns::NS",
+              "feedId": "0xc771ec0ca245857f30195ce05197a7b3ab41c58c1e8abe0661919d90675ad63d",
+              "pythPriceFeedId": "0xbb5ff26e47a3a6cc7ec2fce1db996c2a145300edc5acaabe43bf9ff7c5dd5d32",
+              "pythPriceInfoObject": "0xea0d962a2b2cb35bbc262514ea6cfed02fdb3d5bedb193ca0d50bfefc98abebc",
+              "priceDecimal": 6,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 14,
+              "assetId": 14,
+              "coinType": "0x5f496ed5d9d045c5b788dc1bb85f54100f2ede11e46f6a232c29daada4c5bdb6::coin::COIN",
+              "feedId": "0xdf9b254a7a64742e1edf8c48bd2a1f182b52f020de2ab070ae0e3f9228d05280",
+              "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+              "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+              "priceDecimal": 8,
+              "supraPairId": 0
+            },
+            {
+              "oracleId": 15,
+              "assetId": 15,
+              "coinType": "0xdeeb7a4662eec9f2f3def03fb937a663dddaa2e215b8078a284d026b7946c270::deep::DEEP",
+              "feedId": "0x4558092b08ad1b33b0eb536f91a4655693c2390ac568f06de6f6fad827888600",
+              "pythPriceFeedId": "0x29bdd5248234e33bd93d3b81100b5fa32eaa5997843847e2c2cb16d7c6d9f7ff",
+              "pythPriceInfoObject": "0x562957f70afaf8a0870e2959abc3e3f327a8159f803d8c56cff27ac2df260477",
+              "priceDecimal": 6,
+              "supraPairId": 491
+            },
+            {
+              "oracleId": 16,
+              "assetId": 16,
+              "coinType": "0xf16e6b723f242ec745dfd7634ad072c42d5c1d9ac9d62a39c381303eaa57693a::fdusd::FDUSD",
+              "feedId": "0x843b39829166bd97d61843b8967405f13d443e066ce2f4fa0685f187974d34bd",
+              "pythPriceFeedId": "0xccdc1a08923e2e4f4b1e6ea89de6acbc5fe1948e9706f5604b8cb50bc1ed3979",
+              "pythPriceInfoObject": "0xf905acf04bac920b667192ea97ea82e615e6a640167b05dcd090df27d85a3ca2",
+              "priceDecimal": 6,
+              "supraPairId": 474
+            },
+            {
+              "oracleId": 17,
+              "assetId": 17,
+              "coinType": "0xe1b45a0e641b9955a20aa0ad1c1f4ad86aad8afb07296d4085e349a50e90bdca::blue::BLUE",
+              "feedId": "0xd8286c11df7e49496ee75622ae4132c56385c30b4bedb392e36c0699a52a1d52",
+              "pythPriceFeedId": "0x04cfeb7b143eb9c48e9b074125c1a3447b85f59c31164dc20c1beaa6f21f2b6b",
+              "pythPriceInfoObject": "0xa805253ead74e084d8aecb0f215bec90642d61c6015e339dc26a08ddebd88098",
+              "priceDecimal": 9,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 18,
+              "assetId": 18,
+              "coinType": "0xce7ff77a83ea0cb6fd39bd8748e2ec89a3f41e8efdc3f4eb123e0ca37b184db2::buck::BUCK",
+              "feedId": "0x93c1b815f64ef7c4311d74ff7c0ca1e47739c3ac31fdee0068c30887633ba2fb",
+              "pythPriceFeedId": "0xfdf28a46570252b25fd31cb257973f865afc5ca2f320439e45d95e0394bc7382",
+              "pythPriceInfoObject": "0xef4889b34aa4a76bfc90189eac8781d397de224441a5139e4955577c2b6dd5e0",
+              "priceDecimal": 9,
+              "supraPairId": 161
+            },
+            {
+              "oracleId": 19,
+              "assetId": 19,
+              "coinType": "0x375f70cf2ae4c00bf37117d0c85a2c71545e6ee05c4a5c7d282cd66a4504b068::usdt::USDT",
+              "feedId": "0xdeba21105ff41300f8829aaeba45fdec25d1533a64d504ef0348ff005da3fbe5",
+              "pythPriceFeedId": "0x2b89b9dc8fdf9f34709a5b106b472f0f39bb6ca9ce04b0fd7f2e971688e2e53b",
+              "pythPriceInfoObject": "0x939e666c48cfac89418f69a24cb857263d4c520f90d94ea0770e295b9857961e",
+              "priceDecimal": 6,
+              "supraPairId": 48
+            },
+            {
+              "oracleId": 20,
+              "assetId": 20,
+              "coinType": "0xd1b72982e40348d069bb1ff701e634c117bb5f741f44dff91e472d3b01461e55::stsui::STSUI",
+              "feedId": "0xd7a8c920db9f8b5c3c300307d88fca53684fd15b760977dbf8f0adc6e55783bd",
+              "pythPriceFeedId": "0x23d7315113f5b1d3ba7a83604c44b94d79f4fd69af77f804fc7f920a6dc65744",
+              "pythPriceInfoObject": "0x89b2add829cb6fcd017153fff428bc9faec4d06d643ecfc435af5b55a9e987f0",
+              "priceDecimal": 9,
+              "supraPairId": 90
+            },
+            {
+              "oracleId": 21,
+              "assetId": 21,
+              "coinType": "0xaafb102dd0902f5055cadecd687fb5b71ca82ef0e0285d90afde828ec58ca96b::btc::BTC",
+              "feedId": "0x4e4666c82c476f0b51b27c5ed8c77ab960aa5e4c3a48796e179d721b471e3b7e",
+              "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+              "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+              "priceDecimal": 8,
+              "supraPairId": 0
+            },
+            {
+              "oracleId": 22,
+              "assetId": 22,
+              "coinType": "0xb7844e289a8410e50fb3ca48d69eb9cf29e27d223ef90353fe1bd8e27ff8f3f8::coin::COIN",
+              "feedId": "0x2611dff736233a6855e28ae95f8e5f62a6bf80653ddb118bf012fd783d530fa1",
+              "pythPriceFeedId": "0xef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+              "pythPriceInfoObject": "0x24a14523bbc266db0d4f68dab179f416e86848365de2bfe45490af920709e876",
+              "priceDecimal": 8,
+              "supraPairId": 10
+            },
+            {
+              "oracleId": 23,
+              "assetId": 23,
+              "coinType": "0x3e8e9423d80e1774a7ca128fccd8bf5f1f7753be658c5e645929037f7c819040::lbtc::LBTC",
+              "feedId": "0x8ee4d9d61d0bfa342cdb3ee8b7f047c91f0b586e0ff66fd6e8fc761e235e5409",
+              "pythPriceFeedId": "0x8f257aab6e7698bb92b15511915e593d6f8eae914452f781874754b03d0c612b",
+              "pythPriceInfoObject": "0x9eaebfc21b14ea517575097e7787fe73ab92113525d7ad9acce983a2ae2570dc",
+              "priceDecimal": 8,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 24,
+              "assetId": 24,
+              "coinType": "0x356a26eb9e012a68958082340d4c4116e7f55615cf27affcff209cf0ae544f59::wal::WAL",
+              "feedId": "0x924bf9f715d857605f9f4146537fffc0414809c85845ce9d695f3645a22a5426",
+              "pythPriceFeedId": "0xeba0732395fae9dec4bae12e52760b35fc1c5671e2da8b449c9af4efe5d54341",
+              "pythPriceInfoObject": "0xdbea8600eeeb0399df58c28e73b8201ae880a954813131d33bfa6902ccdadd24",
+              "priceDecimal": 9,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 25,
+              "assetId": 25,
+              "coinType": "0x3a304c7feba2d819ea57c3542d68439ca2c386ba02159c740f7b406e592c62ea::haedal::HAEDAL",
+              "feedId": "0xe8a90eed4e6de66e114e6d00802852a9529054a33de0e8460ec37109f0d09d5e",
+              "pythPriceFeedId": "0xe67d98cc1fbd94f569d5ba6c3c3c759eb3ffc5d2b28e64538a53ae13efad8fd1",
+              "pythPriceInfoObject": "0xcdefc25e55d4faa895874395989407d3b464fe7cf79110155c8f0a770fb9734a",
+              "priceDecimal": 9,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 26,
+              "assetId": 26,
+              "coinType": "0x876a4b7bce8aeaef60464c11f4026903e9afacab79b9b142686158aa86560b50::xbtc::XBTC",
+              "feedId": "0xbe3a049bbbdc596cc6109fcff0bc2c968e7533bcc675e5718f7ecdf3c5dae506",
+              "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+              "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+              "priceDecimal": 8,
+              "supraPairId": 0
+            },
+            {
+              "oracleId": 27,
+              "assetId": 27,
+              "coinType": "0x7262fb2f7a3a14c888c438a3cd9b912469a58cf60f367352c46584262e8299aa::ika::IKA",
+              "feedId": "0xebe4e84fd1b1e28622274640c1bce7f4d79f43e95c6f54bec3880781b88a0d92",
+              "pythPriceFeedId": "0x2b529621fa6e2c8429f623ba705572aa64175d7768365ef829df6a12c9f365f4",
+              "pythPriceInfoObject": "0xa40bb30164a63496efaf53c48a72c6fb3bdb2eb03d399510b16a67eb5f3a437e",
+              "priceDecimal": 9,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 28,
+              "assetId": 28,
+              "coinType": "0x8f2b5eb696ed88b71fea398d330bccfa52f6e2a5a8e1ac6180fcb25c6de42ebc::coin::COIN",
+              "feedId": "0xc7f87ba22d24e8ce5764f05f775c10f87fc04e2a411c6ad7922fc936e8f7b8e3",
+              "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+              "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+              "priceDecimal": 8,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 29,
+              "assetId": 29,
+              "coinType": "0xd1a91b46bd6d966b62686263609074ad16cfdffc63c31a4775870a2d54d20c6b::mbtc::MBTC",
+              "feedId": "0x1d7e07f8fcc6a51d55d69f425cdc84c23807aeac6516dc5d909fe537d7c6eeb1",
+              "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+              "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+              "priceDecimal": 8,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 30,
+              "assetId": 30,
+              "coinType": "0xa03ab7eee2c8e97111977b77374eaf6324ba617e7027382228350db08469189e::ybtc::YBTC",
+              "feedId": "0x9efc82d7786261800fa78fa347e1b39bf3d3808e4a3e192fb3677fa78a324928",
+              "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+              "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+              "priceDecimal": 8,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 31,
+              "assetId": 31,
+              "coinType": "0x9d297676e7a4b771ab023291377b2adfaa4938fb9080b8d12430e4b108b836a9::xaum::XAUM",
+              "feedId": "0x5fc8ae7618a0c1551d0e5f5879d144ae5862a070f6a87c6c21c18dae3cb0645b",
+              "pythPriceFeedId": "0xd7db067954e28f51a96fd50c6d51775094025ced2d60af61ec9803e553471c88",
+              "pythPriceInfoObject": "0xb81afb56abc903ce2c6f7e96fa8fbe3fc66d4ed9dbd9027a7d16d15dca387366",
+              "priceDecimal": 9,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 32,
+              "assetId": 32,
+              "coinType": "0x0041f9f9344cac094454cd574e333c4fdb132d7bcc9379bcd4aab485b2a63942::wbtc::WBTC",
+              "feedId": "0xc0dddc22b53142a0b283682d9025e22c8beedf20dcac4023229d5219e8d35a43",
+              "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+              "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+              "priceDecimal": 8,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 33,
+              "assetId": 33,
+              "coinType": "0x41d587e5336f1c86cad50d38a7136db99333bb9bda91cea4ba69115defeb1402::sui_usde::SUI_USDE",
+              "feedId": "0x70b92bcacfbd260b7564871a0a75c2cc4317fcc95aeeb041714d26e168d887be",
+              "pythPriceFeedId": "0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a",
+              "pythPriceInfoObject": "0x6ddfc6f9921e55998cbc2e68f78eba897981d79ac17f66c5277bc38954a2a3f8",
+              "priceDecimal": 6,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 34,
+              "assetId": 34,
+              "coinType": "0x44f838219cf67b058f3b37907b655f226153c18e33dfcd0da559a844fea9b1c1::usdsui::USDSUI",
+              "feedId": "0xfe7130d93f535676c57684091256d3351f78050ae071d865d415b1c9664faaa4",
+              "pythPriceFeedId": "0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a",
+              "pythPriceInfoObject": "0x6ddfc6f9921e55998cbc2e68f78eba897981d79ac17f66c5277bc38954a2a3f8",
+              "priceDecimal": 6,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 35,
+              "assetId": 35,
+              "coinType": "0x88eb44ba72b24f31bcd022e6a0f85e149f533ee5319cb4891f2eab0ef37baa34::eacred::EACRED",
+              "feedId": "0xc0f2fc8a96871d85544ee5c14dfddfa0136f2eb3da63464280cf1afa135f2efc",
+              "pythPriceFeedId": "0x40ac3329933a6b5b65cf31496018c5764ac0567316146f7d0de00095886b480d",
+              "pythPriceInfoObject": "0x33087ad61539d981c8e81e5eada06d9f8c7c9f64b857e26288e496fbd8402975",
+              "priceDecimal": 6,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 36,
+              "assetId": 36,
+              "coinType": "0x64bddec0f898ccaa022b8a6e0a5f75d80f53177b87a9795dd15aefe9ac12ee6c::xagm::XAGM",
+              "feedId": "0x52cfd911140f9820db1072208e676bf1a9bf779fdec47b64e28df499c6006101",
+              "pythPriceFeedId": "0x2e8a0af780e18d2cf68bebd172d720a69f21e528e63c642b97fcb40ebc3ba3db",
+              "pythPriceInfoObject": "0x5d61dcc28ea4dc9c16bdff03e5364e0135349ce70b83acf5ecbe843b515f787e",
+              "priceDecimal": 9,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 37,
+              "assetId": 37,
+              "coinType": "0x97b0ecdd2051cf7349864ee32aea7498923a3d5f8d102bcfd4939eb206c88059::high::HIGH",
+              "feedId": "0x0830910e7e83ca7de3c1f5f26496881517dc8045e3f4cc57f989d2ae13521155",
+              "pythPriceFeedId": "0xb40a0c456f90d362098ac489b05313af4eba29f449577c6cb92864756b4a1b35",
+              "pythPriceInfoObject": "0xbfeafba9ed1927db1a787c9dd2ef81bc6ef6f6ee259cd4e7ef9e506b152ef9c5",
+              "priceDecimal": 6,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 38,
+              "assetId": 38,
+              "coinType": "0x34469c8accdd673df02600265cbbad3688577f0e716866e257f88d448d463492::eearn::EEARN",
+              "feedId": "0xea5744ee70509808537d4984c30851bdf287690f2b2b9749d8252d83c67ad0b2",
+              "pythPriceFeedId": "0x85a958d972c678547c98ccf5d9cb672c89fe1bd5d0dbc6a5e5d4551f4ef1b599",
+              "pythPriceInfoObject": "0x83e14cbd7140c0f5fe099d9b399cd93e6d6a6ecbefb4d2464fe6dfc72b168123",
+              "priceDecimal": 6,
+              "supraPairId": 99999
+            },
+            {
+              "oracleId": 39,
+              "assetId": 39,
+              "coinType": "0xd30fb3f8914efdbeb7b8e85fae1d65dc584b44a1281f66737b92bb9f03a59d06::btc::BTC",
+              "feedId": "0x0715740f9905c4d0d1120199507d486df45ce44ddfa16f7e2b8389eef97e57d0",
+              "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+              "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+              "priceDecimal": 8,
+              "supraPairId": 99999
+            }
+          ]
+        },
+        "emode": {
+          "contract": {
+            "registryPackage": "0xe98ff1aab2414aa2e60d0561284d011b3c486d47313b51700a2691ad4d37b162",
+            "registryObject": "0xe0f80dc29181b193ba5ca4e97e2ec5eac1bfc46abb64c1c096281908ce4384e4"
+          }
+        },
+        "rewardFunds": {},
+        "limter": "0x755b248527f74003973c829554bea362d43e15be69b885bd87136d3d1a804099",
+        "poolAdminCapId": "0x4888505e7fa22e7d72f332fcf8e797c728a638eac9e0d4c9dbde153545db5d89",
+        "storageAdminCapId": "0x538d34538c5e70743831869b9fd5e9f1d3a957a9e546651094496fd3e0113ec6",
+        "ownerCapId": "0x40ef406d7db9a2257bf0f8357b2a6a0a61fd77f0e46057a70bb8627ac05779b8",
+        "incentiveV2OwnerCap": "0x6e97296202451314a48856ba77f5ee081ef47087351bdb2ae11c82741d26794b",
+        "borrowFeeCapId": "0x416e4927c339e2e454d148f5fc60302d3be5c82cfda288edff81bb61ecb5e2c1",
+        "pauseOwnerCapId": "0xbefa95a3265c29c1099d63596d386a0c873fb712a7151e70e17686b48fcdf3db",
+        "pauseMultisigAddress": "0x408aab3117dc95445f7564028d2b6d2b65f6d005936f2f9a44c1f27f57a8cac6",
+        "version": 2
+      },
+      "collateral": {
+        "borrowCapCeiling": "0",
+        "coinType": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+        "currentBorrowIndex": "1000000000000000000000000000",
+        "currentBorrowRate": "0",
+        "currentSupplyIndex": "1000000000000000000000000000",
+        "currentSupplyRate": "0",
+        "id": 0,
+        "isIsolated": false,
+        "lastUpdateTimestamp": "1796368577782",
+        "ltv": "900000000000000000000000000",
+        "oracleId": 5,
+        "supplyCapCeiling": "5e+33",
+        "treasuryBalance": "10",
+        "treasuryFactor": "650000000000000000000000000",
+        "suiCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+        "totalSupplyAmount": "27551646238433",
+        "minimumAmount": "500000",
+        "leftSupply": "4972448.353761567",
+        "validBorrowAmount": "0",
+        "borrowedAmount": "0",
+        "leftBorrowAmount": "0",
+        "availableBorrow": "0",
+        "isDeprecated": false,
+        "isSuiBridge": false,
+        "isLayerZero": false,
+        "isWormhole": false,
+        "token": {
+          "coinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+          "decimals": 9,
+          "logoUri": "https://x4rjmmpwhoncvduw.public.blob.vercel-storage.com/lending/token/volo.png",
+          "symbol": "vSUI",
+          "price": 0.683
+        },
+        "contract": {
+          "reserveId": "",
+          "pool": "0x1880112eb04bdd3a395f5d68947449d15693b8969dde14ee941d4ed763bf9633"
+        },
+        "balance": "27551646238423",
+        "oracle": {
+          "coinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+          "decimal": 9,
+          "value": "635315980",
+          "price": "0.63531598",
+          "oracleId": 5,
+          "valid": false
+        },
+        "totalSupply": "27551646238433",
+        "totalBorrow": "0",
+        "borrowRateFactors": {
+          "fields": {
+            "baseRate": "0",
+            "multiplier": "0",
+            "jumpRateMultiplier": "0",
+            "optimalUtilization": "0",
+            "reserveFactor": "0"
+          }
+        },
+        "liquidationFactor": {
+          "bonus": "0.05",
+          "ratio": "0.35",
+          "threshold": "0.93"
+        },
+        "var": "15822.06299391",
+        "borrowRate6H": 0,
+        "supplyIncentiveApyInfo": {
+          "vaultApr": "0",
+          "boostedApr": "0",
+          "rewardCoin": [],
+          "apy": "1.22",
+          "voloApy": "0",
+          "stakingYieldApy": "1.2207064185148877",
+          "treasuryApy": "0",
+          "underlyingApy": "0"
+        },
+        "borrowIncentiveApyInfo": {
+          "vaultApr": "0",
+          "boostedApr": "0",
+          "rewardCoin": [],
+          "apy": "0",
+          "voloApy": "0",
+          "stakingYieldApy": "0",
+          "treasuryApy": "0",
+          "underlyingApy": "0"
+        },
+        "status": "active",
+        "tags": [
+          "stable",
+          "sui"
+        ],
+        "uniqueId": "vsui-sui-0",
+        "market": "vsui-sui",
+        "ltvValue": 0.9,
+        "emodes": [],
+        "poolSupplyAmount": "27551.646238433",
+        "poolBorrowAmount": "0",
+        "poolSupplyValue": "17504.00113058337505934",
+        "poolBorrowValue": "0",
+        "poolSupplyCapAmount": "5000000",
+        "poolBorrowCapAmount": "0",
+        "poolSupplyCapValue": "3176579.9",
+        "poolBorrowCapValue": "0"
+      },
+      "debt": {
+        "borrowCapCeiling": "960000000000000000000000000",
+        "coinType": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+        "currentBorrowIndex": "1004217954147539193876802402",
+        "currentBorrowRate": "12386035606885837856535154",
+        "currentSupplyIndex": "1001209746563949878162367895",
+        "currentSupplyRate": "3140061711032203758179541",
+        "id": 1,
+        "isIsolated": false,
+        "lastUpdateTimestamp": "1796368578054",
+        "ltv": "0",
+        "oracleId": 0,
+        "supplyCapCeiling": "4e+33",
+        "treasuryBalance": "11353505539",
+        "treasuryFactor": "0",
+        "suiCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+        "totalSupplyAmount": "71902976714577",
+        "minimumAmount": "400000",
+        "leftSupply": "3928097.023285423",
+        "validBorrowAmount": "69026857645993.92",
+        "borrowedAmount": "21445382835258",
+        "leftBorrowAmount": "47581474810735.92",
+        "availableBorrow": "47581474810735.92",
+        "isDeprecated": false,
+        "isSuiBridge": false,
+        "isLayerZero": false,
+        "isWormhole": false,
+        "token": {
+          "coinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+          "decimals": 9,
+          "logoUri": "https://x4rjmmpwhoncvduw.public.blob.vercel-storage.com/lending/token/sui.svg",
+          "symbol": "SUI",
+          "price": 0.638
+        },
+        "contract": {
+          "reserveId": "",
+          "pool": "0x3f2d878005dd9d5caf56467bc0c55f93bb5a3c83a5c7fb057032a0abf1bad4bf"
+        },
+        "balance": "50457593879309",
+        "oracle": {
+          "coinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+          "decimal": 9,
+          "value": "635540080",
+          "price": "0.63554008",
+          "oracleId": 0,
+          "valid": false
+        },
+        "totalSupply": "71816097437466",
+        "totalBorrow": "21355307128981",
+        "borrowRateFactors": {
+          "fields": {
+            "baseRate": "10000000000000000000000000",
+            "multiplier": "8000000000000000000000000",
+            "jumpRateMultiplier": "500000000000000000000000000",
+            "optimalUtilization": "900000000000000000000000000",
+            "reserveFactor": "150000000000000000000000000"
+          }
+        },
+        "liquidationFactor": {
+          "bonus": "0",
+          "ratio": "0",
+          "threshold": "0"
+        },
+        "var": "0.0322975",
+        "borrowRate6H": 1.238,
+        "supplyIncentiveApyInfo": {
+          "vaultApr": "0.314",
+          "boostedApr": "0",
+          "rewardCoin": [],
+          "apy": "0.314",
+          "voloApy": "0",
+          "stakingYieldApy": "0",
+          "treasuryApy": "0",
+          "underlyingApy": "0"
+        },
+        "borrowIncentiveApyInfo": {
+          "vaultApr": "1.238",
+          "boostedApr": "0",
+          "rewardCoin": [],
+          "apy": "1.238",
+          "voloApy": "0",
+          "stakingYieldApy": "0",
+          "treasuryApy": "0",
+          "underlyingApy": "0"
+        },
+        "status": "active",
+        "tags": [
+          "sui"
+        ],
+        "uniqueId": "vsui-sui-1",
+        "market": "vsui-sui",
+        "ltvValue": 0,
+        "emodes": [],
+        "poolSupplyAmount": "71902.976714577",
+        "poolBorrowAmount": "21445.382835258",
+        "poolSupplyValue": "45697.22357342040374616",
+        "poolBorrowValue": "13629.40032275049614064",
+        "poolSupplyCapAmount": "4000000",
+        "poolBorrowCapAmount": "69026.857645993",
+        "poolSupplyCapValue": "2542160.32",
+        "poolBorrowCapValue": "43869.33463048300289944"
+      },
+      "collateralPrice": "0.6361826",
+      "debtPrice": "0.6361826",
+      "ltv": "0.9",
+      "liquidationThreshold": "0.93",
+      "borrowWeight": "1",
+      "flash": {
+        "config": {
+          "package": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+          "storage": "0xbb4e2f4b6205c2e2a2db47aeb4f830796ec7c005f88537ee775986639bc442fe",
+          "incentiveV2": "0xf87a8acb8b81d14307894d12595541a73f19933f88e1326d5be349c7a6f7559c",
+          "incentiveV3": "0x62982dad27fb10bb314b3384d5de8d2ac2d72ab2dbeae5d801dbdb9efa816c80",
+          "priceOracle": "0x1568865ed9a0b5ec414220e8f79b3d04c77acc82358f6e5ae4635687392ffbef",
+          "reserveParentId": "0xe6d4c6610b86ce7735ea754596d71d72d10c7980b5052fc3c8cdf8d09fea9b4b",
+          "uiGetter": "0xb2835db2b74f8ca7785582f26b1edaf01abeef39a8c1837561fa92db77feaec1",
+          "flashloanConfig": "0x3672b2bf471a60c30a03325f104f92fb195c9d337ba58072dce764fe2aa5e2dc",
+          "flashloanSupportedAssets": "0x6c8fc404b4f22443302bbcc50ee593e5b898cc1e6755d72af0a6aab5a7a6f6d3",
+          "oracle": {
+            "packageId": "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+            "updateFunction": "update_single_price_v3",
+            "hermesEndpoint": "https://open-api.naviprotocol.io/api/pyth-hermes-proxy",
+            "priceOracle": "0x1568865ed9a0b5ec414220e8f79b3d04c77acc82358f6e5ae4635687392ffbef",
+            "oracleAdminCap": "0x7204e37882baf10f31b66cd1ac78ac65b3b8ad29c265d1e474fb4b24ccd6d5b7",
+            "oracleConfig": "0x1afe1cb83634f581606cc73c4487ddd8cc39a944b951283af23f7d69d5589478",
+            "pythStateId": "0x03719fae774ddab3cfcaa53bbc046f0cbe21410019b6280811bf3f9f4b05839d",
+            "wormholeStateId": "0xdbca52b9fb4f712e25f61f974586d93ac541bcf8389564f0323bb07215168b5c",
+            "supraOracleHolder": "0xaa0315f0748c1f24ddb2b45f7939cff40f7a8104af5ccbc4a1d32f870c0b4105",
+            "sender": "0x39c70d4ce3ce769a46f46ad80184a88bc25be9b49545751f5425796ef0c3d9ba",
+            "gasObject": "0x1e30410559ed83708ee1bb6b21e3a1dae96f1768ce35ed8233590b130ddc0086",
+            "switchboardAggregator": "0x1fa7566f40f93cdbafd5a029a231e06664219444debb59beec2fe3f19ca08b7e",
+            "feeds": [
+              {
+                "oracleId": 0,
+                "assetId": 0,
+                "coinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+                "feedId": "0x2cab9b151ca1721624b09b421cc57d0bb26a1feb5da1f821492204b098ec35c9",
+                "pythPriceFeedId": "0x23d7315113f5b1d3ba7a83604c44b94d79f4fd69af77f804fc7f920a6dc65744",
+                "pythPriceInfoObject": "0x89b2add829cb6fcd017153fff428bc9faec4d06d643ecfc435af5b55a9e987f0",
+                "priceDecimal": 9,
+                "supraPairId": 90
+              },
+              {
+                "oracleId": 1,
+                "assetId": 1,
+                "coinType": "0x5d4b302506645c37ff133b98c4b50a5ae14841659738d6d733d59d0d217a93bf::coin::COIN",
+                "feedId": "0x70a79226dda5c080378b639d1bb540ddea64761629aa4ad7355d79266d55af61",
+                "pythPriceFeedId": "0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a",
+                "pythPriceInfoObject": "0x6ddfc6f9921e55998cbc2e68f78eba897981d79ac17f66c5277bc38954a2a3f8",
+                "priceDecimal": 6,
+                "supraPairId": 47
+              },
+              {
+                "oracleId": 2,
+                "assetId": 2,
+                "coinType": "0xc060006111016b8a020ad5b33834984a437aaa7d3c74c18e09a95d48aceab08c::coin::COIN",
+                "feedId": "0xf72d8933873bb4e5bfa1edbfa9ff6443ec5fac25c1d99ba2ef37f50a125826f3",
+                "pythPriceFeedId": "0x2b89b9dc8fdf9f34709a5b106b472f0f39bb6ca9ce04b0fd7f2e971688e2e53b",
+                "pythPriceInfoObject": "0x939e666c48cfac89418f69a24cb857263d4c520f90d94ea0770e295b9857961e",
+                "priceDecimal": 6,
+                "supraPairId": 48
+              },
+              {
+                "oracleId": 3,
+                "assetId": 3,
+                "coinType": "0xaf8cd5edc19c4512f4259f0bee101a40d41ebed738ade5874359610ef8eeced5::coin::COIN",
+                "feedId": "0x44d92366eba1f1652ec81f34585406726bef267565a2db1664ffd5ef18e21693",
+                "pythPriceFeedId": "0xff61491a931112ddf1bd8147cd1b641375f79f5825126d665480874634fd0ace",
+                "pythPriceInfoObject": "0x88d7ef5396b1f885ed347f97f3b58daae8a424122668e96bdb4ee847cff62adf",
+                "priceDecimal": 8,
+                "supraPairId": 1
+              },
+              {
+                "oracleId": 4,
+                "assetId": 4,
+                "coinType": "0x06864a6f921804860930db6ddbe2e16acdf8504495ea7481637a1c8b9a8fe54b::cetus::CETUS",
+                "feedId": "0x5ac98fc1e6723af2a6d9a68a5d771654a6043f9c4d2b836b2d5fb4832a3be4f2",
+                "pythPriceFeedId": "0xe5b274b2611143df055d6e7cd8d93fe1961716bcd4dca1cad87a83bc1e78c1ef",
+                "pythPriceInfoObject": "0xb14bce71ba7e52cd52947f236604ece40f7a58a1cdf0435c8b94cf6f2d84d302",
+                "priceDecimal": 9,
+                "supraPairId": 93
+              },
+              {
+                "oracleId": 5,
+                "assetId": 5,
+                "coinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+                "feedId": "0x086bb5540047b3c77ae5e2f9b811c7ef085517a73510f776753c8ee83d19e62c",
+                "pythPriceFeedId": "0x23d7315113f5b1d3ba7a83604c44b94d79f4fd69af77f804fc7f920a6dc65744",
+                "pythPriceInfoObject": "0x89b2add829cb6fcd017153fff428bc9faec4d06d643ecfc435af5b55a9e987f0",
+                "priceDecimal": 9,
+                "supraPairId": 90
+              },
+              {
+                "oracleId": 6,
+                "assetId": 6,
+                "coinType": "0xbde4ba4c2e274a60ce15c1cfff9e5c42e41654ac8b6d906a57efa4bd3c29f47d::hasui::HASUI",
+                "feedId": "0xac934a2a2d406085e7f73b460221fe1b11935864605ba58cdbb8e21c15f12acd",
+                "pythPriceFeedId": "0x23d7315113f5b1d3ba7a83604c44b94d79f4fd69af77f804fc7f920a6dc65744",
+                "pythPriceInfoObject": "0x89b2add829cb6fcd017153fff428bc9faec4d06d643ecfc435af5b55a9e987f0",
+                "priceDecimal": 9,
+                "supraPairId": 90
+              },
+              {
+                "oracleId": 7,
+                "assetId": 7,
+                "coinType": "0xa99b8952d4f7d947ea77fe0ecdcc9e5fc0bcab2841d6e2a5aa00c3044e5544b5::navx::NAVX",
+                "feedId": "0x4324c797d2f19eff517c24adec8b92aa2d282e44f3a5cafb36d6c4b30d7f2dca",
+                "pythPriceFeedId": "0x88250f854c019ef4f88a5c073d52a18bb1c6ac437033f5932cd017d24917ab46",
+                "pythPriceInfoObject": "0x9b9aeb630697368ca228f3353b34b4f4b1bbc1fbdbd7417b01765cb93013de12",
+                "priceDecimal": 9,
+                "supraPairId": 408
+              },
+              {
+                "oracleId": 8,
+                "assetId": 8,
+                "coinType": "0x027792d9fed7f9844eb4839566001bb6f6cb4804f66aa2da6fe1ee242d896881::coin::COIN",
+                "feedId": "0x1bf4727242a61d892feef6616d3e40a3bd24b64b5deb884054e86cb9360556c4",
+                "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+                "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+                "priceDecimal": 8,
+                "supraPairId": 0
+              },
+              {
+                "oracleId": 9,
+                "assetId": 9,
+                "coinType": "0x2053d08c1e2bd02791056171aab0fd12bd7cd7efad2ab8f6b9c8902f14df2ff2::ausd::AUSD",
+                "feedId": "0x9a0656e1e10a0cdf3f03dce9db9ad931f51dc6eac2e52ebfbf535dfbcf8100ef",
+                "pythPriceFeedId": "0xd9912df360b5b7f21a122f15bdd5e27f62ce5e72bd316c291f7c86620e07fb2a",
+                "pythPriceInfoObject": "0xfaec36b7b45f96ed1b949ed45758dfa73d071f48509e550eec41ad3cfa00d1bd",
+                "priceDecimal": 6,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 10,
+                "assetId": 10,
+                "coinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+                "feedId": "0xe120611435395f144b4bcc4466a00b6b26d7a27318f96e148648852a9dd6b31c",
+                "pythPriceFeedId": "0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a",
+                "pythPriceInfoObject": "0x6ddfc6f9921e55998cbc2e68f78eba897981d79ac17f66c5277bc38954a2a3f8",
+                "priceDecimal": 6,
+                "supraPairId": 47
+              },
+              {
+                "oracleId": 11,
+                "assetId": 11,
+                "coinType": "0xd0e89b2af5e4910726fbcd8b8dd37bb79b29e5f83f7491bca830e94f7f226d29::eth::ETH",
+                "feedId": "0x9a6ffc707270286e98e8d0f654ce38f69efbc302ac98e2deb11fbad2211600f0",
+                "pythPriceFeedId": "0xff61491a931112ddf1bd8147cd1b641375f79f5825126d665480874634fd0ace",
+                "pythPriceInfoObject": "0x88d7ef5396b1f885ed347f97f3b58daae8a424122668e96bdb4ee847cff62adf",
+                "priceDecimal": 8,
+                "supraPairId": 1
+              },
+              {
+                "oracleId": 12,
+                "assetId": 12,
+                "coinType": "0x960b531667636f39e85867775f52f6b1f220a058c4de786905bdf761e06a56bb::usdy::USDY",
+                "feedId": "0x11ddf2ac1868d493e2487deeb2a0c2791bb7ca69632c8c5fefe85e09390be093",
+                "pythPriceFeedId": "0xe393449f6aff8a4b6d3e1165a7c9ebec103685f3b41e60db4277b5b6d10e7326",
+                "pythPriceInfoObject": "0xc2510434d7228514383b8ed25aff3f50a7ba58df50345f8fc3b06bf64e4e1397",
+                "priceDecimal": 6,
+                "supraPairId": 185
+              },
+              {
+                "oracleId": 13,
+                "assetId": 13,
+                "coinType": "0x5145494a5f5100e645e4b0aa950fa6b68f614e8c59e17bc5ded3495123a79178::ns::NS",
+                "feedId": "0xc771ec0ca245857f30195ce05197a7b3ab41c58c1e8abe0661919d90675ad63d",
+                "pythPriceFeedId": "0xbb5ff26e47a3a6cc7ec2fce1db996c2a145300edc5acaabe43bf9ff7c5dd5d32",
+                "pythPriceInfoObject": "0xea0d962a2b2cb35bbc262514ea6cfed02fdb3d5bedb193ca0d50bfefc98abebc",
+                "priceDecimal": 6,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 14,
+                "assetId": 14,
+                "coinType": "0x5f496ed5d9d045c5b788dc1bb85f54100f2ede11e46f6a232c29daada4c5bdb6::coin::COIN",
+                "feedId": "0xdf9b254a7a64742e1edf8c48bd2a1f182b52f020de2ab070ae0e3f9228d05280",
+                "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+                "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+                "priceDecimal": 8,
+                "supraPairId": 0
+              },
+              {
+                "oracleId": 15,
+                "assetId": 15,
+                "coinType": "0xdeeb7a4662eec9f2f3def03fb937a663dddaa2e215b8078a284d026b7946c270::deep::DEEP",
+                "feedId": "0x4558092b08ad1b33b0eb536f91a4655693c2390ac568f06de6f6fad827888600",
+                "pythPriceFeedId": "0x29bdd5248234e33bd93d3b81100b5fa32eaa5997843847e2c2cb16d7c6d9f7ff",
+                "pythPriceInfoObject": "0x562957f70afaf8a0870e2959abc3e3f327a8159f803d8c56cff27ac2df260477",
+                "priceDecimal": 6,
+                "supraPairId": 491
+              },
+              {
+                "oracleId": 16,
+                "assetId": 16,
+                "coinType": "0xf16e6b723f242ec745dfd7634ad072c42d5c1d9ac9d62a39c381303eaa57693a::fdusd::FDUSD",
+                "feedId": "0x843b39829166bd97d61843b8967405f13d443e066ce2f4fa0685f187974d34bd",
+                "pythPriceFeedId": "0xccdc1a08923e2e4f4b1e6ea89de6acbc5fe1948e9706f5604b8cb50bc1ed3979",
+                "pythPriceInfoObject": "0xf905acf04bac920b667192ea97ea82e615e6a640167b05dcd090df27d85a3ca2",
+                "priceDecimal": 6,
+                "supraPairId": 474
+              },
+              {
+                "oracleId": 17,
+                "assetId": 17,
+                "coinType": "0xe1b45a0e641b9955a20aa0ad1c1f4ad86aad8afb07296d4085e349a50e90bdca::blue::BLUE",
+                "feedId": "0xd8286c11df7e49496ee75622ae4132c56385c30b4bedb392e36c0699a52a1d52",
+                "pythPriceFeedId": "0x04cfeb7b143eb9c48e9b074125c1a3447b85f59c31164dc20c1beaa6f21f2b6b",
+                "pythPriceInfoObject": "0xa805253ead74e084d8aecb0f215bec90642d61c6015e339dc26a08ddebd88098",
+                "priceDecimal": 9,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 18,
+                "assetId": 18,
+                "coinType": "0xce7ff77a83ea0cb6fd39bd8748e2ec89a3f41e8efdc3f4eb123e0ca37b184db2::buck::BUCK",
+                "feedId": "0x93c1b815f64ef7c4311d74ff7c0ca1e47739c3ac31fdee0068c30887633ba2fb",
+                "pythPriceFeedId": "0xfdf28a46570252b25fd31cb257973f865afc5ca2f320439e45d95e0394bc7382",
+                "pythPriceInfoObject": "0xef4889b34aa4a76bfc90189eac8781d397de224441a5139e4955577c2b6dd5e0",
+                "priceDecimal": 9,
+                "supraPairId": 161
+              },
+              {
+                "oracleId": 19,
+                "assetId": 19,
+                "coinType": "0x375f70cf2ae4c00bf37117d0c85a2c71545e6ee05c4a5c7d282cd66a4504b068::usdt::USDT",
+                "feedId": "0xdeba21105ff41300f8829aaeba45fdec25d1533a64d504ef0348ff005da3fbe5",
+                "pythPriceFeedId": "0x2b89b9dc8fdf9f34709a5b106b472f0f39bb6ca9ce04b0fd7f2e971688e2e53b",
+                "pythPriceInfoObject": "0x939e666c48cfac89418f69a24cb857263d4c520f90d94ea0770e295b9857961e",
+                "priceDecimal": 6,
+                "supraPairId": 48
+              },
+              {
+                "oracleId": 20,
+                "assetId": 20,
+                "coinType": "0xd1b72982e40348d069bb1ff701e634c117bb5f741f44dff91e472d3b01461e55::stsui::STSUI",
+                "feedId": "0xd7a8c920db9f8b5c3c300307d88fca53684fd15b760977dbf8f0adc6e55783bd",
+                "pythPriceFeedId": "0x23d7315113f5b1d3ba7a83604c44b94d79f4fd69af77f804fc7f920a6dc65744",
+                "pythPriceInfoObject": "0x89b2add829cb6fcd017153fff428bc9faec4d06d643ecfc435af5b55a9e987f0",
+                "priceDecimal": 9,
+                "supraPairId": 90
+              },
+              {
+                "oracleId": 21,
+                "assetId": 21,
+                "coinType": "0xaafb102dd0902f5055cadecd687fb5b71ca82ef0e0285d90afde828ec58ca96b::btc::BTC",
+                "feedId": "0x4e4666c82c476f0b51b27c5ed8c77ab960aa5e4c3a48796e179d721b471e3b7e",
+                "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+                "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+                "priceDecimal": 8,
+                "supraPairId": 0
+              },
+              {
+                "oracleId": 22,
+                "assetId": 22,
+                "coinType": "0xb7844e289a8410e50fb3ca48d69eb9cf29e27d223ef90353fe1bd8e27ff8f3f8::coin::COIN",
+                "feedId": "0x2611dff736233a6855e28ae95f8e5f62a6bf80653ddb118bf012fd783d530fa1",
+                "pythPriceFeedId": "0xef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+                "pythPriceInfoObject": "0x24a14523bbc266db0d4f68dab179f416e86848365de2bfe45490af920709e876",
+                "priceDecimal": 8,
+                "supraPairId": 10
+              },
+              {
+                "oracleId": 23,
+                "assetId": 23,
+                "coinType": "0x3e8e9423d80e1774a7ca128fccd8bf5f1f7753be658c5e645929037f7c819040::lbtc::LBTC",
+                "feedId": "0x8ee4d9d61d0bfa342cdb3ee8b7f047c91f0b586e0ff66fd6e8fc761e235e5409",
+                "pythPriceFeedId": "0x8f257aab6e7698bb92b15511915e593d6f8eae914452f781874754b03d0c612b",
+                "pythPriceInfoObject": "0x9eaebfc21b14ea517575097e7787fe73ab92113525d7ad9acce983a2ae2570dc",
+                "priceDecimal": 8,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 24,
+                "assetId": 24,
+                "coinType": "0x356a26eb9e012a68958082340d4c4116e7f55615cf27affcff209cf0ae544f59::wal::WAL",
+                "feedId": "0x924bf9f715d857605f9f4146537fffc0414809c85845ce9d695f3645a22a5426",
+                "pythPriceFeedId": "0xeba0732395fae9dec4bae12e52760b35fc1c5671e2da8b449c9af4efe5d54341",
+                "pythPriceInfoObject": "0xdbea8600eeeb0399df58c28e73b8201ae880a954813131d33bfa6902ccdadd24",
+                "priceDecimal": 9,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 25,
+                "assetId": 25,
+                "coinType": "0x3a304c7feba2d819ea57c3542d68439ca2c386ba02159c740f7b406e592c62ea::haedal::HAEDAL",
+                "feedId": "0xe8a90eed4e6de66e114e6d00802852a9529054a33de0e8460ec37109f0d09d5e",
+                "pythPriceFeedId": "0xe67d98cc1fbd94f569d5ba6c3c3c759eb3ffc5d2b28e64538a53ae13efad8fd1",
+                "pythPriceInfoObject": "0xcdefc25e55d4faa895874395989407d3b464fe7cf79110155c8f0a770fb9734a",
+                "priceDecimal": 9,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 26,
+                "assetId": 26,
+                "coinType": "0x876a4b7bce8aeaef60464c11f4026903e9afacab79b9b142686158aa86560b50::xbtc::XBTC",
+                "feedId": "0xbe3a049bbbdc596cc6109fcff0bc2c968e7533bcc675e5718f7ecdf3c5dae506",
+                "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+                "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+                "priceDecimal": 8,
+                "supraPairId": 0
+              },
+              {
+                "oracleId": 27,
+                "assetId": 27,
+                "coinType": "0x7262fb2f7a3a14c888c438a3cd9b912469a58cf60f367352c46584262e8299aa::ika::IKA",
+                "feedId": "0xebe4e84fd1b1e28622274640c1bce7f4d79f43e95c6f54bec3880781b88a0d92",
+                "pythPriceFeedId": "0x2b529621fa6e2c8429f623ba705572aa64175d7768365ef829df6a12c9f365f4",
+                "pythPriceInfoObject": "0xa40bb30164a63496efaf53c48a72c6fb3bdb2eb03d399510b16a67eb5f3a437e",
+                "priceDecimal": 9,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 28,
+                "assetId": 28,
+                "coinType": "0x8f2b5eb696ed88b71fea398d330bccfa52f6e2a5a8e1ac6180fcb25c6de42ebc::coin::COIN",
+                "feedId": "0xc7f87ba22d24e8ce5764f05f775c10f87fc04e2a411c6ad7922fc936e8f7b8e3",
+                "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+                "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+                "priceDecimal": 8,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 29,
+                "assetId": 29,
+                "coinType": "0xd1a91b46bd6d966b62686263609074ad16cfdffc63c31a4775870a2d54d20c6b::mbtc::MBTC",
+                "feedId": "0x1d7e07f8fcc6a51d55d69f425cdc84c23807aeac6516dc5d909fe537d7c6eeb1",
+                "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+                "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+                "priceDecimal": 8,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 30,
+                "assetId": 30,
+                "coinType": "0xa03ab7eee2c8e97111977b77374eaf6324ba617e7027382228350db08469189e::ybtc::YBTC",
+                "feedId": "0x9efc82d7786261800fa78fa347e1b39bf3d3808e4a3e192fb3677fa78a324928",
+                "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+                "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+                "priceDecimal": 8,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 31,
+                "assetId": 31,
+                "coinType": "0x9d297676e7a4b771ab023291377b2adfaa4938fb9080b8d12430e4b108b836a9::xaum::XAUM",
+                "feedId": "0x5fc8ae7618a0c1551d0e5f5879d144ae5862a070f6a87c6c21c18dae3cb0645b",
+                "pythPriceFeedId": "0xd7db067954e28f51a96fd50c6d51775094025ced2d60af61ec9803e553471c88",
+                "pythPriceInfoObject": "0xb81afb56abc903ce2c6f7e96fa8fbe3fc66d4ed9dbd9027a7d16d15dca387366",
+                "priceDecimal": 9,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 32,
+                "assetId": 32,
+                "coinType": "0x0041f9f9344cac094454cd574e333c4fdb132d7bcc9379bcd4aab485b2a63942::wbtc::WBTC",
+                "feedId": "0xc0dddc22b53142a0b283682d9025e22c8beedf20dcac4023229d5219e8d35a43",
+                "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+                "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+                "priceDecimal": 8,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 33,
+                "assetId": 33,
+                "coinType": "0x41d587e5336f1c86cad50d38a7136db99333bb9bda91cea4ba69115defeb1402::sui_usde::SUI_USDE",
+                "feedId": "0x70b92bcacfbd260b7564871a0a75c2cc4317fcc95aeeb041714d26e168d887be",
+                "pythPriceFeedId": "0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a",
+                "pythPriceInfoObject": "0x6ddfc6f9921e55998cbc2e68f78eba897981d79ac17f66c5277bc38954a2a3f8",
+                "priceDecimal": 6,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 34,
+                "assetId": 34,
+                "coinType": "0x44f838219cf67b058f3b37907b655f226153c18e33dfcd0da559a844fea9b1c1::usdsui::USDSUI",
+                "feedId": "0xfe7130d93f535676c57684091256d3351f78050ae071d865d415b1c9664faaa4",
+                "pythPriceFeedId": "0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a",
+                "pythPriceInfoObject": "0x6ddfc6f9921e55998cbc2e68f78eba897981d79ac17f66c5277bc38954a2a3f8",
+                "priceDecimal": 6,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 35,
+                "assetId": 35,
+                "coinType": "0x88eb44ba72b24f31bcd022e6a0f85e149f533ee5319cb4891f2eab0ef37baa34::eacred::EACRED",
+                "feedId": "0xc0f2fc8a96871d85544ee5c14dfddfa0136f2eb3da63464280cf1afa135f2efc",
+                "pythPriceFeedId": "0x40ac3329933a6b5b65cf31496018c5764ac0567316146f7d0de00095886b480d",
+                "pythPriceInfoObject": "0x33087ad61539d981c8e81e5eada06d9f8c7c9f64b857e26288e496fbd8402975",
+                "priceDecimal": 6,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 36,
+                "assetId": 36,
+                "coinType": "0x64bddec0f898ccaa022b8a6e0a5f75d80f53177b87a9795dd15aefe9ac12ee6c::xagm::XAGM",
+                "feedId": "0x52cfd911140f9820db1072208e676bf1a9bf779fdec47b64e28df499c6006101",
+                "pythPriceFeedId": "0x2e8a0af780e18d2cf68bebd172d720a69f21e528e63c642b97fcb40ebc3ba3db",
+                "pythPriceInfoObject": "0x5d61dcc28ea4dc9c16bdff03e5364e0135349ce70b83acf5ecbe843b515f787e",
+                "priceDecimal": 9,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 37,
+                "assetId": 37,
+                "coinType": "0x97b0ecdd2051cf7349864ee32aea7498923a3d5f8d102bcfd4939eb206c88059::high::HIGH",
+                "feedId": "0x0830910e7e83ca7de3c1f5f26496881517dc8045e3f4cc57f989d2ae13521155",
+                "pythPriceFeedId": "0xb40a0c456f90d362098ac489b05313af4eba29f449577c6cb92864756b4a1b35",
+                "pythPriceInfoObject": "0xbfeafba9ed1927db1a787c9dd2ef81bc6ef6f6ee259cd4e7ef9e506b152ef9c5",
+                "priceDecimal": 6,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 38,
+                "assetId": 38,
+                "coinType": "0x34469c8accdd673df02600265cbbad3688577f0e716866e257f88d448d463492::eearn::EEARN",
+                "feedId": "0xea5744ee70509808537d4984c30851bdf287690f2b2b9749d8252d83c67ad0b2",
+                "pythPriceFeedId": "0x85a958d972c678547c98ccf5d9cb672c89fe1bd5d0dbc6a5e5d4551f4ef1b599",
+                "pythPriceInfoObject": "0x83e14cbd7140c0f5fe099d9b399cd93e6d6a6ecbefb4d2464fe6dfc72b168123",
+                "priceDecimal": 6,
+                "supraPairId": 99999
+              },
+              {
+                "oracleId": 39,
+                "assetId": 39,
+                "coinType": "0xd30fb3f8914efdbeb7b8e85fae1d65dc584b44a1281f66737b92bb9f03a59d06::btc::BTC",
+                "feedId": "0x0715740f9905c4d0d1120199507d486df45ce44ddfa16f7e2b8389eef97e57d0",
+                "pythPriceFeedId": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+                "pythPriceInfoObject": "0xe64832d1b4c9a75139a7313aee69da891297d8397fda2863b5bdcc4af0b79758",
+                "priceDecimal": 8,
+                "supraPairId": 99999
+              }
+            ]
+          },
+          "emode": {
+            "contract": {
+              "registryPackage": "0xe98ff1aab2414aa2e60d0561284d011b3c486d47313b51700a2691ad4d37b162",
+              "registryObject": "0xe0f80dc29181b193ba5ca4e97e2ec5eac1bfc46abb64c1c096281908ce4384e4"
+            }
+          },
+          "rewardFunds": {
+            "0x7262fb2f7a3a14c888c438a3cd9b912469a58cf60f367352c46584262e8299aa::ika::IKA": "0xd378384c3a93869cac01098b045dc5d9bdbe254cb0562644db473daf2090f3df",
+            "0x3a304c7feba2d819ea57c3542d68439ca2c386ba02159c740f7b406e592c62ea::haedal::HAEDAL": "0xa1d5ba382609b8cb209f3be8003f73b16fd58b17b5af007c01206eaaa27ad0df",
+            "0x356a26eb9e012a68958082340d4c4116e7f55615cf27affcff209cf0ae544f59::wal::WAL": "0xe65f2d9ea46cd8d44a08ec9b7728173a3b9383c7346c496eb88543574db1db51",
+            "0xd1b72982e40348d069bb1ff701e634c117bb5f741f44dff91e472d3b01461e55::stsui::STSUI": "0x65a952a1f239c48d8c6fc80de1d3bb248ce6905d1c3897c2ef52948fc7df3616",
+            "0xf16e6b723f242ec745dfd7634ad072c42d5c1d9ac9d62a39c381303eaa57693a::fdusd::FDUSD": "0x958dd7ad70755b10f96693bcd591d7a2cb9830a6c523baf43b3b5897664aa788",
+            "0xdeeb7a4662eec9f2f3def03fb937a663dddaa2e215b8078a284d026b7946c270::deep::DEEP": "0xc889d78b634f954979e80e622a2ae0fece824c0f6d9590044378a2563035f32f",
+            "0x5145494a5f5100e645e4b0aa950fa6b68f614e8c59e17bc5ded3495123a79178::ns::NS": "0xc6b14b4eda9015ca69ec5f6a9688faa4f760259ce285dafe902ebe6700f5838f",
+            "0xa99b8952d4f7d947ea77fe0ecdcc9e5fc0bcab2841d6e2a5aa00c3044e5544b5::navx::NAVX": "0x1a3f9fcfdfac10e92c99220203f7c4bb502558692f0be0f2cb5f788b4e12a6b5",
+            "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT": "0x7093cf7549d5e5b35bfde2177223d1050f71655c7f676a5e610ee70eb4d93b5c",
+            "0xe1b45a0e641b9955a20aa0ad1c1f4ad86aad8afb07296d4085e349a50e90bdca::blue::BLUE": "0x1234d898b07cf4d3ce8655b87e1a4a7a93c498e32ae1de3de0faa4d2bed89ff8"
+          },
+          "limter": "0x755b248527f74003973c829554bea362d43e15be69b885bd87136d3d1a804099",
+          "poolAdminCapId": "0x4888505e7fa22e7d72f332fcf8e797c728a638eac9e0d4c9dbde153545db5d89",
+          "storageAdminCapId": "0x538d34538c5e70743831869b9fd5e9f1d3a957a9e546651094496fd3e0113ec6",
+          "ownerCapId": "0x40ef406d7db9a2257bf0f8357b2a6a0a61fd77f0e46057a70bb8627ac05779b8",
+          "incentiveV2OwnerCap": "0x6e97296202451314a48856ba77f5ee081ef47087351bdb2ae11c82741d26794b",
+          "borrowFeeCapId": "0x416e4927c339e2e454d148f5fc60302d3be5c82cfda288edff81bb61ecb5e2c1",
+          "pauseOwnerCapId": "0xbefa95a3265c29c1099d63596d386a0c873fb712a7151e70e17686b48fcdf3db",
+          "pauseMultisigAddress": "0x408aab3117dc95445f7564028d2b6d2b65f6d005936f2f9a44c1f27f57a8cac6",
+          "version": 2
+        },
+        "poolId": "0x96df0fce3c471489f4debaaa762cf960b3d97820bd1f3f025ff8190730e958c5",
+        "max": "5000000000000000",
+        "min": "0",
+        "feeBps": "0"
+      },
+      "observedAt": 1796381050224
+    },
+    "conversions": [
+      {
+        "converterId": "astros",
+        "input": {
+          "coinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+          "amount": "2976640795"
+        },
+        "expectedOutput": {
+          "coinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+          "amount": "3185596755"
+        },
+        "minOutput": {
+          "coinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+          "amount": "3169668771"
+        },
+        "expiresAt": 1796381171783,
+        "data": {
+          "version": 1,
+          "route": {
+            "amount_in": 2976640795,
+            "amount_out": 3185596755,
+            "routes": [
+              {
+                "path": [
+                  {
+                    "id": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55",
+                    "type": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55",
+                    "provider": "vSui",
+                    "from": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+                    "target": "0x2::sui::SUI",
+                    "a2b": false,
+                    "direction": true,
+                    "fee_rate": 0,
+                    "lot_size": 0,
+                    "amount_in": 2976640795,
+                    "amount_out": 3185596755,
+                    "extended_details": {
+                      "after_sqrt_price": 0
+                    },
+                    "info_for_ptb": {
+                      "packageId": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55",
+                      "moduleName": "native_pool",
+                      "functionName": "unstake",
+                      "byAmountIn": true,
+                      "fee_rate": 0,
+                      "amountLimit": 0,
+                      "typeArguments": []
+                    },
+                    "estimated_amount_out": 3185596755
+                  }
+                ],
+                "amount_in": 2976640795,
+                "amount_out": 3185596755,
+                "initial_price": 0,
+                "estimated_amount_out": 3185596755
+              }
+            ],
+            "trace_id": "afcf9db8-760a-4d1e-9910-83d2b25961e1",
+            "from_token": {
+              "address": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+              "decimals": 9,
+              "price": 0.682
+            },
+            "to_token": {
+              "address": "0x2::sui::SUI",
+              "decimals": 9,
+              "price": 0.637
+            },
+            "from": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+            "target": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+            "high_price_impact": false,
+            "estimated_amount_out": 3185596755,
+            "is_accurate": true
+          }
+        },
+        "route": {
+          "provider": "astros",
+          "observedAt": 1796381051783,
+          "hops": [
+            {
+              "coinIn": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+              "coinOut": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+              "poolId": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55",
+              "dex": "vSui",
+              "feeRate": "0"
+            }
+          ]
+        },
+        "id": "withdrawal",
+        "purpose": "repayment",
+        "source": "withdrawal",
+        "fees": [
+          {
+            "provider": "volo",
+            "coinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+            "amount": "955966",
+            "feeKind": "redemption",
+            "includedInExpectedOutput": true
+          }
+        ]
+      }
+    ],
+    "direction": "decrease",
+    "flashAmount": "2128847513",
+    "flashRepayment": "2128847513",
+    "borrowAmount": "0",
+    "borrowFee": "0",
+    "withdrawAmount": "2976640795",
+    "collateralAfter": "0",
+    "debtAfter": "0",
+    "minCollateralAfter": "0",
+    "env": "prod",
+    "capRegistry": {
+      "network": "sui:mainnet",
+      "packageId": "0xe98ff1aab2414aa2e60d0561284d011b3c486d47313b51700a2691ad4d37b162",
+      "objectId": "0x1fb36a5acfcb96b75f0be8869fd6acebbe7586e3e271b81ae4cdcb8ae4ebdd39"
+    },
+    "accountCap": {
+      "kind": "existing",
+      "id": "0xfb7ce5d57017130acc1dda1214e0ea6c016bc5d8c3ecb4d27ddeb018bb7f263d",
+      "accountOwner": "0xfb7ce5d57017130acc1dda1214e0ea6c016bc5d8c3ecb4d27ddeb018bb7f263d",
+      "strategyId": "isolated-vsui-sui",
+      "registryKey": {
+        "strategyNumericId": "9",
+        "strategyVersion": "1"
+      }
+    },
+    "checksum": "b526b3f189017b665dc3df387b1429df36e339c9def67b57d208cf4e00c52566"
+  }
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+    "strategy": {
+      "id": "main-vsui-sui",
+      "registryKey": {
+        "strategyNumericId": "4",
+        "strategyVersion": "2"
+      },
+      "market": "main",
+      "emodeId": 0,
+      "principalCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "collateralCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "debtCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "acceptedInputCoinTypes": [
+        "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+        "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT"
+      ]
+    },
+    "accountCap": {
+      "id": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910",
+      "accountOwner": "0x8b232c7bcd531fdbd4905a00dad9fb2b4f631334146c493971ff91ff4b9ad910",
+      "strategyId": "main-vsui-sui",
+      "registryKey": {
+        "strategyNumericId": "4",
+        "strategyVersion": "2"
+      }
+    },
+    "collateralAmount": "2839046476",
+    "debtAmount": "2019677235",
+    "protocolCollateralAmount": "2839046476",
+    "protocolDebtAmount": "2019677235",
+    "accountEmodeId": 0,
+    "healthFactor": "1.307294639422",
+    "leverage": "3.464917077598"
+  },
+  {
+    "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+    "strategy": {
+      "id": "main-hasui-sui",
+      "registryKey": {
+        "strategyNumericId": "5",
+        "strategyVersion": "1"
+      },
+      "market": "main",
+      "principalCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "collateralCoinType": "0xbde4ba4c2e274a60ce15c1cfff9e5c42e41654ac8b6d906a57efa4bd3c29f47d::hasui::HASUI",
+      "debtCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "acceptedInputCoinTypes": [
+        "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+        "0xbde4ba4c2e274a60ce15c1cfff9e5c42e41654ac8b6d906a57efa4bd3c29f47d::hasui::HASUI"
+      ]
+    },
+    "accountCap": {
+      "id": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c",
+      "accountOwner": "0x959ab2a47e98f4fa9002a7cd3d5f00ce91ba557f325e46a32b929ae9f2ecb39c",
+      "strategyId": "main-hasui-sui",
+      "registryKey": {
+        "strategyNumericId": "5",
+        "strategyVersion": "1"
+      }
+    },
+    "collateralAmount": "1987386105",
+    "debtAmount": "1120015577",
+    "protocolCollateralAmount": "1987386105",
+    "protocolDebtAmount": "1120015577",
+    "healthFactor": "1.330820400500",
+    "leverage": "2.291276958167"
+  },
+  {
+    "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+    "strategy": {
+      "id": "main-usdsui-usdc",
+      "registryKey": {
+        "strategyNumericId": "7",
+        "strategyVersion": "2"
+      },
+      "market": "main",
+      "emodeId": 2,
+      "principalCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "collateralCoinType": "0x44f838219cf67b058f3b37907b655f226153c18e33dfcd0da559a844fea9b1c1::usdsui::USDSUI",
+      "debtCoinType": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "acceptedInputCoinTypes": [
+        "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+        "0x44f838219cf67b058f3b37907b655f226153c18e33dfcd0da559a844fea9b1c1::usdsui::USDSUI"
+      ]
+    },
+    "accountCap": {
+      "id": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07",
+      "accountOwner": "0x9ce8ce719073f8019a285cb75b22c78dd965a0a41c3b271fff19ecb653cc9f07",
+      "strategyId": "main-usdsui-usdc",
+      "registryKey": {
+        "strategyNumericId": "7",
+        "strategyVersion": "2"
+      }
+    },
+    "collateralAmount": "11224542",
+    "debtAmount": "9260600",
+    "protocolCollateralAmount": "11224542115",
+    "protocolDebtAmount": "9260599669",
+    "accountEmodeId": 2,
+    "healthFactor": "1.054505273956",
+    "leverage": "5.715312366658"
+  },
+  {
+    "address": "0x961df8c1c8261ac6047f876b650730c713bcc46fe3e2e383aac52e9f4ea519db",
+    "strategy": {
+      "id": "isolated-vsui-sui",
+      "registryKey": {
+        "strategyNumericId": "9",
+        "strategyVersion": "1"
+      },
+      "market": "vsui-sui",
+      "principalCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "collateralCoinType": "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+      "debtCoinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "acceptedInputCoinTypes": [
+        "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+        "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT"
+      ]
+    },
+    "accountCap": {
+      "id": "0xfb7ce5d57017130acc1dda1214e0ea6c016bc5d8c3ecb4d27ddeb018bb7f263d",
+      "accountOwner": "0xfb7ce5d57017130acc1dda1214e0ea6c016bc5d8c3ecb4d27ddeb018bb7f263d",
+      "strategyId": "isolated-vsui-sui",
+      "registryKey": {
+        "strategyNumericId": "9",
+        "strategyVersion": "1"
+      }
+    },
+    "collateralAmount": "2976640795",
+    "debtAmount": "2128633530",
+    "protocolCollateralAmount": "2976640795",
+    "protocolDebtAmount": "2128633530",
+    "healthFactor": "1.300494378358",
+    "leverage": "3.510159544446"
+  }
+]
