@@ -233,3 +233,23 @@ describe('burnFromSolana', () => {
     expect(error.message).toContain('InstructionError')
   })
 })
+
+describe('no global Buffer (code review P2-6)', () => {
+  it('builds the instruction and sizes the event account when globalThis.Buffer is missing', () => {
+    const event = Keypair.generate().publicKey
+    const expected = buildDepositForBurnInstruction(params(), OWNER.publicKey, event)
+    const saved = globalThis.Buffer
+    // Simulate a browser without a Buffer polyfill
+    ;(globalThis as { Buffer?: unknown }).Buffer = undefined
+    try {
+      expect(messageSentAccountSize(HOOK)).toBe(440)
+      const ix = buildDepositForBurnInstruction(params(), OWNER.publicKey, event)
+      expect(Array.from(ix.data)).toEqual(Array.from(expected.data))
+      expect(ix.keys.map((k) => k.pubkey.toBase58())).toEqual(
+        expected.keys.map((k) => k.pubkey.toBase58())
+      )
+    } finally {
+      globalThis.Buffer = saved
+    }
+  })
+})

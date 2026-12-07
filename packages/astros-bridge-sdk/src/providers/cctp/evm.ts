@@ -19,6 +19,9 @@ export const TOKEN_MESSENGER_V2_ABI = [
 /** Circle observes finality itself; one confirmation only proves the burn did not revert */
 export const CCTP_EVM_CONFIRMATIONS = 1
 
+/** How long to wait for the burn receipt before handing the hash back as unconfirmed */
+export const CCTP_EVM_BURN_WAIT_TIMEOUT_MS = 10 * 60 * 1000
+
 type TxResponse = {
   hash: string
   wait(confirmations?: number): Promise<{ status?: number | null } | null>
@@ -85,14 +88,65 @@ export async function burnFromEvm({
       ? await messenger.depositForBurnWithHook(...args, info.hookData, overrides)
       : await messenger.depositForBurn(...args, overrides)
 
+  return waitForBurn(burnTx)
+}
+
+type ReplacedError = {
+  code?: unknown
+  reason?: unknown
+  cancelled?: unknown
+  hash?: unknown
+  receipt?: { hash?: unknown; status?: number | null } | null
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`timed out after ${ms} ms`)), ms)
+  })
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
+}
+
+/**
+ * Waits on the transaction object itself rather than the wallet's waitForTransaction, which
+ * only knows the original hash: when the user speeds the burn up in the wallet, ethers'
+ * wait() reports the replacement and its receipt (docs/cctp-v2-sdk-plan.md §3.9).
+ * Returns the hash that actually burned.
+ */
+export async function waitForBurn(
+  burnTx: TxResponse,
+  timeoutMs: number = CCTP_EVM_BURN_WAIT_TIMEOUT_MS
+): Promise<string> {
+  let receipt: { status?: number | null } | null
   try {
-    await connection.waitForTransaction({
-      hash: burnTx.hash,
-      confirmations: CCTP_EVM_CONFIRMATIONS
-    })
-    await assertSuccess(burnTx, 'CCTP burn')
+    receipt = await withTimeout(burnTx.wait(CCTP_EVM_CONFIRMATIONS), timeoutMs)
   } catch (error) {
+    const replaced = error as ReplacedError | null
+    if (replaced?.code === 'TRANSACTION_REPLACED') {
+      if (replaced.reason === 'repriced' && replaced.cancelled !== true) {
+        const hash =
+          typeof replaced.receipt?.hash === 'string' ? replaced.receipt.hash : replaced.hash
+        if (typeof hash === 'string' && replaced.receipt?.status === 1) return hash
+        // Sped up but the replacement reverted or carried no receipt: track the replacement
+        throw burnUnconfirmedError(typeof hash === 'string' ? hash : burnTx.hash, error)
+      }
+      // Cancelled, or replaced by a different transaction: nothing was burned
+      throw Object.assign(
+        new Error(`CCTP burn ${burnTx.hash} was ${String(replaced.reason)} in the wallet`),
+        {
+          code: 'CCTP_BURN_REPLACED',
+          cause: error
+        }
+      )
+    }
     throw burnUnconfirmedError(burnTx.hash, error)
+  }
+  if (!receipt) throw burnUnconfirmedError(burnTx.hash, new Error('no receipt'))
+  if (receipt.status !== 1) {
+    // Mined and reverted: nothing was burned, so this is a plain failure the user can retry
+    throw Object.assign(new Error(`CCTP burn ${burnTx.hash} reverted`), {
+      code: 'CCTP_BURN_REVERTED'
+    })
   }
   return burnTx.hash
 }

@@ -11,6 +11,8 @@
  * The MessageSent event is stored in a fresh keypair account (`message_sent_event_data`) that
  * must co-sign; the user pays its rent (accepted in the plan, not reclaimed).
  */
+// Explicit import: browsers without a global Buffer polyfill would fail before signing (code review P2-6)
+import { Buffer } from 'buffer'
 import {
   Connection,
   Keypair,

@@ -21,9 +21,13 @@ vi.mock('ethers', () => ({
   }
 }))
 
-const { burnFromEvm, TOKEN_MESSENGER_V2_ABI, CCTP_EVM_CONFIRMATIONS } = await import(
-  '../src/providers/cctp/evm'
-)
+const {
+  burnFromEvm,
+  waitForBurn,
+  TOKEN_MESSENGER_V2_ABI,
+  CCTP_EVM_CONFIRMATIONS,
+  CCTP_EVM_BURN_WAIT_TIMEOUT_MS
+} = await import('../src/providers/cctp/evm')
 const { getCctpChain, EVM_TOKEN_MESSENGER_V2 } = await import('../src/providers/cctp/constants')
 const { burnUnconfirmedError, getUnconfirmedBurnHash } = await import(
   '../src/providers/cctp/errors'
@@ -112,11 +116,12 @@ describe('burnFromEvm', () => {
       {}
     )
     expect(eth.depositForBurn).not.toHaveBeenCalled()
-    expect(w.evm.waitForTransaction).toHaveBeenCalledWith({
-      hash: '0xburn',
-      confirmations: CCTP_EVM_CONFIRMATIONS
-    })
+    // 不再依赖钱包的 waitForTransaction（只认原哈希，加速后会一直等），改用交易对象的 wait(1)
+    expect(w.evm.waitForTransaction).not.toHaveBeenCalled()
+    const burnTx = await eth.depositForBurnWithHook.mock.results[0].value
+    expect(burnTx.wait).toHaveBeenCalledWith(CCTP_EVM_CONFIRMATIONS)
     expect(CCTP_EVM_CONFIRMATIONS).toBe(1)
+    expect(CCTP_EVM_BURN_WAIT_TIMEOUT_MS).toBe(600_000)
   })
 
   it('uses depositForBurn when there is no hook data, passing overrides through', async () => {
@@ -197,13 +202,15 @@ describe('burnFromEvm', () => {
   })
 
   it.each([
-    ['the wallet wait fails', 'wallet', 'timeout'],
-    ['the burn reverts', 'revert', 'transaction reverted'],
+    ['there is no receipt', 'null', 'no receipt'],
     ['the receipt wait throws', 'throw', 'CALL_EXCEPTION']
   ])('throws CCTP_BURN_UNCONFIRMED with the hash when %s', async (_, mode, message) => {
     const w = wallet()
-    if (mode === 'wallet') w.evm.waitForTransaction.mockRejectedValueOnce(new Error('timeout'))
-    if (mode === 'revert') eth.depositForBurnWithHook.mockResolvedValueOnce(receiptTx('0xburn', 0))
+    if (mode === 'null')
+      eth.depositForBurnWithHook.mockResolvedValueOnce({
+        hash: '0xburn',
+        wait: vi.fn(async () => null)
+      })
     if (mode === 'throw')
       eth.depositForBurnWithHook.mockResolvedValueOnce({
         hash: '0xburn',
@@ -213,6 +220,14 @@ describe('burnFromEvm', () => {
     expect(error).toMatchObject({ code: 'CCTP_BURN_UNCONFIRMED', txHash: '0xburn' })
     expect(error.message).toContain(message)
     expect(getUnconfirmedBurnHash(error)).toBe('0xburn')
+  })
+
+  it('a mined burn that reverted is a plain CCTP_BURN_REVERTED error without a hash to track', async () => {
+    eth.depositForBurnWithHook.mockResolvedValueOnce(receiptTx('0xburn', 0))
+    const error = await burnFromEvm(params(wallet())).catch((e) => e)
+    expect(error).toMatchObject({ code: 'CCTP_BURN_REVERTED' })
+    expect(error.message).toContain('0xburn reverted')
+    expect(getUnconfirmedBurnHash(error)).toBeUndefined()
   })
 
   it('throws the wallet error as is when the burn is never sent', async () => {
@@ -236,5 +251,120 @@ describe('getUnconfirmedBurnHash', () => {
       'CCTP burn 0x1 was sent but not confirmed: undefined'
     )
     expect(burnUnconfirmedError('0x1', 'x')).toMatchObject({ cause: 'x', txHash: '0x1' })
+  })
+})
+
+describe('waitForBurn (code review P1-2: sped-up burns)', () => {
+  const replaced = (extra: Record<string, unknown>) =>
+    Object.assign(new Error('transaction was replaced'), { code: 'TRANSACTION_REPLACED', ...extra })
+  const tx = (wait: () => Promise<unknown>) => ({ hash: '0xorig', wait: vi.fn(wait) })
+
+  it('returns the original hash when it is mined successfully', async () => {
+    await expect(waitForBurn(tx(async () => ({ status: 1 })))).resolves.toBe('0xorig')
+  })
+
+  it('returns the replacement hash when the user sped the burn up (repriced) and it succeeded', async () => {
+    const t = tx(async () => {
+      throw replaced({
+        reason: 'repriced',
+        cancelled: false,
+        hash: '0xnew',
+        receipt: { hash: '0xnew', status: 1 }
+      })
+    })
+    await expect(waitForBurn(t)).resolves.toBe('0xnew')
+  })
+
+  it('falls back to error.hash when the replacement receipt has no hash', async () => {
+    const t = tx(async () => {
+      throw replaced({
+        reason: 'repriced',
+        cancelled: false,
+        hash: '0xnew',
+        receipt: { status: 1 }
+      })
+    })
+    await expect(waitForBurn(t)).resolves.toBe('0xnew')
+  })
+
+  it('a sped-up burn whose replacement reverted is unconfirmed with the replacement hash', async () => {
+    const t = tx(async () => {
+      throw replaced({
+        reason: 'repriced',
+        cancelled: false,
+        hash: '0xnew',
+        receipt: { hash: '0xnew', status: 0 }
+      })
+    })
+    const error = await waitForBurn(t).catch((e) => e)
+    expect(getUnconfirmedBurnHash(error)).toBe('0xnew')
+  })
+
+  it('a sped-up burn without any replacement hash keeps the original hash', async () => {
+    const t = tx(async () => {
+      throw replaced({ reason: 'repriced', cancelled: false, receipt: null })
+    })
+    expect(getUnconfirmedBurnHash(await waitForBurn(t).catch((e) => e))).toBe('0xorig')
+  })
+
+  it.each(['cancelled', 'replaced'])(
+    '%s in the wallet: nothing burned, plain CCTP_BURN_REPLACED error without a hash',
+    async (reason) => {
+      const t = tx(async () => {
+        throw replaced({
+          reason,
+          cancelled: true,
+          hash: '0xother',
+          receipt: { hash: '0xother', status: 1 }
+        })
+      })
+      const error = await waitForBurn(t).catch((e) => e)
+      expect(error).toMatchObject({ code: 'CCTP_BURN_REPLACED' })
+      expect(error.message).toContain(reason)
+      expect(getUnconfirmedBurnHash(error)).toBeUndefined()
+    }
+  )
+
+  it('repriced but flagged cancelled is treated as not burned', async () => {
+    const t = tx(async () => {
+      throw replaced({
+        reason: 'repriced',
+        cancelled: true,
+        hash: '0xnew',
+        receipt: { hash: '0xnew', status: 1 }
+      })
+    })
+    expect(await waitForBurn(t).catch((e) => e)).toMatchObject({ code: 'CCTP_BURN_REPLACED' })
+  })
+
+  it('times out as CCTP_BURN_UNCONFIRMED with the original hash instead of waiting forever', async () => {
+    vi.useFakeTimers()
+    try {
+      const pending = waitForBurn(
+        tx(() => new Promise(() => undefined)),
+        1000
+      ).catch((e) => e)
+      await vi.advanceTimersByTimeAsync(1000)
+      const error = await pending
+      expect(getUnconfirmedBurnHash(error)).toBe('0xorig')
+      expect(error.message).toContain('timed out after 1000 ms')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('clears the timeout once the receipt arrives', async () => {
+    vi.useFakeTimers()
+    try {
+      await expect(
+        waitForBurn(
+          tx(async () => ({ status: 1 })),
+          1000
+        )
+      ).resolves.toBe('0xorig')
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
