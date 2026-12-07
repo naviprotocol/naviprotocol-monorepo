@@ -24,6 +24,7 @@ vi.mock('ethers', () => ({
 const {
   burnFromEvm,
   waitForBurn,
+  withReplacementDetection,
   TOKEN_MESSENGER_V2_ABI,
   CCTP_EVM_CONFIRMATIONS,
   CCTP_EVM_BURN_WAIT_TIMEOUT_MS
@@ -63,12 +64,21 @@ const receiptTx = (hash: string, status: number | null = 1) => ({
 })
 
 function wallet(
-  opts: { chainId?: bigint; address?: string; overrides?: unknown; noProvider?: boolean } = {}
+  opts: {
+    chainId?: bigint
+    address?: string
+    overrides?: unknown
+    noProvider?: boolean
+    blockNumber?: () => Promise<number>
+  } = {}
 ) {
   const signer = {
     provider: opts.noProvider
       ? null
-      : { getNetwork: vi.fn(async () => ({ chainId: opts.chainId ?? 8453n })) },
+      : {
+          getNetwork: vi.fn(async () => ({ chainId: opts.chainId ?? 8453n })),
+          getBlockNumber: opts.blockNumber ?? vi.fn(async () => 100)
+        },
     getAddress: vi.fn(async () => opts.address ?? FROM.toLowerCase())
   }
   return {
@@ -119,7 +129,7 @@ describe('burnFromEvm', () => {
     // 不再依赖钱包的 waitForTransaction（只认原哈希，加速后会一直等），改用交易对象的 wait(1)
     expect(w.evm.waitForTransaction).not.toHaveBeenCalled()
     const burnTx = await eth.depositForBurnWithHook.mock.results[0].value
-    expect(burnTx.wait).toHaveBeenCalledWith(CCTP_EVM_CONFIRMATIONS)
+    expect(burnTx.wait).toHaveBeenCalledWith(CCTP_EVM_CONFIRMATIONS, CCTP_EVM_BURN_WAIT_TIMEOUT_MS)
     expect(CCTP_EVM_CONFIRMATIONS).toBe(1)
     expect(CCTP_EVM_BURN_WAIT_TIMEOUT_MS).toBe(600_000)
   })
@@ -287,7 +297,7 @@ describe('waitForBurn (code review P1-2: sped-up burns)', () => {
     await expect(waitForBurn(t)).resolves.toBe('0xnew')
   })
 
-  it('a sped-up burn whose replacement reverted is unconfirmed with the replacement hash', async () => {
+  it('a sped-up burn whose replacement was mined and reverted is CCTP_BURN_REVERTED', async () => {
     const t = tx(async () => {
       throw replaced({
         reason: 'repriced',
@@ -297,7 +307,46 @@ describe('waitForBurn (code review P1-2: sped-up burns)', () => {
       })
     })
     const error = await waitForBurn(t).catch((e) => e)
-    expect(getUnconfirmedBurnHash(error)).toBe('0xnew')
+    expect(error).toMatchObject({ code: 'CCTP_BURN_REVERTED' })
+    expect(error.message).toContain('0xnew')
+    expect(getUnconfirmedBurnHash(error)).toBeUndefined()
+  })
+
+  it('a reverted speed-up without a hash names the original', async () => {
+    const t = tx(async () => {
+      throw replaced({ reason: 'repriced', cancelled: false, receipt: { status: 0 } })
+    })
+    const error = await waitForBurn(t).catch((e) => e)
+    expect(error).toMatchObject({ code: 'CCTP_BURN_REVERTED' })
+    expect(error.message).toContain('0xorig')
+  })
+
+  it('CALL_EXCEPTION with a reverted receipt is CCTP_BURN_REVERTED (code review P2)', async () => {
+    const cause = Object.assign(new Error('transaction execution reverted'), {
+      code: 'CALL_EXCEPTION',
+      receipt: { status: 0 }
+    })
+    const error = await waitForBurn(
+      tx(async () => {
+        throw cause
+      })
+    ).catch((e) => e)
+    expect(error).toMatchObject({ code: 'CCTP_BURN_REVERTED', cause })
+  })
+
+  it('CALL_EXCEPTION without a receipt stays unconfirmed', async () => {
+    const error = await waitForBurn(
+      tx(async () => {
+        throw Object.assign(new Error('x'), { code: 'CALL_EXCEPTION' })
+      })
+    ).catch((e) => e)
+    expect(getUnconfirmedBurnHash(error)).toBe('0xorig')
+  })
+
+  it('passes the timeout to wait() so ethers stops scanning', async () => {
+    const t = tx(async () => ({ status: 1 }))
+    await waitForBurn(t, 1234)
+    expect(t.wait).toHaveBeenCalledWith(CCTP_EVM_CONFIRMATIONS, 1234)
   })
 
   it('a sped-up burn without any replacement hash keeps the original hash', async () => {
@@ -366,5 +415,68 @@ describe('waitForBurn (code review P1-2: sped-up burns)', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+})
+
+describe('withReplacementDetection (code review re-check P1)', () => {
+  const armed = { hash: '0xarmed', wait: vi.fn() }
+  const base = () => ({ hash: '0xb', wait: vi.fn(), replaceableTransaction: vi.fn(() => armed) })
+
+  it('re-arms ethers replacement detection from the given block', () => {
+    const t = base()
+    expect(withReplacementDetection(t, 42)).toBe(armed)
+    expect(t.replaceableTransaction).toHaveBeenCalledWith(42)
+  })
+  it('allows block 0', () => {
+    const t = base()
+    expect(withReplacementDetection(t, 0)).toBe(armed)
+  })
+  it.each([
+    ['no block', null],
+    ['a negative block', -1]
+  ])('leaves the response alone with %s', (_, block) => {
+    const t = base()
+    expect(withReplacementDetection(t, block)).toBe(t)
+    expect(t.replaceableTransaction).not.toHaveBeenCalled()
+  })
+  it('leaves a response without replaceableTransaction alone', () => {
+    const t = { hash: '0xb', wait: vi.fn() }
+    expect(withReplacementDetection(t, 5)).toBe(t)
+  })
+})
+
+describe('burnFromEvm replacement detection', () => {
+  it('reads the block before sending and waits on the re-armed response', async () => {
+    const order: string[] = []
+    const armedWait = vi.fn(async () => ({ status: 1 }))
+    const replaceableTransaction = vi.fn(() => ({ hash: '0xburn', wait: armedWait }))
+    eth.depositForBurnWithHook.mockImplementation(async () => {
+      order.push('send')
+      return { hash: '0xburn', wait: vi.fn(), replaceableTransaction }
+    })
+    const w = wallet({
+      blockNumber: vi.fn(async () => {
+        order.push('block')
+        return 77
+      })
+    })
+    await expect(burnFromEvm(params(w))).resolves.toBe('0xburn')
+    expect(order).toEqual(['block', 'send'])
+    expect(replaceableTransaction).toHaveBeenCalledWith(77)
+    expect(armedWait).toHaveBeenCalled()
+  })
+
+  it('still burns when the block number cannot be read (no replacement detection)', async () => {
+    const replaceableTransaction = vi.fn()
+    const plainWait = vi.fn(async () => ({ status: 1 }))
+    eth.depositForBurnWithHook.mockResolvedValue({
+      hash: '0xburn',
+      wait: plainWait,
+      replaceableTransaction
+    })
+    const w = wallet({ blockNumber: vi.fn(async () => Promise.reject(new Error('rpc down'))) })
+    await expect(burnFromEvm(params(w))).resolves.toBe('0xburn')
+    expect(replaceableTransaction).not.toHaveBeenCalled()
+    expect(plainWait).toHaveBeenCalled()
   })
 })

@@ -24,7 +24,21 @@ export const CCTP_EVM_BURN_WAIT_TIMEOUT_MS = 10 * 60 * 1000
 
 type TxResponse = {
   hash: string
-  wait(confirmations?: number): Promise<{ status?: number | null } | null>
+  wait(confirmations?: number, timeout?: number): Promise<{ status?: number | null } | null>
+  /** ethers v6: a copy of the response that scans for wallet speed-ups from this block */
+  replaceableTransaction?(startBlock: number): TxResponse
+}
+
+/**
+ * ethers only detects a sped-up / cancelled transaction when the response knows the block it
+ * was sent at, and Contract calls drop that (ContractTransactionResponse resets it to -1).
+ * Re-arm it with a block number read before sending.
+ */
+export function withReplacementDetection(tx: TxResponse, startBlock: number | null): TxResponse {
+  if (startBlock == null || startBlock < 0 || typeof tx.replaceableTransaction !== 'function') {
+    return tx
+  }
+  return tx.replaceableTransaction(startBlock)
 }
 
 async function assertSuccess(tx: TxResponse, action: string): Promise<void> {
@@ -83,12 +97,16 @@ export async function burnFromEvm({
     BigInt(info.maxFee),
     info.minFinalityThreshold
   ]
+  // Read before sending: the replacement can land in any block after this one
+  const startBlock = await (signer.provider?.getBlockNumber() ?? Promise.resolve(null)).catch(
+    () => null
+  )
   const burnTx: TxResponse =
     info.hookData !== '0x'
       ? await messenger.depositForBurnWithHook(...args, info.hookData, overrides)
       : await messenger.depositForBurn(...args, overrides)
 
-  return waitForBurn(burnTx)
+  return waitForBurn(withReplacementDetection(burnTx, startBlock))
 }
 
 type ReplacedError = {
@@ -97,6 +115,14 @@ type ReplacedError = {
   cancelled?: unknown
   hash?: unknown
   receipt?: { hash?: unknown; status?: number | null } | null
+}
+
+/** Mined and reverted: nothing was burned, so this is a plain failure the user can retry */
+function revertedError(hash: string, cause?: unknown): Error {
+  return Object.assign(new Error(`CCTP burn ${hash} reverted`), {
+    code: 'CCTP_BURN_REVERTED',
+    ...(cause === undefined ? {} : { cause })
+  })
 }
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
@@ -119,15 +145,24 @@ export async function waitForBurn(
 ): Promise<string> {
   let receipt: { status?: number | null } | null
   try {
-    receipt = await withTimeout(burnTx.wait(CCTP_EVM_CONFIRMATIONS), timeoutMs)
+    // ethers' own timeout also stops its replacement scan; the race is a backstop
+    receipt = await withTimeout(burnTx.wait(CCTP_EVM_CONFIRMATIONS, timeoutMs), timeoutMs)
   } catch (error) {
     const replaced = error as ReplacedError | null
+    // ethers' wait() throws on a mined revert instead of returning the receipt
+    if (replaced?.code === 'CALL_EXCEPTION' && replaced.receipt?.status === 0) {
+      throw revertedError(burnTx.hash, error)
+    }
     if (replaced?.code === 'TRANSACTION_REPLACED') {
       if (replaced.reason === 'repriced' && replaced.cancelled !== true) {
         const hash =
           typeof replaced.receipt?.hash === 'string' ? replaced.receipt.hash : replaced.hash
         if (typeof hash === 'string' && replaced.receipt?.status === 1) return hash
-        // Sped up but the replacement reverted or carried no receipt: track the replacement
+        // The speed-up was mined and reverted: nothing was burned
+        if (replaced.receipt?.status === 0) {
+          throw revertedError(typeof hash === 'string' ? hash : burnTx.hash, error)
+        }
+        // Sped up but no usable receipt: track the replacement
         throw burnUnconfirmedError(typeof hash === 'string' ? hash : burnTx.hash, error)
       }
       // Cancelled, or replaced by a different transaction: nothing was burned
@@ -143,10 +178,7 @@ export async function waitForBurn(
   }
   if (!receipt) throw burnUnconfirmedError(burnTx.hash, new Error('no receipt'))
   if (receipt.status !== 1) {
-    // Mined and reverted: nothing was burned, so this is a plain failure the user can retry
-    throw Object.assign(new Error(`CCTP burn ${burnTx.hash} reverted`), {
-      code: 'CCTP_BURN_REVERTED'
-    })
+    throw revertedError(burnTx.hash)
   }
   return burnTx.hash
 }
