@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CctpBridgeInfo } from '../src/types'
+const pending = vi.hoisted(() => ({ registerPendingBurn: vi.fn(async () => true) }))
+vi.mock('../src/providers/cctp/pending', () => pending)
 
 const eth = vi.hoisted(() => ({
   allowance: vi.fn(),
@@ -102,6 +104,36 @@ beforeEach(() => {
 })
 
 describe('burnFromEvm', () => {
+  it('registers { quoteId, sender, startBlock } before the wallet prompt (code review P1-3)', async () => {
+    await burnFromEvm(params(wallet()))
+    expect(pending.registerPendingBurn).toHaveBeenCalledWith({
+      quoteId: 'q',
+      sender: FROM,
+      startBlock: 100
+    })
+    expect(pending.registerPendingBurn.mock.invocationCallOrder[0]).toBeLessThan(
+      eth.depositForBurnWithHook.mock.invocationCallOrder[0]
+    )
+  })
+
+  it('does not register without a start block, and still burns', async () => {
+    const w = wallet({ blockNumber: vi.fn(async () => Promise.reject(new Error('rpc down'))) })
+    await expect(burnFromEvm(params(w))).resolves.toBe('0xburn')
+    expect(pending.registerPendingBurn).not.toHaveBeenCalled()
+  })
+
+  it('a failed registration does not block the burn', async () => {
+    pending.registerPendingBurn.mockResolvedValueOnce(false)
+    await expect(burnFromEvm(params(wallet()))).resolves.toBe('0xburn')
+  })
+
+  it('does not register when the approve fails (nothing is sent)', async () => {
+    eth.allowance.mockResolvedValue(0n)
+    eth.approve.mockRejectedValue(new Error('user rejected'))
+    await expect(burnFromEvm(params(wallet()))).rejects.toThrow()
+    expect(pending.registerPendingBurn).not.toHaveBeenCalled()
+  })
+
   it('burns with hook when allowance suffices, then waits 1 confirmation', async () => {
     const w = wallet()
     await expect(burnFromEvm(params(w))).resolves.toBe('0xburn')

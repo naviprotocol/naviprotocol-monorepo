@@ -5,6 +5,7 @@ import { Contract, Overrides, Signer } from 'ethers'
 import type { CctpBurnParams } from './index'
 import { EVM_TOKEN_MESSENGER_V2 } from './constants'
 import { burnUnconfirmedError } from './errors'
+import { registerPendingBurn } from './pending'
 
 const ERC20_ABI = [
   'function allowance(address owner, address spender) view returns (uint256)',
@@ -101,6 +102,11 @@ export async function burnFromEvm({
   const startBlock = await (signer.provider?.getBlockNumber() ?? Promise.resolve(null)).catch(
     () => null
   )
+  // Before the wallet prompt: lets the API find the burn even if the page dies after
+  // broadcast (code review P1-3). Without a start block there is nothing to scan from.
+  if (startBlock !== null) {
+    await registerPendingBurn({ quoteId: info.quoteId, sender: fromAddress, startBlock })
+  }
   const burnTx: TxResponse =
     info.hookData !== '0x'
       ? await messenger.depositForBurnWithHook(...args, info.hookData, overrides)

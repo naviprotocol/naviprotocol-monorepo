@@ -9,10 +9,11 @@
  *   ticket               = handler::burn(&handlerState, receipt, coin, &DenyList, &mut Treasury<USDC>)
  *   deposit_for_burn::complete_burn<USDC, handler::Auth>(ticket, &tmmState, &mtState)
  */
-import { coinWithBalance, Transaction } from '@mysten/sui/transactions'
+import { coinWithBalance, Transaction, TransactionDataBuilder } from '@mysten/sui/transactions'
 import { fromBase64, fromHex, SUI_DENY_LIST_OBJECT_ID } from '@mysten/sui/utils'
 import type { CctpBurnParams } from './index'
 import { SUI_STABLECOIN_HANDLER_ORIGINAL } from './constants'
+import { registerPendingBurn } from './pending'
 import { burnUnconfirmedError } from './errors'
 import {
   assertSuiBridgeProvider,
@@ -107,11 +108,23 @@ export async function burnFromSui(params: CctpBurnParams): Promise<string> {
   const signed: { bytes: string; signature: string } = await connection.signTransaction({
     transaction: Transaction.from(bytes)
   })
-  const resp = await executionClient.executeTransaction({
-    transaction: fromBase64(signed.bytes),
-    signatures: [signed.signature],
-    include: { effects: true }
-  })
+  const signedBytes = fromBase64(signed.bytes)
+  // The digest follows from the signed bytes: a submit that throws (timeout, dropped
+  // connection) may still have reached the validators, so it reports this hash (code review P1-4)
+  const sentDigest = TransactionDataBuilder.getDigestFromBytes(signedBytes)
+  // Before broadcast: the API can track this digest even if the page dies (code review P1-3)
+  await registerPendingBurn({ quoteId: params.info.quoteId, txHash: sentDigest })
+  let resp: Awaited<ReturnType<typeof executionClient.executeTransaction>>
+  try {
+    resp = await executionClient.executeTransaction({
+      transaction: signedBytes,
+      signatures: [signed.signature],
+      include: { effects: true }
+    })
+  } catch (error) {
+    throw burnUnconfirmedError(sentDigest, error)
+  }
+  // Executed with a failure status: nothing was burned, the error passes through
   assertSuiExecutionSuccess(resp)
   const digest = getSuiExecutionDigest(resp)
   try {

@@ -1,6 +1,15 @@
 import { createHash } from 'node:crypto'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { Keypair, PublicKey, SystemProgram, Transaction } from '@solana/web3.js'
+const pending = vi.hoisted(() => ({ registerPendingBurn: vi.fn(async () => true) }))
+vi.mock('../src/providers/cctp/pending', () => pending)
+import {
+  Keypair,
+  PublicKey,
+  SendTransactionError,
+  SystemProgram,
+  Transaction
+} from '@solana/web3.js'
+import { toBase58 } from '@mysten/sui/utils'
 import {
   buildDepositForBurnInstruction,
   burnFromSolana,
@@ -30,6 +39,9 @@ const pda = (seeds: (Buffer | Uint8Array)[], program: PublicKey) =>
 
 let conn: Record<string, ReturnType<typeof vi.fn>>
 let signTransaction: ReturnType<typeof vi.fn>
+
+/** The fee payer's signature of the transaction the wallet signed: its id */
+const sentSignature = () => toBase58((signTransaction.mock.calls[0][0] as Transaction).signature!)
 
 const params = (info: Record<string, unknown> = {}, solana: unknown = 'default'): CctpBurnParams =>
   ({
@@ -159,8 +171,24 @@ describe('buildDepositForBurnInstruction', () => {
 })
 
 describe('burnFromSolana', () => {
+  it('registers { quoteId, txHash: signature } after signing, before sending (code review P1-3)', async () => {
+    const signature = await burnFromSolana(params({ quoteId: 'q' }))
+    expect(pending.registerPendingBurn).toHaveBeenCalledWith({ quoteId: 'q', txHash: signature })
+    const order = pending.registerPendingBurn.mock.invocationCallOrder[0]
+    expect(order).toBeGreaterThan(signTransaction.mock.invocationCallOrder[0])
+    expect(order).toBeLessThan(conn.sendRawTransaction.mock.invocationCallOrder[0])
+  })
+
+  it('a failed registration does not block the burn', async () => {
+    pending.registerPendingBurn.mockResolvedValueOnce(false)
+    const signature = await burnFromSolana(params({ quoteId: 'q' }))
+    expect(signature).toBe(sentSignature())
+    expect(conn.sendRawTransaction).toHaveBeenCalledTimes(1)
+  })
+
   it('checks SOL, signs with event keypair + wallet, sends with sendOptions and confirms', async () => {
-    await expect(burnFromSolana(params())).resolves.toBe('SIG')
+    const signature = await burnFromSolana(params())
+    expect(signature).toBe(sentSignature())
     expect(conn.getMinimumBalanceForRentExemption).toHaveBeenCalledWith(440)
     const tx = signTransaction.mock.calls[0][0] as Transaction
     // event account already signed before the wallet sees it
@@ -174,7 +202,7 @@ describe('burnFromSolana', () => {
     expect(Buffer.from(raw)).toEqual(tx.serialize())
     expect(opts).toEqual({ skipPreflight: true })
     expect(conn.confirmTransaction).toHaveBeenCalledWith(
-      { signature: 'SIG', blockhash: BLOCKHASH, lastValidBlockHeight: 100 },
+      { signature, blockhash: BLOCKHASH, lastValidBlockHeight: 100 },
       'confirmed'
     )
   })
@@ -211,25 +239,69 @@ describe('burnFromSolana', () => {
     expect(conn.sendRawTransaction).not.toHaveBeenCalled()
   })
 
-  it('send fails: error passes through (no hash to report)', async () => {
-    conn.sendRawTransaction.mockRejectedValue(new Error('blockhash not found'))
+  it('the hash is the fee payer signature, not what the RPC echoes back', async () => {
+    conn.sendRawTransaction.mockResolvedValue('SOMETHING_ELSE')
+    const signature = await burnFromSolana(params())
+    expect(signature).toBe(sentSignature())
+    expect(signature).toHaveLength(sentSignature().length)
+    expect(signature).not.toBe('SOMETHING_ELSE')
+  })
+
+  it.each([
+    ['network error', new TypeError('Failed to fetch')],
+    ['timeout', new Error('timeout of 30000ms exceeded')],
+    [
+      'RPC error after forwarding (skipPreflight)',
+      new SendTransactionError({
+        action: 'send',
+        signature: '',
+        transactionMessage: 'Node is behind'
+      })
+    ],
+    ['non-Error rejection', 'boom']
+  ])(
+    'send throws (%s): CCTP_BURN_UNCONFIRMED with the signature, never confirmed (code review P1-4)',
+    async (_, cause) => {
+      conn.sendRawTransaction.mockRejectedValue(cause)
+      const error = await burnFromSolana(params()).catch((e) => e)
+      expect(error).toMatchObject({
+        code: 'CCTP_BURN_UNCONFIRMED',
+        txHash: sentSignature(),
+        cause
+      })
+      expect(conn.confirmTransaction).not.toHaveBeenCalled()
+    }
+  )
+
+  it('preflight simulation rejects: nothing was forwarded, error passes through', async () => {
+    const rejection = new SendTransactionError({
+      action: 'simulate',
+      signature: '',
+      transactionMessage: 'Transaction simulation failed: Blockhash not found',
+      logs: []
+    })
+    conn.sendRawTransaction.mockRejectedValue(rejection)
     const error = await burnFromSolana(params()).catch((e) => e)
-    expect(error.message).toBe('blockhash not found')
+    expect(error).toBe(rejection)
     expect(error.code).toBeUndefined()
+  })
+
+  it('wallet returns an unsigned transaction: fails before sending', async () => {
+    signTransaction.mockImplementation(async (tx: Transaction) => tx)
+    await expect(burnFromSolana(params())).rejects.toThrow('unsigned CCTP burn transaction')
+    expect(conn.sendRawTransaction).not.toHaveBeenCalled()
   })
 
   it('confirmation throws: CCTP_BURN_UNCONFIRMED carrying the signature', async () => {
     conn.confirmTransaction.mockRejectedValue(new Error('block height exceeded'))
-    await expect(burnFromSolana(params())).rejects.toMatchObject({
-      code: 'CCTP_BURN_UNCONFIRMED',
-      txHash: 'SIG'
-    })
+    const error = await burnFromSolana(params()).catch((e) => e)
+    expect(error).toMatchObject({ code: 'CCTP_BURN_UNCONFIRMED', txHash: sentSignature() })
   })
 
   it('transaction reverted: CCTP_BURN_UNCONFIRMED with the error', async () => {
     conn.confirmTransaction.mockResolvedValue({ value: { err: { InstructionError: [0, 'x'] } } })
     const error = await burnFromSolana(params()).catch((e) => e)
-    expect(error).toMatchObject({ code: 'CCTP_BURN_UNCONFIRMED', txHash: 'SIG' })
+    expect(error).toMatchObject({ code: 'CCTP_BURN_UNCONFIRMED', txHash: sentSignature() })
     expect(error.message).toContain('InstructionError')
   })
 })

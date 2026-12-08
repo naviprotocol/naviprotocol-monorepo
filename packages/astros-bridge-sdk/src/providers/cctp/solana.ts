@@ -17,13 +17,16 @@ import {
   Connection,
   Keypair,
   PublicKey,
+  SendTransactionError,
   SystemProgram,
   Transaction,
   TransactionInstruction,
   type SendOptions
 } from '@solana/web3.js'
+import { toBase58 } from '@mysten/sui/utils'
 import type { CctpBurnParams } from './index'
 import { SOLANA_PROGRAMS } from './constants'
+import { registerPendingBurn } from './pending'
 import { getSolanaUsdcAta } from './encoding'
 import { burnUnconfirmedError } from './errors'
 
@@ -152,6 +155,15 @@ function insufficientSol(required: number, balance: number): Error {
   )
 }
 
+/**
+ * The RPC's preflight simulation rejected the transaction: the node did not forward it, so
+ * nothing was sent. Every other send failure (timeout, dropped connection, an error after
+ * forwarding) may have reached the cluster.
+ */
+function isPreflightRejection(error: unknown): boolean {
+  return error instanceof SendTransactionError && error.message.startsWith('Simulation failed')
+}
+
 /** Burns USDC on Solana and returns the transaction signature */
 export async function burnFromSolana(params: CctpBurnParams): Promise<string> {
   const wallet = params.walletConnection.solana
@@ -174,10 +186,21 @@ export async function burnFromSolana(params: CctpBurnParams): Promise<string> {
   tx.partialSign(eventData)
   const signed = await (wallet.signTransaction as SolanaSigner)(tx)
 
-  const signature = await connection.sendRawTransaction(
-    signed.serialize(),
-    wallet.sendOptions as SendOptions | undefined
-  )
+  // The fee payer's signature is the transaction id: known before sending, so a send that
+  // throws after the RPC may have forwarded it still reports the hash (code review P1-4)
+  const signature = signed.signature ? toBase58(signed.signature) : undefined
+  if (!signature) throw new Error('Solana wallet returned an unsigned CCTP burn transaction')
+  // Before broadcast: the API can track this signature even if the page dies (code review P1-3)
+  await registerPendingBurn({ quoteId: params.info.quoteId, txHash: signature })
+  try {
+    await connection.sendRawTransaction(
+      signed.serialize(),
+      wallet.sendOptions as SendOptions | undefined
+    )
+  } catch (error) {
+    if (isPreflightRejection(error)) throw error
+    throw burnUnconfirmedError(signature, error)
+  }
   try {
     const result = await connection.confirmTransaction(
       { signature, blockhash, lastValidBlockHeight },

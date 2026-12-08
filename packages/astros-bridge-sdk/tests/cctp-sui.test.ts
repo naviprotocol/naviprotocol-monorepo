@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Transaction } from '@mysten/sui/transactions'
+const pending = vi.hoisted(() => ({ registerPendingBurn: vi.fn(async () => true) }))
+vi.mock('../src/providers/cctp/pending', () => pending)
+import { Transaction, TransactionDataBuilder } from '@mysten/sui/transactions'
 import { SUI_DENY_LIST_OBJECT_ID, toBase64 } from '@mysten/sui/utils'
 import { buildCctpSuiBurn, burnFromSui } from '../src/providers/cctp/sui'
 import { getCctpChain, SUI_STABLECOIN_HANDLER_ORIGINAL } from '../src/providers/cctp/constants'
@@ -164,6 +166,32 @@ describe('buildCctpSuiBurn', () => {
 })
 
 describe('burnFromSui', () => {
+  it('registers { quoteId, txHash: digest } after signing, before executing (code review P1-3)', async () => {
+    const signedBytes = new Uint8Array([9, 8, 7, 6])
+    signTransaction.mockResolvedValue({ bytes: toBase64(signedBytes), signature: 'SIG' })
+    await burnFromSui(params({ quoteId: 'q' }))
+    expect(pending.registerPendingBurn).toHaveBeenCalledWith({
+      quoteId: 'q',
+      txHash: TransactionDataBuilder.getDigestFromBytes(signedBytes)
+    })
+    const order = pending.registerPendingBurn.mock.invocationCallOrder[0]
+    expect(order).toBeGreaterThan(signTransaction.mock.invocationCallOrder[0])
+    expect(order).toBeLessThan(provider.executeTransaction.mock.invocationCallOrder[0])
+  })
+
+  it('a failed registration does not block the burn', async () => {
+    pending.registerPendingBurn.mockResolvedValueOnce(false)
+    await expect(burnFromSui(params({ quoteId: 'q' }))).resolves.toBe('DIGEST')
+  })
+
+  it('does not register when the simulation fails (nothing is sent)', async () => {
+    provider.core.simulateTransaction.mockResolvedValueOnce({
+      effects: { status: { success: false, error: 'boom' } }
+    } as never)
+    await burnFromSui(params()).catch(() => undefined)
+    expect(pending.registerPendingBurn).not.toHaveBeenCalled()
+  })
+
   it('builds, simulates, signs the simulated bytes, executes and waits', async () => {
     await expect(burnFromSui(params())).resolves.toBe('DIGEST')
     expect(provider.core.simulateTransaction).toHaveBeenCalledWith({
@@ -245,6 +273,36 @@ describe('burnFromSui', () => {
       Transaction: { digest: 'sim', status: { success: false, error } }
     })
     await expect(burnFromSui(params())).rejects.toThrow('[object Object]')
+  })
+
+  it.each([
+    ['network error', new TypeError('Failed to fetch')],
+    ['timeout', new Error('Request timed out')],
+    ['non-Error rejection', 'boom']
+  ])(
+    'submit throws (%s): CCTP_BURN_UNCONFIRMED with the digest of the signed bytes (code review P1-4)',
+    async (_, cause) => {
+      provider.executeTransaction.mockRejectedValue(cause)
+      const error = await burnFromSui(params()).catch((e) => e)
+      expect(error).toMatchObject({
+        code: 'CCTP_BURN_UNCONFIRMED',
+        txHash: TransactionDataBuilder.getDigestFromBytes(BYTES),
+        cause
+      })
+      expect(error.txHash).toMatch(/^[1-9A-HJ-NP-Za-km-z]{43,44}$/)
+      expect(provider.waitForTransaction).not.toHaveBeenCalled()
+    }
+  )
+
+  it('the digest reported on a failed submit is the one the chain assigns', async () => {
+    const bytes = await Transaction.prototype.build.call(new Transaction())
+    const signedBytes = new Uint8Array([9, 8, 7, 6])
+    signTransaction.mockResolvedValue({ bytes: toBase64(signedBytes), signature: 'SIG' })
+    provider.executeTransaction.mockRejectedValue(new Error('timeout'))
+    const error = await burnFromSui(params()).catch((e) => e)
+    expect(bytes).toBe(BYTES)
+    // From the bytes the wallet returned, which are what was submitted
+    expect(error.txHash).toBe(TransactionDataBuilder.getDigestFromBytes(signedBytes))
   })
 
   it('throws when execution fails (nothing was burned)', async () => {
