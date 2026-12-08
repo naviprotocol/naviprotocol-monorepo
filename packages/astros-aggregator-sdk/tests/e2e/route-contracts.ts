@@ -12,10 +12,14 @@
  *   K1  delivered package from another lineage (DeepBook) → built-in, succeeds
  *   K3  unsupported `api`                                 → built-in, succeeds
  *   K4  lineage lookup fails / hangs past the timeout     → built-in, succeeds
+ *       lookup throws synchronously (not a rejected promise) → built-in, the build does not throw
+ *       lookup resolves to something that is not an id → built-in, the build does not throw
  *   K5  every Cetus hop in the quote uses the same package
  *   K7  two transactions built concurrently with different overrides keep their own targets,
  *       and the Dex builders contain no `await` (the scoped override relies on that)
  *   K9  malformed address                                 → built-in
+ *   K14 envelope version other than 1 (v: 2, v missing, v: '1') → every DEX uses its built-in
+ *       package: a future schema is never read with v1 rules (Codex review on #134)
  *   L   every built-in package's on-chain original id is in OVERRIDABLE.origins (catches an SDK
  *       release that moves a DEX to a new lineage without updating the table)
  *
@@ -183,7 +187,63 @@ setRouteContractLookup(() => new Promise<string>(() => undefined))
     { targets: uniq(cetusTargets(tx)), ms }
   )
 }
+setRouteContractLookup((() => {
+  throw new Error('thrown before returning a promise')
+}) as any)
+{
+  let tx: Transaction | undefined
+  let error: string | undefined
+  try {
+    tx = await build(withContracts(quote, { cetus: { package: CETUS_V16, api: 1 } }))
+  } catch (e) {
+    error = String((e as Error).message)
+  }
+  check(
+    'K4 lookup throws synchronously → built-in, build does not throw',
+    !error && uniq(cetusTargets(tx!)).join() === CETUS_V18,
+    { error, targets: tx ? uniq(cetusTargets(tx)) : [] }
+  )
+}
+setRouteContractLookup((async () => 42) as any)
+{
+  let tx: Transaction | undefined
+  let error: string | undefined
+  try {
+    tx = await build(withContracts(quote, { cetus: { package: CETUS_V16, api: 1 } }))
+  } catch (e) {
+    error = String((e as Error).message)
+  }
+  check(
+    'K4 lookup resolves to a non-id → built-in, build does not throw',
+    !error && uniq(cetusTargets(tx!)).join() === CETUS_V18,
+    { error, targets: tx ? uniq(cetusTargets(tx)) : [] }
+  )
+}
 setRouteContractLookup(undefined)
+
+// K14: only envelope v1 is read
+for (const [name, contracts] of [
+  ['K14 envelope v: 2 → built-in', { v: 2, items: { cetus: { package: CETUS_V16, api: 1 } } }],
+  ['K14 envelope without v → built-in', { items: { cetus: { package: CETUS_V16, api: 1 } } }],
+  [
+    "K14 envelope v: '1' (string) → built-in",
+    { v: '1', items: { cetus: { package: CETUS_V16, api: 1 } } }
+  ]
+] as const) {
+  const tx = await build({ ...quote, contracts })
+  check(name, uniq(cetusTargets(tx)).join() === CETUS_V18, { targets: uniq(cetusTargets(tx)) })
+}
+// control: the same delivery under v: 1 is used (so K14 is not passing for another reason)
+{
+  const tx = await build(withContracts(quote, { cetus: { package: CETUS_V16, api: 1 } }))
+  check(
+    'K14 control: same delivery with v: 1 → delivered',
+    uniq(cetusTargets(tx)).join() === CETUS_V16,
+    {
+      targets: uniq(cetusTargets(tx))
+    }
+  )
+}
 
 // K7: concurrent builds keep their own targets
 {

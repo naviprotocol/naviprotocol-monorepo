@@ -170,7 +170,15 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
 async function originOf(packageId: string, lookup: OriginLookup): Promise<string | null> {
   let p = originCache.get(packageId)
   if (!p) {
-    p = withTimeout(lookup(packageId), LOOKUP_TIMEOUT_MS)
+    // Called inside the promise chain, so a lookup that throws synchronously or resolves to
+    // something other than an id falls back like a rejected one.
+    const looked = Promise.resolve()
+      .then(() => lookup(packageId))
+      .then((origin) => {
+        if (typeof origin !== 'string') throw new Error('lookup returned no package id')
+        return origin
+      })
+    p = withTimeout(looked, LOOKUP_TIMEOUT_MS)
     originCache.set(packageId, p)
     p.catch(() => originCache.delete(packageId))
   }
@@ -201,7 +209,11 @@ export async function resolveRouteContracts(
 }> {
   const overrides = new Map<string, Partial<typeof AggregatorConfig>>()
   const decisions: ContractDecision[] = []
-  const items = (quote.contracts as RouteContracts | undefined)?.items
+  // Only envelope v1 is understood; any other (or missing) version means built-in addresses.
+  const contracts = quote.contracts as RouteContracts | undefined
+  if (!contracts || typeof contracts !== 'object' || contracts.v !== 1)
+    return { overrides, decisions }
+  const items = contracts.items
   if (!items || typeof items !== 'object') return { overrides, decisions }
   const dexes = new Set<string>()
   for (const r of quote.routes ?? [])
