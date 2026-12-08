@@ -11,7 +11,7 @@ vi.mock('../src/providers/cctp/evm', () => ({ burnFromEvm }))
 vi.mock('../src/providers/cctp/solana', () => ({ burnFromSolana }))
 vi.mock('../src/providers/cctp/sui', () => ({ burnFromSui }))
 
-const { assertCctpQuote, reportWithRetry, swap, quoteExpiredError } = await import(
+const { assertCctpQuote, quotedUsdcUnits, reportWithRetry, swap, quoteExpiredError } = await import(
   '../src/providers/cctp'
 )
 const { solanaPublicKeyToBytes32 } = await import('../src/providers/cctp/encoding')
@@ -245,6 +245,30 @@ describe('assertCctpQuote', () => {
     expect(() =>
       assertCctpQuote(quote('eth->base', { maxFee: '99999999' }), EVM_TO, NOW)
     ).not.toThrow()
+  })
+
+  it('amount_in must equal info.amount (Codex review)', () => {
+    const withAmountIn = (amountIn: unknown) =>
+      ({ ...quote('eth->base'), amount_in: amountIn }) as BridgeSwapQuote
+    expectInvalid(withAmountIn('99'), EVM_TO, 'amount does not match amount_in')
+    expectInvalid(withAmountIn('100.000001'), EVM_TO, 'amount does not match amount_in')
+    expectInvalid(withAmountIn(undefined), EVM_TO, 'amount does not match amount_in')
+    expectInvalid(withAmountIn('abc'), EVM_TO, 'amount does not match amount_in')
+    // the API sends a number; extra digits beyond 6 decimals are truncated like the API does
+    expect(() => assertCctpQuote(withAmountIn(100), EVM_TO, NOW)).not.toThrow()
+    expect(() => assertCctpQuote(withAmountIn('100.0000009'), EVM_TO, NOW)).not.toThrow()
+  })
+
+  it('quotedUsdcUnits: decimal USDC to base units, truncating past 6 decimals', () => {
+    expect(quotedUsdcUnits('1.23')).toBe(1_230_000n)
+    expect(quotedUsdcUnits(0.29)).toBe(290_000n)
+    expect(quotedUsdcUnits(1e-7)).toBe(0n)
+    expect(quotedUsdcUnits(1e21)).toBeUndefined()
+    expect(quotedUsdcUnits(0)).toBeUndefined()
+    expect(quotedUsdcUnits(-1)).toBeUndefined()
+    expect(quotedUsdcUnits('')).toBeUndefined()
+    expect(quotedUsdcUnits(null)).toBeUndefined()
+    expect(quotedUsdcUnits(Number.NaN)).toBeUndefined()
   })
 
   it('requires every Sui package id when the source is Sui', () => {

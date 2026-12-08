@@ -7,7 +7,8 @@ import {
   PublicKey,
   SendTransactionError,
   SystemProgram,
-  Transaction
+  Transaction,
+  TransactionExpiredBlockheightExceededError
 } from '@solana/web3.js'
 import { toBase58 } from '@mysten/sui/utils'
 import {
@@ -298,11 +299,61 @@ describe('burnFromSolana', () => {
     expect(error).toMatchObject({ code: 'CCTP_BURN_UNCONFIRMED', txHash: sentSignature() })
   })
 
-  it('transaction reverted: CCTP_BURN_UNCONFIRMED with the error', async () => {
+  it('transaction landed with an error: CCTP_BURN_REVERTED, nothing burned (code review)', async () => {
     conn.confirmTransaction.mockResolvedValue({ value: { err: { InstructionError: [0, 'x'] } } })
     const error = await burnFromSolana(params()).catch((e) => e)
-    expect(error).toMatchObject({ code: 'CCTP_BURN_UNCONFIRMED', txHash: sentSignature() })
-    expect(error.message).toContain('InstructionError')
+    expect(error.code).toBe('CCTP_BURN_REVERTED')
+    expect(error.message).toContain(sentSignature())
+    expect(error.cause.message).toContain('InstructionError')
+  })
+
+  describe('blockhash expired while confirming (code review)', () => {
+    const expired = () => new TransactionExpiredBlockheightExceededError('SIG')
+    beforeEach(() => {
+      conn.confirmTransaction.mockRejectedValue(expired())
+      conn.getSignatureStatus = vi.fn(async () => ({ value: null }))
+    })
+
+    it('signature unknown to the cluster: CCTP_BURN_EXPIRED', async () => {
+      const error = await burnFromSolana(params()).catch((e) => e)
+      expect(error.code).toBe('CCTP_BURN_EXPIRED')
+      expect(conn.getSignatureStatus).toHaveBeenCalledWith(sentSignature(), {
+        searchTransactionHistory: true
+      })
+    })
+
+    it('landed with an error: CCTP_BURN_REVERTED', async () => {
+      conn.getSignatureStatus.mockResolvedValue({
+        value: { err: { InstructionError: [0, 'x'] }, confirmationStatus: 'confirmed' }
+      })
+      expect(await burnFromSolana(params()).catch((e) => e)).toMatchObject({
+        code: 'CCTP_BURN_REVERTED'
+      })
+    })
+
+    it.each(['confirmed', 'finalized'])(
+      'landed (%s) without error: returns the signature',
+      async (confirmationStatus) => {
+        conn.getSignatureStatus.mockResolvedValue({ value: { err: null, confirmationStatus } })
+        const signature = await burnFromSolana(params())
+        expect(signature).toBe(sentSignature())
+      }
+    )
+
+    it('only processed: CCTP_BURN_UNCONFIRMED (could still be dropped)', async () => {
+      conn.getSignatureStatus.mockResolvedValue({
+        value: { err: null, confirmationStatus: 'processed' }
+      })
+      const error = await burnFromSolana(params()).catch((e) => e)
+      expect(error).toMatchObject({ code: 'CCTP_BURN_UNCONFIRMED', txHash: sentSignature() })
+    })
+
+    it('status lookup fails: CCTP_BURN_UNCONFIRMED, the hash is still reported', async () => {
+      conn.getSignatureStatus.mockRejectedValue(new Error('rpc down'))
+      const error = await burnFromSolana(params()).catch((e) => e)
+      expect(error).toMatchObject({ code: 'CCTP_BURN_UNCONFIRMED', txHash: sentSignature() })
+      expect(error.message).toContain('rpc down')
+    })
   })
 })
 

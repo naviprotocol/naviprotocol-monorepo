@@ -83,6 +83,25 @@ function assertShape(info: unknown): asserts info is CctpBridgeInfo {
  * Checks a CCTP quote before any transaction is sent. The SDK is the last guard over the
  * user's funds, so it re-derives everything that decides where the USDC goes.
  */
+const USDC_DECIMALS = 6
+
+/**
+ * amount_in (decimal USDC) in base units, truncated to 6 decimals exactly like the bridge API
+ * (parseUsdcAmount): toFixed with spare digits avoids exponent notation and rounding up.
+ */
+export function quotedUsdcUnits(amountIn: unknown): bigint | undefined {
+  const value = Number(amountIn)
+  if (amountIn === null || amountIn === '' || !Number.isFinite(value) || value <= 0)
+    return undefined
+  const match = /^(\d+)(?:\.(\d*))?$/.exec(value.toFixed(USDC_DECIMALS + 6))
+  if (!match) return undefined
+  const [, whole, fraction = ''] = match
+  return (
+    BigInt(whole) * 10n ** BigInt(USDC_DECIMALS) +
+    BigInt(fraction.slice(0, USDC_DECIMALS).padEnd(USDC_DECIMALS, '0'))
+  )
+}
+
 export function assertCctpQuote(quote: BridgeSwapQuote, toAddress: string, now = Date.now()) {
   const info: unknown = quote.info_for_bridge
   assertShape(info)
@@ -122,6 +141,10 @@ export function assertCctpQuote(quote: BridgeSwapQuote, toAddress: string, now =
   const amount = BigInt(info.amount)
   if (amount <= 0n) throw invalidQuote('amount must be positive')
   if (BigInt(info.maxFee) >= amount) throw invalidQuote('maxFee must be below amount')
+  // The burn uses info.amount while the UI shows amount_in: they must be the same (Codex review)
+  if (quotedUsdcUnits(quote.amount_in) !== amount) {
+    throw invalidQuote('amount does not match amount_in')
+  }
 
   if (source.kind === 'sui') {
     const packages: unknown = info.suiPackages

@@ -4,7 +4,7 @@
 import { Contract, Overrides, Signer } from 'ethers'
 import type { CctpBurnParams } from './index'
 import { EVM_TOKEN_MESSENGER_V2 } from './constants'
-import { burnUnconfirmedError } from './errors'
+import { burnUnconfirmedError, revertedError } from './errors'
 import { registerPendingBurn } from './pending'
 
 const ERC20_ABI = [
@@ -121,14 +121,6 @@ type ReplacedError = {
   cancelled?: unknown
   hash?: unknown
   receipt?: { hash?: unknown; status?: number | null } | null
-}
-
-/** Mined and reverted: nothing was burned, so this is a plain failure the user can retry */
-function revertedError(hash: string, cause?: unknown): Error {
-  return Object.assign(new Error(`CCTP burn ${hash} reverted`), {
-    code: 'CCTP_BURN_REVERTED',
-    ...(cause === undefined ? {} : { cause })
-  })
 }
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {

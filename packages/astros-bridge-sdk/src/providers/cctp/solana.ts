@@ -20,6 +20,7 @@ import {
   SendTransactionError,
   SystemProgram,
   Transaction,
+  TransactionExpiredBlockheightExceededError,
   TransactionInstruction,
   type SendOptions
 } from '@solana/web3.js'
@@ -28,7 +29,7 @@ import type { CctpBurnParams } from './index'
 import { SOLANA_PROGRAMS } from './constants'
 import { registerPendingBurn } from './pending'
 import { getSolanaUsdcAta } from './encoding'
-import { burnUnconfirmedError } from './errors'
+import { burnUnconfirmedError, expiredError, revertedError } from './errors'
 
 export const DEPOSIT_FOR_BURN_DISCRIMINATOR = Uint8Array.from([215, 60, 61, 46, 114, 55, 128, 176])
 export const DEPOSIT_FOR_BURN_WITH_HOOK_DISCRIMINATOR = Uint8Array.from([
@@ -201,14 +202,44 @@ export async function burnFromSolana(params: CctpBurnParams): Promise<string> {
     if (isPreflightRejection(error)) throw error
     throw burnUnconfirmedError(signature, error)
   }
+  let failure: unknown
   try {
     const result = await connection.confirmTransaction(
       { signature, blockhash, lastValidBlockHeight },
       'confirmed'
     )
-    if (result.value.err) throw new Error(`transaction failed: ${JSON.stringify(result.value.err)}`)
+    failure = result.value.err
+  } catch (error) {
+    if (!(error instanceof TransactionExpiredBlockheightExceededError)) {
+      throw burnUnconfirmedError(signature, error)
+    }
+    await settleExpired(connection, signature, error)
+    return signature
+  }
+  // Landed with an error: nothing was burned, a plain failure the user can retry (code review)
+  if (failure) throw revertedError(signature, new Error(JSON.stringify(failure)))
+  return signature
+}
+
+/**
+ * The blockhash expired while waiting. Ask the cluster once whether the signature landed:
+ * landed → success or revert; unknown → it can never land now, so the burn failed. A failed
+ * status lookup stays "unconfirmed" so the hash is still reported (code review).
+ */
+async function settleExpired(
+  connection: Connection,
+  signature: string,
+  cause: unknown
+): Promise<void> {
+  let status
+  try {
+    status = (await connection.getSignatureStatus(signature, { searchTransactionHistory: true }))
+      .value
   } catch (error) {
     throw burnUnconfirmedError(signature, error)
   }
-  return signature
+  if (!status) throw expiredError(signature, cause)
+  if (status.err) throw revertedError(signature, new Error(JSON.stringify(status.err)))
+  // Only processed: could still be dropped, so keep it unconfirmed (reported, tracked by the API)
+  if (status.confirmationStatus === 'processed') throw burnUnconfirmedError(signature, cause)
 }
