@@ -17,10 +17,8 @@ import {
   Connection,
   Keypair,
   PublicKey,
-  SendTransactionError,
   SystemProgram,
   Transaction,
-  TransactionExpiredBlockheightExceededError,
   TransactionInstruction,
   type SendOptions
 } from '@solana/web3.js'
@@ -156,13 +154,28 @@ function insufficientSol(required: number, balance: number): Error {
   )
 }
 
+/** `name` of web3.js's TransactionExpiredBlockheightExceededError (set on its prototype) */
+const EXPIRED_ERROR_NAME = 'TransactionExpiredBlockheightExceededError'
+
 /**
  * The RPC's preflight simulation rejected the transaction: the node did not forward it, so
  * nothing was sent. Every other send failure (timeout, dropped connection, an error after
  * forwarding) may have reached the cluster.
  */
 function isPreflightRejection(error: unknown): boolean {
-  return error instanceof SendTransactionError && error.message.startsWith('Simulation failed')
+  // Duck-typed, not instanceof: the wallet's Connection may come from another copy of
+  // @solana/web3.js than this SDK's (the app bundles several), whose classes differ
+  const e = error as { getLogs?: unknown; message?: unknown } | null | undefined
+  return (
+    typeof e?.getLogs === 'function' &&
+    typeof e.message === 'string' &&
+    e.message.startsWith('Simulation failed')
+  )
+}
+
+/** By name for the same reason: another web3.js copy throws its own class */
+function isBlockheightExpired(error: unknown): boolean {
+  return (error as { name?: unknown } | null | undefined)?.name === EXPIRED_ERROR_NAME
 }
 
 /** Burns USDC on Solana and returns the transaction signature */
@@ -210,7 +223,7 @@ export async function burnFromSolana(params: CctpBurnParams): Promise<string> {
     )
     failure = result.value.err
   } catch (error) {
-    if (!(error instanceof TransactionExpiredBlockheightExceededError)) {
+    if (!isBlockheightExpired(error)) {
       throw burnUnconfirmedError(signature, error)
     }
     await settleExpired(connection, signature, error)

@@ -287,6 +287,32 @@ describe('burnFromSolana', () => {
     expect(error.code).toBeUndefined()
   })
 
+  it('preflight rejection from another web3.js copy (not instanceof): still passes through', async () => {
+    // What a SendTransactionError of the app's own @solana/web3.js looks like to this SDK
+    const foreign = Object.assign(new Error('Simulation failed. \nMessage: x'), {
+      getLogs: async () => [],
+      transactionMessage: 'x'
+    })
+    expect(foreign).not.toBeInstanceOf(SendTransactionError)
+    conn.sendRawTransaction.mockRejectedValue(foreign)
+    const error = await burnFromSolana(params()).catch((e) => e)
+    expect(error).toBe(foreign)
+    expect(error.code).toBeUndefined()
+  })
+
+  it.each([
+    [
+      'a send error whose message is not a simulation failure',
+      { getLogs: async () => [] },
+      'Node is behind'
+    ],
+    ['a plain error saying simulation failed, without getLogs', {}, 'Simulation failed. x']
+  ])('%s: CCTP_BURN_UNCONFIRMED', async (_, extra, message) => {
+    conn.sendRawTransaction.mockRejectedValue(Object.assign(new Error(message), extra))
+    const error = await burnFromSolana(params()).catch((e) => e)
+    expect(error).toMatchObject({ code: 'CCTP_BURN_UNCONFIRMED', txHash: sentSignature() })
+  })
+
   it('wallet returns an unsigned transaction: fails before sending', async () => {
     signTransaction.mockImplementation(async (tx: Transaction) => tx)
     await expect(burnFromSolana(params())).rejects.toThrow('unsigned CCTP burn transaction')
@@ -346,6 +372,32 @@ describe('burnFromSolana', () => {
       })
       const error = await burnFromSolana(params()).catch((e) => e)
       expect(error).toMatchObject({ code: 'CCTP_BURN_UNCONFIRMED', txHash: sentSignature() })
+    })
+
+    it('expired error from another web3.js copy (not instanceof): still settled by its status', async () => {
+      // The wallet Connection belongs to the app's web3.js, whose error class is not ours:
+      // matched by name, as web3.js sets it on the prototype
+      class ForeignExpired extends Error {}
+      Object.defineProperty(ForeignExpired.prototype, 'name', {
+        value: 'TransactionExpiredBlockheightExceededError'
+      })
+      const foreign = new ForeignExpired('Signature SIG has expired: block height exceeded.')
+      expect(foreign).not.toBeInstanceOf(TransactionExpiredBlockheightExceededError)
+      conn.confirmTransaction.mockRejectedValue(foreign)
+      conn.getSignatureStatus.mockResolvedValue({
+        value: { err: null, confirmationStatus: 'finalized' }
+      })
+      expect(await burnFromSolana(params())).toBe(sentSignature())
+      expect(conn.getSignatureStatus).toHaveBeenCalledOnce()
+    })
+
+    it('another timeout error is not settled: CCTP_BURN_UNCONFIRMED without a status lookup', async () => {
+      conn.confirmTransaction.mockRejectedValue(
+        Object.assign(new Error('timeout'), { name: 'TransactionExpiredTimeoutError' })
+      )
+      const error = await burnFromSolana(params()).catch((e) => e)
+      expect(error.code).toBe('CCTP_BURN_UNCONFIRMED')
+      expect(conn.getSignatureStatus).not.toHaveBeenCalled()
     })
 
     it('status lookup fails: CCTP_BURN_UNCONFIRMED, the hash is still reported', async () => {
