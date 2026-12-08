@@ -78,6 +78,53 @@ export type BridgeSwapOptions = {
   slippageBps?: number
   /** Referrer fee in basis points (1/10000) */
   referrerBps?: number
+  /** Mode of a CCTP route; omitted → the API picks (Fast when available) */
+  cctpMode?: CctpMode
+  /**
+   * Destination wallet address. Required for CCTP routes: without it the API only returns
+   * Mayan routes, since the CCTP mint recipient is derived from it.
+   */
+  toAddress?: string
+}
+
+/** Circle CCTP v2 transfer speed */
+export type CctpMode = 'fast' | 'standard'
+
+/** `info_for_bridge` of a quote whose `provider` is `'CCTP'` (set by the bridge API, read-only) */
+export type CctpBridgeInfo = {
+  /** Quote id, reported back with the source transaction */
+  quoteId: string
+  /** Quote time in ms; quotes older than 5 minutes are refused */
+  quotedAt: number
+  mode: CctpMode
+  supportedModes: { mode: CctpMode; fee: string; amountOut: string; etaSeconds: number }[]
+  srcDomain: number
+  dstDomain: number
+  /** Burn amount in USDC base units */
+  amount: string
+  /** Max fee in USDC base units */
+  maxFee: string
+  minFinalityThreshold: 1000 | 2000
+  /** Circle Forwarding Service mints on the destination */
+  forward: boolean
+  /** The bridge API claims on the destination (transfers into Sui) */
+  claimRequired: boolean
+  /** Hex hook data, `'0x'` for none */
+  hookData: string
+  /** bytes32 hex */
+  mintRecipient: string
+  /** bytes32 hex, always zero */
+  destinationCaller: string
+  /** Current Circle package / object ids, present when the source chain is Sui */
+  suiPackages?: {
+    tokenMessengerMinter: string
+    messageTransmitter: string
+    stablecoinHandler: string
+    tmmState: string
+    mtState: string
+    handlerState: string
+    usdcTreasury: string
+  }
 }
 
 /**
@@ -214,6 +261,17 @@ export type BridgeSwapTransaction = {
   explorerLink?: string
   /** Mayan-specific data (optional) */
   mayan?: any
+  /** CCTP-specific data (optional) */
+  cctp?: {
+    mode: CctpMode
+    claimRequired: boolean
+    /** Bridge API status of the transfer */
+    status: string
+    /** 2000 on a Fast transfer means Circle fell back to Standard */
+    finalityExecuted?: number
+    /** Whether the SDK's report reached the bridge API (see `reportCctpTransaction`) */
+    reported?: boolean
+  }
 }
 
 export type NaviBridgeSuiNetwork = 'mainnet' | 'testnet' | 'devnet'

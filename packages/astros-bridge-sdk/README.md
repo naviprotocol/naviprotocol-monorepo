@@ -27,6 +27,14 @@ For SDK documentation visit http://sdk.naviprotocol.io/bridge
 - Arbitrum
 - More chains support coming soon...
 
+## Circle CCTP v2
+
+USDC transfers between Ethereum, Arbitrum, Base, Polygon, Avalanche, Solana and Sui can be routed through Circle CCTP v2 (`route.provider === 'CCTP'`). `getQuote` and `swap` handle these routes like any other; pass the recipient as `toAddress` (required for CCTP routes) and `cctpMode: 'fast' | 'standard'` to choose the transfer speed.
+
+- CCTP routes are only returned to clients that declare `cctp=1`. The SDK sends it automatically (`BRIDGE_QUOTE_CAPABILITIES`); if you call `/bridge-swap/find_routes` yourself, add `cctp=1` to the query or you will only get Mayan routes.
+- Burning from Solana creates an event account whose rent (about 0.003–0.004 SOL) is paid by the sender; the SDK checks the SOL balance first and throws `CCTP_INSUFFICIENT_SOL` when it is too low.
+- Transfers into Sui are claimed by the bridge service. If one stays pending, `claim(txHash)` asks the service to retry.
+
 ## Installation
 
 ```npm
