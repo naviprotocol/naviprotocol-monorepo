@@ -6,6 +6,12 @@ vi.mock('../src/providers/mayan', () => ({
   swap: providerSwap
 }))
 
+const cctpSwap = vi.fn(async () => ({ hash: '0xburn', reported: false }))
+
+vi.mock('../src/providers/cctp', () => ({
+  swap: cctpSwap
+}))
+
 const suiToken = {
   address: '0xsui',
   chainId: 1999,
@@ -98,5 +104,67 @@ describe('bridge root swap', () => {
     })
     expect(new Date(transaction.bridgeStartAt).toString()).not.toBe('Invalid Date')
     expect(new Date(transaction.bridgeEndAt ?? '').toString()).not.toBe('Invalid Date')
+  })
+
+  it('dispatches CCTP quotes to the CCTP provider and returns its DTO', async () => {
+    const { swap } = await import('../src')
+    providerSwap.mockClear()
+    const quote = {
+      provider: 'CCTP',
+      amount_in: '100',
+      amount_out: '99.936857',
+      slippage_bps: 0,
+      min_amount_out: '99.934857',
+      from_token: usdcToken,
+      to_token: { ...usdcToken, chainId: 8453, address: 'base-usdc' },
+      total_fee: '0.063143',
+      spend_duration: 30,
+      info_for_bridge: { mode: 'fast', claimRequired: false },
+      path: []
+    }
+    const walletConnection = { evm: {} as any }
+
+    const transaction = await swap(quote, '0xsender', '0xrecipient', walletConnection, {
+      evm: '0xreferrer'
+    })
+
+    expect(providerSwap).not.toHaveBeenCalled()
+    expect(cctpSwap).toHaveBeenCalledWith(quote, '0xsender', '0xrecipient', walletConnection)
+    expect(transaction).toMatchObject({
+      id: '0xburn',
+      status: 'processing',
+      sourceChainId: 1,
+      destChainId: 8453,
+      totalFeeAmount: '0.063143',
+      bridgeFeeAmount: '0.063143',
+      bridgeSourceTxHash: '0xburn',
+      bridgeProvider: 'cctp',
+      bridgeStatus: 'processing',
+      cctp: { mode: 'fast', claimRequired: false, status: 'submitted', reported: false }
+    })
+  })
+
+  it('keeps the Mayan DTO free of a cctp field', async () => {
+    const { swap } = await import('../src')
+    const transaction = await swap(
+      {
+        provider: 'Mayan',
+        amount_in: '1',
+        amount_out: '1',
+        slippage_bps: 0,
+        min_amount_out: '1',
+        from_token: usdcToken,
+        to_token: usdcToken,
+        total_fee: '0',
+        spend_duration: 1,
+        info_for_bridge: {},
+        path: []
+      },
+      'a',
+      'b',
+      {}
+    )
+    expect(transaction).not.toHaveProperty('cctp')
+    expect(cctpSwap).toHaveBeenCalledTimes(1)
   })
 })

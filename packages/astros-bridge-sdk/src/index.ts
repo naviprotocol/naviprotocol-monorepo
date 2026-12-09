@@ -14,6 +14,7 @@ import {
   BridgeSwapOptions,
   BridgeSwapQuote,
   BridgeSwapTransaction,
+  CctpBridgeInfo,
   WalletConnection
 } from './types'
 import { apiInstance, config } from './config'
@@ -26,10 +27,13 @@ export { config }
  * The bridge API offers a Sui Fast MCTP (Circle CCTP v2) route only to clients that declare it,
  * so a client still running an older SDK keeps receiving routes it can build. Clients that call
  * `/bridge-swap/find_routes` themselves should send these params too.
+ * - `fastMctp`: Mayan Fast MCTP touching Sui.
+ * - `cctp`: direct Circle CCTP v2 routes (provider `'CCTP'`); they also need `toAddress`.
  */
-export const BRIDGE_QUOTE_CAPABILITIES = { fastMctp: '1' } as const
+export const BRIDGE_QUOTE_CAPABILITIES = { fastMctp: '1', cctp: '1' } as const
 
 export * from './types'
+export { reportCctpTransaction, claim } from './cctp-api'
 
 /**
  * Retrieves a list of supported blockchain networks for bridging
@@ -121,6 +125,8 @@ export async function getQuote(
       amount,
       slippageBps: options?.slippageBps,
       referrerBps: options?.referrerBps,
+      cctpMode: options?.cctpMode,
+      toAddress: options?.toAddress,
       ...BRIDGE_QUOTE_CAPABILITIES
     }
   })
@@ -175,6 +181,11 @@ export async function getWalletTransactions(address: string, page: number = 1, l
 
 /**
  * Executes a cross-chain token swap
+ *
+ * A `'CCTP'` quote burns USDC directly through Circle CCTP v2 and reports the transaction to the
+ * bridge API; the result then carries `bridgeProvider: 'cctp'` and a `cctp` field. If the report
+ * failed (`cctp.reported === false`) the transfer still proceeds; retry with
+ * `reportCctpTransaction` so it shows up in history (and, into Sui, gets claimed).
  * @param quote - The swap quote to execute
  * @param fromAddress - Source wallet address
  * @param toAddress - Destination wallet address
@@ -194,8 +205,24 @@ export async function swap(
   }
 ): Promise<BridgeSwapTransaction> {
   const startAt = new Date().toISOString()
-  const mayan = await import('./providers/mayan')
-  const hash = await mayan.swap(quote, fromAddress, toAddress, walletConnection, referrerAddresses)
+  const isCctp = quote.provider === 'CCTP'
+  let hash: string
+  let cctp: BridgeSwapTransaction['cctp']
+  if (isCctp) {
+    const provider = await import('./providers/cctp')
+    const result = await provider.swap(quote, fromAddress, toAddress, walletConnection)
+    const info = quote.info_for_bridge as CctpBridgeInfo
+    hash = result.hash
+    cctp = {
+      mode: info.mode,
+      claimRequired: info.claimRequired,
+      status: 'submitted',
+      reported: result.reported
+    }
+  } else {
+    const mayan = await import('./providers/mayan')
+    hash = await mayan.swap(quote, fromAddress, toAddress, walletConnection, referrerAddresses)
+  }
   const endAt = new Date().toISOString()
 
   // Prepare token information for the transaction record
@@ -226,14 +253,15 @@ export async function swap(
     bridgeToAmount: quote.amount_out,
     bridgeStartAt: startAt,
     bridgeEndAt: endAt,
-    bridgeFeeAmount: '0',
+    bridgeFeeAmount: isCctp ? quote.total_fee : '0',
     bridgeSourceTxHash: hash,
     bridgeDestTxHash: '',
     bridgeRefundTxHash: '',
     bridgeStatus: 'processing',
-    bridgeProvider: 'mayan',
+    bridgeProvider: isCctp ? 'cctp' : 'mayan',
     bridgeFromToken: sourceToken,
     bridgeToToken: destToken,
-    hasSwap: false
+    hasSwap: false,
+    ...(cctp ? { cctp } : {})
   }
 }
