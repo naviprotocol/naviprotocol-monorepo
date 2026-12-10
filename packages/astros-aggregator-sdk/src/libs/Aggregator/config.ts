@@ -132,6 +132,10 @@ export const AggregatorConfig = {
   alphafiLiquidStakingInfo: '0x1adb343ab351458e151bc392fbf1558b3332467f23bda45ae67cd355a57fd5f5',
   stSuiCoinType: '0xd1b72982e40348d069bb1ff701e634c117bb5f741f44dff91e472d3b01461e55::stsui::STSUI',
 
+  // SpringSui liquid staking (Suilend LSTs: sSUI, xSUI, lofiSUI, ...): execution package v10
+  // (original 0xb0575765…). Each LST has its own LiquidStakingInfo<LST>; the route hop carries its id.
+  springSuiPackageId: '0x47c4b62aed92c5ae308ecd00253b64b3568ad97e6fb11e54b3d1ac5ed7be19ab',
+
   // Haedal WAL staking (haWAL): Haedal package v6, Walrus Staking and Haedal walstaking::Staking
   haWalPackageId: '0xd59779c4cbc3dc0bd53ce0a518116903623a6f2f30ee25bdfb5693691c82235d',
   walrusStaking: '0x10b9d30c28448939ce6c4d6c6e0ffce4a7f8a4ada8248bdad09ef8b70e4a3904',

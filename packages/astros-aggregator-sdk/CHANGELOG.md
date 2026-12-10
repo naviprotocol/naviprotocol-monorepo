@@ -21,6 +21,12 @@
   id `0xefe170ec…`, so the route contracts also accept a delivered v6).
 - Bump the `find_routes` client version from 21 to 22: the backend returns Aftermath routes only
   to version 22 and above.
+- SpringSui swaps (`Dex.SPRINGSUI`, Suilend LSTs such as sSUI, xSUI, lofiSUI): `liquid_staking::mint`
+  (SUI -> LST) and `liquid_staking::redeem` (LST -> SUI) on package v10 (`0x47c4b62a…`). Each LST has
+  its own `LiquidStakingInfo<LST>`, so the object comes from the hop id and the type argument from the
+  hop's non-SUI coin. Route contracts accept a delivered package of lineage `0xb0575765…`.
+- Bump the `find_routes` client version to 23: the backend returns SpringSui routes only to version
+  23 and above.
 
 ## 2.0.11
 

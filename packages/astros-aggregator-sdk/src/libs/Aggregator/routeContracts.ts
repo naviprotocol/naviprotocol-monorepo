@@ -101,6 +101,11 @@ export const OVERRIDABLE: Record<string, { key: ConfigKey; api: number; origins:
     api: 1,
     origins: ['0xc35ee7fee75782806890cf8ed8536b52b4ba0ace0fb46b944f1155cc5945baa3']
   },
+  springSui: {
+    key: 'springSuiPackageId',
+    api: 1,
+    origins: ['0xb0575765166030556a6eafd3b1b970eba8183ff748860680245b9edd41c716e7']
+  },
   haWal: {
     key: 'haWalPackageId',
     api: 1,

@@ -140,6 +140,7 @@ export enum Dex {
   CETUS_DLMM = 'cetusDlmm',
   /** AlphaFi liquid staking (SUI <-> stSUI) */
   ALPHAFI = 'alphafi',
+  SPRINGSUI = 'springSui',
   /** Haedal WAL liquid staking (WAL -> haWAL only) */
   HAWAL = 'haWal',
   /** Aftermath liquid staking (SUI <-> afSUI) */

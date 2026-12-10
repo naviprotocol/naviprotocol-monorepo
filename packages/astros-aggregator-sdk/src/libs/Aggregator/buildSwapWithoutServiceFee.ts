@@ -12,6 +12,7 @@ import { makeBluefinPTB as _makeBluefinPTB } from './Dex/bluefin'
 import { makeMAGMAPTB as _makeMAGMAPTB } from './Dex/magma'
 import { makeVSUIPTB as _makeVSUIPTB } from './Dex/vSui'
 import { makeAlphafiPTB as _makeAlphafiPTB } from './Dex/alphafi'
+import { makeSpringSuiPTB as _makeSpringSuiPTB } from './Dex/springSui'
 import { makeHaWalPTB as _makeHaWalPTB } from './Dex/haWal'
 import { makeAfSuiPTB as _makeAfSuiPTB } from './Dex/afSui'
 import { makeFlowxAmmPTB as _makeFlowxAmmPTB } from './Dex/flowxAmm'
@@ -64,6 +65,7 @@ export async function buildSwapWithoutServiceFee(
   const makeMAGMAPTB = scopedBuilder(overrides, Dex.MAGMA, _makeMAGMAPTB)
   const makeVSUIPTB = scopedBuilder(overrides, Dex.VSUI, _makeVSUIPTB)
   const makeAlphafiPTB = scopedBuilder(overrides, Dex.ALPHAFI, _makeAlphafiPTB)
+  const makeSpringSuiPTB = scopedBuilder(overrides, Dex.SPRINGSUI, _makeSpringSuiPTB)
   const makeHaWalPTB = scopedBuilder(overrides, Dex.HAWAL, _makeHaWalPTB)
   const makeAfSuiPTB = scopedBuilder(overrides, Dex.AFSUI, _makeAfSuiPTB)
   const makeFlowxAmmPTB = scopedBuilder(overrides, Dex.FLOWX_AMM, _makeFlowxAmmPTB)
@@ -330,6 +332,17 @@ export async function buildSwapWithoutServiceFee(
         }
         case Dex.ALPHAFI: {
           pathTempCoin = await makeAlphafiPTB(txb, pathTempCoin, a2b)
+          break
+        }
+        case Dex.SPRINGSUI: {
+          // hop id = LiquidStakingInfo<LST>; the LST is the non-SUI side (target when minting, from when redeeming)
+          pathTempCoin = await makeSpringSuiPTB(
+            txb,
+            pathTempCoin,
+            a2b,
+            poolId,
+            a2b ? tempTokenB : tempTokenA
+          )
           break
         }
         case Dex.HAWAL: {
