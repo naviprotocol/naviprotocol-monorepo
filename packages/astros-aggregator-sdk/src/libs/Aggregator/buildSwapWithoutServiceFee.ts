@@ -26,6 +26,9 @@ import { parsePoolTypeArgs } from './utils'
 import { moveCallTransferNonzero } from '../PTB/commonFunctions'
 import type { SwapOptions } from '../../types'
 import { resolveRouteContracts, scopedBuilder } from './routeContracts'
+import { normalizeStructTag } from '@mysten/sui/utils'
+
+const SUI_TYPE = normalizeStructTag('0x2::sui::SUI')
 /**
  * Build a swap transaction without service fee
  * @param userAddress - The address of the user
@@ -45,7 +48,7 @@ export async function buildSwapWithoutServiceFee(
   minAmountOut: number,
   referral: number = 0,
   ifPrint: boolean = true,
-  swapOptions?: Pick<SwapOptions, 'services'>
+  swapOptions?: Pick<SwapOptions, 'services' | 'routeContractLookup'>
 ): Promise<SingleCoinTransactionResult> {
   const tokenA = quote.from
   const tokenB = quote.target
@@ -53,8 +56,14 @@ export async function buildSwapWithoutServiceFee(
 
   // Contract addresses delivered with the route (see routeContracts.ts): each DEX builder runs with
   // its verified override applied only for the duration of the call; anything unverified uses the built-in address.
-  const { overrides, decisions } = await resolveRouteContracts(quote)
+  const { overrides, decisions } = await resolveRouteContracts(quote, {
+    lookup: swapOptions?.routeContractLookup
+  })
   if (ifPrint && decisions.length) console.log('route contracts:', decisions)
+  // A rejected delivery is worth seeing even without ifPrint: if the built-in package is stale the swap aborts on chain.
+  const rejected = decisions.filter((d) => d.used === 'builtin')
+  if (rejected.length)
+    console.warn('route contracts: delivered package rejected, using built-in', rejected)
   const makeCETUSPTB = scopedBuilder(overrides, Dex.CETUS, _makeCETUSPTB)
   const makeTurbosPTB = scopedBuilder(overrides, Dex.TURBOS, _makeTurbosPTB)
   const makeKriyaV2PTB = scopedBuilder(overrides, Dex.KRIYA_V2, _makeKriyaV2PTB)
@@ -336,6 +345,11 @@ export async function buildSwapWithoutServiceFee(
         }
         case Dex.SPRINGSUI: {
           // hop id = LiquidStakingInfo<LST>; the LST is the non-SUI side (target when minting, from when redeeming)
+          const suiSide = a2b ? tempTokenA : tempTokenB
+          if (normalizeStructTag(suiSide) !== SUI_TYPE)
+            throw new Error(
+              `springSui hop must swap SUI <-> LST (a2b = mint SUI -> LST), got ${tempTokenA} -> ${tempTokenB} with a2b=${a2b}`
+            )
           pathTempCoin = await makeSpringSuiPTB(
             txb,
             pathTempCoin,

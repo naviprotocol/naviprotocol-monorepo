@@ -24,4 +24,11 @@ export * from './swapPTB'
 export * from './utils'
 
 // Contract addresses delivered with the route
-export { setRouteContractLookup, type OriginLookup, type RouteContracts } from './routeContracts'
+export {
+  setRouteContractLookup,
+  originLookupFromGrpcClient,
+  type OriginLookup,
+  type PackageLineage,
+  type PackageServiceClient,
+  type RouteContracts
+} from './routeContracts'
