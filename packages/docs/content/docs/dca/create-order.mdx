@@ -1,0 +1,107 @@
+---
+title: Create Order
+---
+
+Build a transaction that deposits the input coin and creates a DCA order. See the [documentation](/typedoc/functions/_naviprotocol_astros-dca-sdk.createDcaOrder.html) for the full signature.
+
+## createDcaOrder
+
+```typescript
+import { SuiGrpcClient } from '@mysten/sui/grpc'
+import { createDcaOrder, TimeUnit } from '@naviprotocol/astros-dca-sdk'
+
+const client = new SuiGrpcClient({
+  network: 'mainnet',
+  baseUrl: 'https://fullnode.mainnet.sui.io:443'
+})
+
+const tx = await createDcaOrder(client, userAddress, {
+  fromCoinType: '0x2::sui::SUI',
+  toCoinType: '0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC',
+  depositedAmount: '10000000000', // 10 SUI in total
+  totalExecutions: 10, // 1 SUI per execution
+  frequency: { value: 1, unit: TimeUnit.DAY },
+  priceRange: {
+    minBuyPrice: null, // no lower limit
+    maxBuyPrice: 500000000 // pay at most 0.5 SUI for 1 USDC
+  }
+})
+
+// Sign and execute `tx` with the wallet that owns `userAddress`.
+```
+
+`createDcaOrder(client, userAddress, params, dcaOptions?)` returns a `Transaction`. It:
+
+1. Reads both coins' decimals from chain with `client`.
+2. Validates `params` and converts them to the contract's format.
+3. Selects the deposit: SUI is split from the gas coin; other coins are merged from the address's coin objects, and from its address balance when the coin objects are not enough. It throws `Insufficient balance: need …, have …` if the address cannot cover `depositedAmount`.
+4. Calls `order_registry::create_order` and transfers the receipt to `userAddress`.
+
+## Parameters
+
+| Field             | Type                                                           | Description                                                                                                                           |
+| ----------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `fromCoinType`    | `string`                                                       | Coin type to sell.                                                                                                                    |
+| `toCoinType`      | `string`                                                       | Coin type to buy.                                                                                                                     |
+| `depositedAmount` | `string \| number \| bigint`                                   | Total deposit in atomic units of `fromCoinType`.                                                                                      |
+| `totalExecutions` | `number`                                                       | Number of executions. An integer of at least 2. Each execution sells `depositedAmount / totalExecutions`, rounded down.               |
+| `frequency`       | `{ value: number; unit: TimeUnit }`                            | Interval between executions. `value` is an integer of at least 1.                                                                     |
+| `startTime`       | `number`                                                       | Optional. Unix timestamp in milliseconds of the first execution. Omitted or in the past means the first execution is due immediately. |
+| `priceRange`      | `{ minBuyPrice: number \| null; maxBuyPrice: number \| null }` | Optional. Execute only while the price is inside this range. `null` means no limit on that side.                                      |
+
+### TimeUnit
+
+| Value             | On chain                                          |
+| ----------------- | ------------------------------------------------- |
+| `TimeUnit.MINUTE` | Minutes. The smallest unit the contract supports. |
+| `TimeUnit.HOUR`   | Hours.                                            |
+| `TimeUnit.DAY`    | Days.                                             |
+| `TimeUnit.WEEK`   | Converted to 7 days.                              |
+| `TimeUnit.MONTH`  | Converted to 30 days, not calendar months.        |
+
+`startTime` is converted to a delay in whole minutes, rounded down.
+
+### Price range
+
+A buy price is **how many atomic units of `fromCoinType` buy one whole `toCoinType`**. For a SUI → USDC order where 1 USDC costs 0.3 SUI, the price is `0.3 × 10^9 = 300000000`.
+
+| Field         | Meaning                          | Becomes                                                                               |
+| ------------- | -------------------------------- | ------------------------------------------------------------------------------------- |
+| `minBuyPrice` | The cheapest price you accept.   | The maximum output per execution: `amountPerExecution × 10^toDecimals / minBuyPrice`. |
+| `maxBuyPrice` | The most you are willing to pay. | The minimum output per execution: `amountPerExecution × 10^toDecimals / maxBuyPrice`. |
+
+`minBuyPrice` must not exceed `maxBuyPrice`. The bounds are stored on the order as `minAmountOut` and `maxAmountOut` per execution and enforced on chain. Without a `priceRange` they are `0` and the u64 maximum, so every execution takes the market price.
+
+## Validation errors
+
+`createDcaOrder` throws before building the transaction when:
+
+| Message                                                                       | Cause                                                  |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `fromCoinType and toCoinType are required`                                    | A coin type is empty.                                  |
+| `depositedAmount must be a valid positive number in atomic units`             | The amount is zero, negative or not an integer string. |
+| `totalExecutions must be greater than or equal to 2`                          | Fewer than two executions.                             |
+| `frequency value must be greater than or equal to 1`                          | Interval below 1.                                      |
+| `Frequency value must be a valid integer`                                     | Interval is not an integer.                            |
+| `priceRange.minBuyPrice must be less than or equal to priceRange.maxBuyPrice` | The range is inverted.                                 |
+| `Failed to fetch decimals for coin type: …`                                   | The client could not read the coin's metadata.         |
+
+Call `validateDcaOrderParams(params)` to run the same checks without a client.
+
+## Test deployments
+
+All transaction builders use the production contract by default. Pass `dcaOptions` to target another deployment:
+
+```typescript
+import { createDcaOrder, type DcaOptions } from '@naviprotocol/astros-dca-sdk'
+
+const testOptions: DcaOptions = {
+  dcaContract: '0xTEST_PACKAGE_ID',
+  dcaGlobalConfig: '0xTEST_GLOBAL_CONFIG',
+  dcaRegistry: '0xTEST_REGISTRY'
+}
+
+const tx = await createDcaOrder(client, userAddress, params, testOptions)
+```
+
+`getDcaConfig(dcaOptions?)` returns the addresses that will be used, and `getDcaPackageId(dcaOptions?)` the package ID. Query functions do not use `dcaOptions`; see [Query Orders](/dca/query-orders#api-endpoint).
