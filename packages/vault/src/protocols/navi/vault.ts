@@ -257,7 +257,8 @@ export const getVaultInfo = withCache(
  * @param options.client - gRPC client used to read the vault object. Defaults to a mainnet client
  * @returns Promise<Pool> - The lending pool backing the vault's default market
  * @throws VaultSdkError with code `VAULT_UNSUPPORTED` when `vault` is not a NAVI vault, or
- *         `VAULT_CONFIG_INVALID` when the default market has no matching pool
+ *         `VAULT_CONFIG_INVALID` when the default market has no matching pool — including
+ *         when it is the idle reserve (`0x0`); see `getVaultMarketTarget`
  */
 export async function getVaultDefaultPool(
   vault: Vault,
@@ -271,6 +272,15 @@ export async function getVaultDefaultPool(
     cacheTime: DEFAULT_CACHE_TIME
   })
   const defaultMarket = normalizeSuiAddress(vaultInfo.default_market)
+  if (defaultMarket === normalizeSuiAddress('0x0')) {
+    // Idle reserve: there is no lending pool to return. Deposit/withdraw builders use
+    // getVaultMarketTarget, which handles this case.
+    throw vaultErrors.vaultConfigInvalid(
+      vault.id,
+      'default market is the idle reserve (0x0), which has no lending pool; use getVaultMarketTarget',
+      { defaultMarket }
+    )
+  }
   const pools = await getPools({
     pools: [defaultMarket],
     env: getLendingEnv(vault),

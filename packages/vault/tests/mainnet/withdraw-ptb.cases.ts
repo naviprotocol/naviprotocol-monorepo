@@ -18,7 +18,7 @@ import {
 } from './context'
 
 describe.skipIf(!runLiveTests)('withdrawPTB', () => {
-  it('dry-runs a navi withdrawal by amount', async () => {
+  it('dry-runs a navi withdrawal by amount', async (testContext) => {
     const context = getMainnetContext()
     const position = context.naviPosition
     const decimals = position.vault.assets.baseCoin.decimals
@@ -32,6 +32,29 @@ describe.skipIf(!runLiveTests)('withdrawPTB', () => {
     const positionValue = (position.shares * totalAssets) / totalShares
     const amountRaw = positionValue > unit ? unit : positionValue
     const amountHuman = rawToHuman(amountRaw, decimals)
+
+    // An idle-default vault pays only from its idle reserve; when the reserve cannot cover
+    // this amount the builder refuses (covered by idle-market.cases.ts), so skip here.
+    if (
+      navi.isIdleMarket(vaultInfo.default_market) &&
+      BigInt(vaultInfo.idle_balance.value) < amountRaw
+    ) {
+      report.add({
+        api: 'withdrawPTB',
+        title: 'Dry-run a NAVI withdrawal by amount',
+        status: 'skipped',
+        purpose:
+          'Simulate withdrawing an exact asset amount from a live NAVI receipt and prove the contract pays that amount while burning the rate-implied shares.',
+        data: {
+          sender: position.owner,
+          vault: position.vault,
+          idleBalance: vaultInfo.idle_balance.value
+        },
+        reason: `Vault ${position.vault.id} has the idle reserve as default market and it holds ${vaultInfo.idle_balance.value} < ${amountRaw} raw units right now.`
+      })
+      testContext.skip()
+      return
+    }
 
     const tx = new Transaction()
     await withdrawPTB(

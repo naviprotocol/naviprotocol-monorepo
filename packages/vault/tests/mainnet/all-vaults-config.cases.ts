@@ -28,9 +28,11 @@ describe.skipIf(!runLiveTests)('configuration matrix', () => {
       }
       try {
         if (vault.source === 'navi') {
-          // Everything depositPTB/withdrawPTB read before touching a coin: default pool
-          // (possibly in a non-main lending market), reward rules, and the sync/harvest prologue.
-          const pool = await navi.getVaultDefaultPool(vault, { client })
+          // Everything depositPTB/withdrawPTB read before touching a coin: the market they
+          // build against (the default pool, possibly in a non-main lending market, or for an
+          // idle-default vault a typed market of the vault), reward rules, and the
+          // sync/harvest prologue.
+          const { pool, idle } = await navi.getVaultMarketTarget(vault, { client })
           const rules = await navi.getVaultRewardRules(vault, { client })
           const tx = new Transaction()
           await navi.syncMarketBalancePTB(tx, vault, { client })
@@ -38,7 +40,7 @@ describe.skipIf(!runLiveTests)('configuration matrix', () => {
           rows.push({
             ...base,
             result: 'passed',
-            detail: `default pool ${pool.contract.pool} in lending market "${pool.market}"; ${
+            detail: `${idle ? 'idle reserve (typed against pool' : 'default pool'} ${pool.contract.pool} in lending market "${pool.market}"${idle ? ')' : ''}; ${
               rules.filter((rule) => rule.isActive).length
             }/${rules.length} active reward rule(s); prologue builds ${tx.getData().commands.length} call(s)`
           })

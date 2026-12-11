@@ -14,7 +14,8 @@ import {
   filterPriceFeeds
 } from '@naviprotocol/lending'
 import { getMarketConfig, getLendingEnv, checkVault } from './utils'
-import { getVaultDefaultPool, getVaultInfo, getVaultRewardRules } from './vault'
+import { getVaultInfo, getVaultRewardRules } from './vault'
+import { assertIdleLiquidity, getVaultMarketTarget } from './market-target'
 import { SuiGrpcClient } from '@mysten/sui/grpc'
 import { apportion, parseTxValue } from '../../utils'
 import { U64_MAX } from '../../config'
@@ -26,7 +27,9 @@ import { normalizeSuiAddress } from '@mysten/sui/utils'
 // ------ navi_vault ------
 /**
  * `navi_vault::withdraw`'s `from_default_market` flag. Drawing from a non-default market
- * charges a penalty, so this SDK always takes the default one.
+ * charges a penalty, so this SDK always takes the default one — for an idle-default vault
+ * that is the idle reserve, and a withdrawal it cannot cover fails with
+ * `INSUFFICIENT_LIQUIDITY` rather than falling back to a lending market.
  */
 const FROM_DEFAULT_MARKET = true
 
@@ -241,7 +244,8 @@ export function createReceiptPTB(tx: Transaction, vault: Vault) {
  * Syncs market balances and harvests rewards first so the deposit is priced against
  * up-to-date state, then reuses the owner's lowest-share existing receipt if one exists
  * (otherwise creates a new one via {@link createReceiptPTB}). Deposits into the vault's
- * default lending pool and settles in the same transaction.
+ * default market — its default lending pool, or its idle reserve when the default market is
+ * `0x0` (see {@link getVaultMarketTarget}) — and settles in the same transaction.
  *
  * The top-level `depositPTB` wraps this with human-unit amount parsing and source dispatch.
  *
@@ -300,12 +304,7 @@ export async function depositPTB(
       })
     }
   }
-  const pool = await getVaultDefaultPool(vault, {
-    client: options?.client
-  })
-  if (!pool) {
-    throw vaultErrors.vaultConfigInvalid(vault.id, 'default pool was not found')
-  }
+  const { pool } = await getVaultMarketTarget(vault, { client: options?.client })
   const marketConfig = await getMarketConfig(pool.market, { env: getLendingEnv(vault) })
   if (!marketConfig) {
     throw vaultErrors.vaultConfigInvalid(vault.id, `market ${pool.market} was not found`, {
@@ -378,8 +377,9 @@ export type NaviWithdrawTarget =
  * @throws VaultSdkError with code `VAULT_UNSUPPORTED` when `vault` is not a NAVI vault,
  *         `INSUFFICIENT_BALANCE` when the owner's receipts cannot cover the request (or the
  *         vault has no shares to price a `shares` target against), `INVALID_AMOUNT` when the
- *         resolved amount is not positive, or `VAULT_CONFIG_INVALID` when the vault's market
- *         cannot be resolved
+ *         resolved amount is not positive, `INSUFFICIENT_LIQUIDITY` when the vault's default
+ *         market is the idle reserve and it holds less than the payout, or
+ *         `VAULT_CONFIG_INVALID` when the vault's market cannot be resolved
  */
 export async function withdrawPTB(
   tx: Transaction,
@@ -442,16 +442,21 @@ export async function withdrawPTB(
   // A plan carrying the U64_MAX sentinel drains its receipt, so its payout is the
   // receipt's redeemable value rather than the literal argument.
   const shareOf = new Map(receipts.map((receipt) => [receipt.id, receipt.shares]))
-  const floors = apportion(
-    options?.minAmountOut ?? 0n,
-    plans.map((plan) => {
-      if (plan.amount !== U64_MAX) return plan.amount
-      if (totalShares === 0n) return 1n
-      return ((shareOf.get(plan.id) ?? 0n) * totalAssets) / totalShares
-    })
-  )
+  const payouts = plans.map((plan) => {
+    if (plan.amount !== U64_MAX) return plan.amount
+    if (totalShares === 0n) return 1n
+    return ((shareOf.get(plan.id) ?? 0n) * totalAssets) / totalShares
+  })
+  const floors = apportion(options?.minAmountOut ?? 0n, payouts)
 
-  const pool = await getVaultDefaultPool(vault, options)
+  const { pool, idle } = await getVaultMarketTarget(vault, { client: options?.client })
+  if (idle) {
+    await assertIdleLiquidity(
+      vault,
+      payouts.reduce((sum, payout) => sum + payout, 0n),
+      { client: options?.client }
+    )
+  }
   const marketConfig = await getMarketConfig(pool.market, { env: getLendingEnv(vault) })
 
   if (!marketConfig) {

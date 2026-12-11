@@ -26,6 +26,7 @@ vi.mock('../../src/protocols/navi/vault', () => ({
   getVaultInfo: vi.fn(async () => ({
     total_assets: '1000',
     total_shares: '2000',
+    default_market: POOL,
     markets: { contents: [{ key: A('0x1a'), value: { storage_address: A('0x570') } }] }
   })),
   getVaultDefaultPool: vi.fn(async () => ({
