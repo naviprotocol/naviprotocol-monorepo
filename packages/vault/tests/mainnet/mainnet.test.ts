@@ -16,6 +16,7 @@ import './get-positions.cases'
 import './get-vault-info.cases'
 import './get-vault-receipts.cases'
 import './get-vaults.cases'
+import './idle-market.cases'
 import './withdraw-ptb.cases'
 
 beforeAll(initializeMainnetContext, 180_000)

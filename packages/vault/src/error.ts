@@ -21,6 +21,12 @@ export const VAULT_SDK_ERROR_CODES = {
   INVALID_REQUEST_TYPE: 'INVALID_REQUEST_TYPE',
   /** The owner's receipts cannot cover the requested withdrawal. */
   INSUFFICIENT_BALANCE: 'INSUFFICIENT_BALANCE',
+  /**
+   * The vault cannot pay the withdrawal right now: its default market is the idle reserve and
+   * the reserve holds less than requested. The curator refills it from the lending markets;
+   * retry later or withdraw less (`details.availableAmount`).
+   */
+  INSUFFICIENT_LIQUIDITY: 'INSUFFICIENT_LIQUIDITY',
   /** The deposit is below the vault's `minInvestment`. */
   DEPOSIT_BELOW_MINIMUM: 'DEPOSIT_BELOW_MINIMUM',
   /** The deposit would push the vault past its `stakeCapAmount`. */
@@ -230,6 +236,25 @@ export const vaultErrors = {
    */
   insufficientBalance(message: string, details?: VaultSdkErrorDetails) {
     return create('INSUFFICIENT_BALANCE', message, details)
+  },
+
+  /**
+   * The vault's idle reserve (its default market) holds less than the withdrawal needs.
+   *
+   * @param vaultId - The vault being withdrawn from
+   * @param requestedAmount - Raw base units the withdrawal pays out
+   * @param availableAmount - Raw base units currently in the idle reserve
+   */
+  insufficientLiquidity(vaultId: string, requestedAmount: bigint, availableAmount: bigint) {
+    return create(
+      'INSUFFICIENT_LIQUIDITY',
+      `Vault ${vaultId} can pay at most ${availableAmount} from its idle reserve right now; ${requestedAmount} was requested`,
+      {
+        vaultId,
+        requestedAmount: requestedAmount.toString(),
+        availableAmount: availableAmount.toString()
+      }
+    )
   },
 
   /**

@@ -11,6 +11,9 @@ export * from './ptb'
 // On-chain vault object reading (VaultInfo, reward rules, default pool)
 export * from './vault'
 
+// Deposit/withdraw market resolution, including idle-reserve default markets
+export * from './market-target'
+
 // Receipt discovery and per-receipt reward accounting
 export * from './receipt'
 
