@@ -14,7 +14,18 @@ import type {
   Strategy,
   StakingSnapshot
 } from './types'
-import { BN, ceil, check, decimal, floor, uint, MultiplyError, sameCoin } from './utils'
+import {
+  BN,
+  ceil,
+  check,
+  collateralPayout,
+  decimal,
+  floor,
+  uint,
+  MultiplyError,
+  payoutCoinType,
+  sameCoin
+} from './utils'
 import { validateConversion } from './converters'
 import {
   isDustClose,
@@ -594,7 +605,7 @@ export async function plan(
       'Conversion quotes could not achieve the requested leverage within tolerance'
     )
     Object.assign(result, increaseResult(best))
-  } else if (sameCoin(strategy.principalCoinType, strategy.collateralCoinType)) {
+  } else if (collateralPayout(strategy, action, snapshot)) {
     result.direction = 'decrease'
     check(C.gt(0), 'POSITION_NOT_FOUND', 'No collateral to withdraw')
     const close = action.type === 'close'
@@ -690,10 +701,10 @@ export async function plan(
     result.withdrawAmount = best.total.toFixed(0)
     result.collateralAfter = result.minCollateralAfter = best.c.toFixed(0)
     result.debtAfter = best.d.toFixed(0)
-    const principalOut = best.total.minus(best.W)
-    if (principalOut.gt(0)) {
-      outputs.push({ coinType: strategy.principalCoinType, amount: principalOut.toFixed(0) })
-      minOutputs.push({ coinType: strategy.principalCoinType, amount: principalOut.toFixed(0) })
+    const collateralOut = best.total.minus(best.W)
+    if (collateralOut.gt(0)) {
+      outputs.push({ coinType: strategy.collateralCoinType, amount: collateralOut.toFixed(0) })
+      minOutputs.push({ coinType: strategy.collateralCoinType, amount: collateralOut.toFixed(0) })
     }
     const debtOut = n(best.q?.expectedOutput.amount ?? 0)
       .minus(best.repayment)
@@ -978,9 +989,9 @@ export async function plan(
     result.withdrawAmount = best.W.toFixed(0)
     result.collateralAfter = result.minCollateralAfter = best.c.toFixed(0)
     result.debtAfter = best.d.toFixed(0)
-    if (output.gt(0)) outputs.push({ coinType: strategy.principalCoinType, amount: floor(output) })
-    if (minOutput.gt(0))
-      minOutputs.push({ coinType: strategy.principalCoinType, amount: floor(minOutput) })
+    const payoutType = payoutCoinType(strategy, action)
+    if (output.gt(0)) outputs.push({ coinType: payoutType, amount: floor(output) })
+    if (minOutput.gt(0)) minOutputs.push({ coinType: payoutType, amount: floor(minOutput) })
   }
   if (inputs.length)
     result.funding = {

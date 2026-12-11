@@ -1,6 +1,6 @@
 import type { MultiplyQuote } from './types'
 import { isDustClose } from './amounts'
-import { BN, check, sameCoin, uint } from './utils'
+import { BN, check, collateralPayout, payoutCoinType, sameCoin, uint } from './utils'
 
 /** Independently check fixed-flow conservation; the checksum is not authorization. */
 export function validateFunding(q: MultiplyQuote) {
@@ -21,7 +21,7 @@ export function validateFunding(q: MultiplyQuote) {
         q.estimate.outputs.length === 0 &&
         (q.estimate.minOutputs.length === 0 ||
           (q.estimate.minOutputs.length === 1 &&
-            sameCoin(q.estimate.minOutputs[0].coinType, s.principalCoinType) &&
+            sameCoin(q.estimate.minOutputs[0].coinType, payoutCoinType(s, a)) &&
             q.estimate.minOutputs[0].amount === '0'))
     )
   const inputType =
@@ -47,6 +47,12 @@ export function validateFunding(q: MultiplyQuote) {
         )
       )
   } else valid(q.estimate.inputs.length === 0 && e.funding.kind === 'none')
+  if (a.type === 'remove_principal' || a.type === 'close')
+    valid(
+      (s.acceptedInputCoinTypes ?? [s.principalCoinType]).some((type) =>
+        sameCoin(type, payoutCoinType(s, a))
+      )
+    )
   for (const amount of [
     e.flashAmount,
     e.flashRepayment,
@@ -114,7 +120,7 @@ export function validateFunding(q: MultiplyQuote) {
     valid(e.funding.kind === 'none' && e.minCollateralAfter === e.collateralAfter)
     eq(e.collateralAfter, C.minus(e.withdrawAmount))
     eq(e.debtAfter, BN.maximum(0, D.minus(e.flashAmount)))
-    const collateralPrincipal = sameCoin(s.principalCoinType, s.collateralCoinType)
+    const collateralOut = collateralPayout(s, a, e.snapshot)
     if (conversion) {
       valid(
         conversion.purpose === 'repayment' &&
@@ -126,11 +132,11 @@ export function validateFunding(q: MultiplyQuote) {
         new BN(conversion.input.amount).lte(e.withdrawAmount) &&
           new BN(conversion.minOutput.amount).gte(e.flashRepayment)
       )
-      if (!collateralPrincipal) valid(conversion.input.amount === e.withdrawAmount)
-    } else valid((collateralPrincipal || dust) && e.flashAmount === '0' && e.flashRepayment === '0')
+      if (!collateralOut) valid(conversion.input.amount === e.withdrawAmount)
+    } else valid((collateralOut || dust) && e.flashAmount === '0' && e.flashRepayment === '0')
     if (a.type === 'remove_principal')
       valid(
-        collateralPrincipal
+        collateralOut
           ? new BN(e.withdrawAmount).minus(conversion?.input.amount ?? 0).gte(a.amount)
           : new BN(conversion?.minOutput.amount ?? 0).minus(e.flashRepayment).gte(a.amount)
       )

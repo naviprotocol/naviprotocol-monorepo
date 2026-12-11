@@ -13,7 +13,9 @@ strategies so wallet reads skip retired AccountCaps.
 A strategy has distinct collateral and debt tokens. `principalCoinType` can equal
 either. It is the accounting/default withdrawal unit, independent of the selected
 opening input. `acceptedInputCoinTypes` defaults to `[principalCoinType]` and may
-contain either or both pair assets. No third-token principal or input is supported.
+contain either or both pair assets. It lists the coins accepted for principal in
+(`open`, `add_principal` `inputCoinType`) and out (`remove_principal`, `close`
+`outputCoinType`). No third-token principal, input or output is supported.
 
 ```ts
 import { Transaction } from '@mysten/sui/transactions'
@@ -59,12 +61,21 @@ USD per whole token; `availableBorrow` remains NAVI-normalized units and
 | Action | Amount unit / output |
 | --- | --- |
 | `open` | Selected `inputCoinType`, default principal; target leverage required. |
-| `add_principal` | Selected SDK `inputCoinType`, default principal; API phase 1 exposes only principal. |
-| `remove_principal` | Minimum net principal output, excluding wallet gas; optional target leverage. |
+| `add_principal` | Selected `inputCoinType`, default principal. |
+| `remove_principal` | Minimum net output in the selected `outputCoinType`, default principal, excluding wallet gas; optional target leverage. |
 | `set_leverage` | Target leverage only. Returns any route surplus. |
 | `repay` | Debt atoms; unused input returned. |
 | `add_collateral` | Collateral atoms. |
-| `close` | All remaining principal and explicit per-token dust; no amount parameter. |
+| `close` | All remaining equity in the selected `outputCoinType`, default principal, plus explicit per-token dust; no amount parameter. |
+
+`inputCoinType` and `outputCoinType` must be in `acceptedInputCoinTypes`, otherwise
+the quote fails with `UNSUPPORTED_INPUT_COIN` or `UNSUPPORTED_OUTPUT_COIN`. The
+quote's `action` echoes the normalized coin, also when the request omitted it, and
+the checksum binds it. With the collateral as output, `remove_principal` withdraws
+collateral, sells only what repays the debt and pays the rest as collateral;
+`close` withdraws all collateral the same way. Either may also return a small debt
+remainder. A `close` with no transferable collateral pays none: the coin is only
+validated and echoed.
 
 HF, LTV and solver leverage use **NAVI risk oracle values**. Economic display
 valuation belongs to the API and may differ for LST backing. Zero debt has null
@@ -124,12 +135,13 @@ multiple hops, bounded by the single quoted minimum output.
 
 Collateral input is supplied directly; only borrowed debt is converted. Debt
 input may merge with debt flash funding before conversion. A 1x collateral opening
-needs no conversion or flash loan. On a collateral-principal withdrawal/close,
-only the collateral required for debt repayment is sold; the remainder is returned
-as principal. Debt dust remains a separate output.
+needs no conversion or flash loan. On a withdrawal/close paid in collateral (a
+collateral principal, or `outputCoinType` set to the collateral), only the
+collateral required for debt repayment is sold; the remainder is returned as
+collateral. Debt dust remains a separate output.
 
 The builder independently validates funding, conversion roles, projected balances,
-repayment math and minimum principal output. Different token types never merge.
+repayment math and minimum payout. Different token types never merge.
 `estimate.inputs` defines caller funding. Do not change execution data or reuse an
 expired/partially built plan. The checksum detects mutation; it is **not** a
 signature or permission to accept untrusted client plans. Open API stores quotes

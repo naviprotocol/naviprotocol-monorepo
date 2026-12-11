@@ -1,7 +1,7 @@
 import BigNumber from 'bignumber.js'
 import { normalizeStructTag, normalizeSuiAddress } from '@mysten/sui/utils'
 import type { Transaction, TransactionObjectArgument } from '@mysten/sui/transactions'
-import type { MultiplySuiClient } from './types'
+import type { Action, MultiplySuiClient, PositionAmounts, Strategy } from './types'
 
 export const BN = BigNumber.clone({ DECIMAL_PLACES: 40, ROUNDING_MODE: BigNumber.ROUND_DOWN })
 export const RAY = 10n ** 27n
@@ -54,6 +54,26 @@ export function coinType(value: string): string {
   }
 }
 export const sameCoin = (a: string, b: string) => coinType(a) === coinType(b)
+/** Coin paid to the wallet: the chosen output of remove_principal and close, else the principal. */
+export function payoutCoinType(strategy: Strategy, action: Action): string {
+  if (action.type === 'remove_principal' || action.type === 'close')
+    return action.outputCoinType ?? strategy.principalCoinType
+  return strategy.principalCoinType
+}
+/**
+ * A decrease that pays collateral as withdrawn: only the repayment part is converted. A close with
+ * no transferable collateral keeps the debt-side path and its existing errors.
+ */
+export function collateralPayout(
+  strategy: Strategy,
+  action: Action,
+  snapshot: PositionAmounts
+): boolean {
+  return (
+    sameCoin(payoutCoinType(strategy, action), strategy.collateralCoinType) &&
+    (action.type !== 'close' || snapshot.collateralAmount !== '0')
+  )
+}
 export const floor = (value: BigNumber.Value) =>
   new BN(value).integerValue(BigNumber.ROUND_FLOOR).toFixed(0)
 export const ceil = (value: BigNumber.Value) =>
