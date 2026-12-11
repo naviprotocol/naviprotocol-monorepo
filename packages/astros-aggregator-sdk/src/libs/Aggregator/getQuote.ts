@@ -64,8 +64,10 @@ export async function getQuoteInternal(
     // the corresponding backend capability gate is enabled. 19 adds Cetus DLMM, AlphaFi (stSUI),
     // haWAL, afSUI and FlowX AMM; 20 calls Aftermath amm v5 (older clients call v2, which aborts
     // with code 40 since the 2026-11-13 PoolRegistry upgrade); 21 calls Cetus integrate v18 (CLMM v16)
-    // and Cetus DLMM v11 (v10 aborts since Versioned moved to 11). Gates are cumulative.
-    version: '21'
+    // and Cetus DLMM v11 (v10 aborts since Versioned moved to 11); 22 calls Aftermath amm v6 (v5 aborts
+    // with code 63 since the PoolRegistry moved to protocol version 5 on 2026-12-02); 23 adds SpringSui
+    // (Suilend LSTs: liquid_staking::mint / redeem<LST>). Gates are cumulative.
+    version: '23'
   }).toString()
 
   // Construct dex provider string if dexList is provided

@@ -53,10 +53,11 @@ export const AggregatorConfig = {
   clockAddress: '0x6',
 
   // Aftermath DEX configuration
-  // amm v5 package. swap::swap_exact_in keeps the v2 signature but runs pool_registry::assert_correct_package:
-  // PoolRegistry.protocol_version must be <= 4 (abort 63) and not paused (abort 64). Since 2026-11-13 the registry is 4,
-  // so the old v2 package (0xc4049b2d…, requires == 2) aborts with code 40 and v4 (0x3a6928bd…, accepts <= 3) with 63.
-  aftermathPackageId: '0x93056cd889839d7186498c5e86d3087cb79dacb08ae0e18b9b2c42ebe06d7be7',
+  // amm v6 package (original id 0xefe170ec…). swap::swap_exact_in keeps the v2/v5 signature and runs
+  // pool_registry::assert_correct_package: PoolRegistry.protocol_version must be <= 5 (abort 63) and not paused
+  // (abort 64). Since 2026-12-02 the registry is 5, so v5 (0x93056cd8…, accepts <= 4) aborts with code 63; before
+  // that, v2 (0xc4049b2d…, requires == 2) aborted with 40 from 2026-11-13.
+  aftermathPackageId: '0xe52057ba34734150ec14b6be4c7710a2ddf46dae5a962333617cf5cba8f8b9cf',
   aftermathPoolRegistry: '0xfcc774493db2c45c79f688f88d28023a3e7d98e4ee9f48bbf5c7990f651577ae',
   aftermathFeeVault: '0xf194d9b1bcad972e45a7dd67dd49b3ee1e3357a00a50850c52cd51bb450e13b4',
   aftermathTreasury: '0x28e499dff5e864a2eafe476269a4f5035f1c16f338da7be18b103499abf271ce',
@@ -130,6 +131,10 @@ export const AggregatorConfig = {
   alphafiPackageId: '0x059f94b85c07eb74d2847f8255d8cc0a67c9a8dcc039eabf9f8b9e23a0de2700',
   alphafiLiquidStakingInfo: '0x1adb343ab351458e151bc392fbf1558b3332467f23bda45ae67cd355a57fd5f5',
   stSuiCoinType: '0xd1b72982e40348d069bb1ff701e634c117bb5f741f44dff91e472d3b01461e55::stsui::STSUI',
+
+  // SpringSui liquid staking (Suilend LSTs: sSUI, xSUI, lofiSUI, ...): execution package v10
+  // (original 0xb0575765…). Each LST has its own LiquidStakingInfo<LST>; the route hop carries its id.
+  springSuiPackageId: '0x47c4b62aed92c5ae308ecd00253b64b3568ad97e6fb11e54b3d1ac5ed7be19ab',
 
   // Haedal WAL staking (haWAL): Haedal package v6, Walrus Staking and Haedal walstaking::Staking
   haWalPackageId: '0xd59779c4cbc3dc0bd53ce0a518116903623a6f2f30ee25bdfb5693691c82235d',

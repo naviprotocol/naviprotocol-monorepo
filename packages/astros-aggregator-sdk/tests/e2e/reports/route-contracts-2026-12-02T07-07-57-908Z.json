@@ -1,0 +1,124 @@
+{
+  "quote": {
+    "routes": 1,
+    "hops": 3
+  },
+  "checks": {
+    "quote is Cetus-only": {
+      "ok": true,
+      "value": [
+        "cetus"
+      ]
+    },
+    "K0 no contracts → built-in v18, succeeds": {
+      "ok": true,
+      "value": {
+        "targets": [
+          "0x664e941873ab88f2564ee7a4b1367d4bea554d0a6a6a7328142c02b5fc82fc78"
+        ],
+        "success": true
+      }
+    },
+    "U  built-in v16 without contracts → aborts on chain (the scenario is real)": {
+      "ok": true,
+      "value": {
+        "targets": [
+          "0xae9c208cf58fd5ba36737c9ee5dcfa7f152d0fb5a5a99eebb7c881ebc2fe59e0"
+        ],
+        "success": false,
+        "error": "{\"$kind\":\"MoveAbort\",\"message\":\"MoveAbort in 6th command, abort code: 10, in '0x25ebb9a7c50eb17b3fa9c5a30fb8b5ad8f97caaf4928943acbcff7153dfee5e3::config::checked_package_version' (instruction 8)\",\"com"
+      }
+    },
+    "U  built-in v16 + delivered v18 → calls v18, succeeds": {
+      "ok": true,
+      "value": {
+        "targets": [
+          "0x664e941873ab88f2564ee7a4b1367d4bea554d0a6a6a7328142c02b5fc82fc78"
+        ],
+        "success": true
+      }
+    },
+    "K5 every Cetus hop uses the delivered package": {
+      "ok": true,
+      "value": {
+        "calls": 3,
+        "hops": 3
+      }
+    },
+    "U  global config restored after the build": {
+      "ok": true,
+      "value": "0xae9c208cf58fd5ba36737c9ee5dcfa7f152d0fb5a5a99eebb7c881ebc2fe59e0"
+    },
+    "K1 foreign lineage (DeepBook package for Cetus) → built-in, succeeds": {
+      "ok": true,
+      "value": {
+        "targets": [
+          "0x664e941873ab88f2564ee7a4b1367d4bea554d0a6a6a7328142c02b5fc82fc78"
+        ],
+        "success": true
+      }
+    },
+    "K3 unsupported api → built-in, succeeds": {
+      "ok": true,
+      "value": {
+        "targets": [
+          "0x664e941873ab88f2564ee7a4b1367d4bea554d0a6a6a7328142c02b5fc82fc78"
+        ],
+        "success": true
+      }
+    },
+    "K9 malformed address → built-in, succeeds": {
+      "ok": true,
+      "value": {
+        "targets": [
+          "0x664e941873ab88f2564ee7a4b1367d4bea554d0a6a6a7328142c02b5fc82fc78"
+        ],
+        "success": true
+      }
+    },
+    "K4 lookup fails → built-in, succeeds": {
+      "ok": true,
+      "value": {
+        "targets": [
+          "0x664e941873ab88f2564ee7a4b1367d4bea554d0a6a6a7328142c02b5fc82fc78"
+        ],
+        "success": true
+      }
+    },
+    "K4 lookup hangs → built-in after the 5 s timeout": {
+      "ok": true,
+      "value": {
+        "targets": [
+          "0x664e941873ab88f2564ee7a4b1367d4bea554d0a6a6a7328142c02b5fc82fc78"
+        ],
+        "ms": 5002
+      }
+    },
+    "K7 concurrent builds: delivered v16 / none / delivered v16 keep their own targets": {
+      "ok": true,
+      "value": {
+        "a": [
+          "0xae9c208cf58fd5ba36737c9ee5dcfa7f152d0fb5a5a99eebb7c881ebc2fe59e0"
+        ],
+        "b": [
+          "0x664e941873ab88f2564ee7a4b1367d4bea554d0a6a6a7328142c02b5fc82fc78"
+        ],
+        "c": [
+          "0xae9c208cf58fd5ba36737c9ee5dcfa7f152d0fb5a5a99eebb7c881ebc2fe59e0"
+        ]
+      }
+    },
+    "K7 global config untouched after concurrent builds": {
+      "ok": true,
+      "value": "0x664e941873ab88f2564ee7a4b1367d4bea554d0a6a6a7328142c02b5fc82fc78"
+    },
+    "K7 Dex builders contain no `await` (scoped override relies on it)": {
+      "ok": true,
+      "value": []
+    },
+    "L every built-in package is in its DEX lineage table": {
+      "ok": true,
+      "value": {}
+    }
+  }
+}
