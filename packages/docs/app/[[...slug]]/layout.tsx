@@ -35,6 +35,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             icon: <Image src="/assets/astros.png" alt="Lending" width={24} height={24} />
           },
           {
+            title: 'Astros DCA',
+            description: 'Dollar-cost averaging orders on Sui',
+            url: '/dca',
+            icon: <Image src="/assets/astros.png" alt="Astros DCA" width={24} height={24} />
+          },
+          {
             title: 'Wallet Client',
             description: 'Wallet client SDK',
             url: '/wallet-client',

@@ -1,0 +1,56 @@
+---
+title: Introduction
+---
+
+`@naviprotocol/astros-dca-sdk` builds and queries Astros DCA (dollar-cost averaging) orders on Sui. A DCA order deposits a total amount of one coin and swaps an equal slice of it into another coin at a fixed interval, optionally only while the price stays inside a range you set.
+
+The SDK does three things:
+
+- **Build transactions.** `createDcaOrder` and `cancelDcaOrder` return an unsigned `Transaction` from `@mysten/sui`. You sign and execute it with your wallet or keypair.
+- **Query orders.** `getUserDcaOrders`, `getDcaOrderDetails` and `listDcaOrders` read order state and execution history from the Astros API.
+- **Simulate.** `dryRunDcaTransaction` simulates a built transaction before signing.
+
+Executions are run by the Astros keeper, not by your application. Once an order is created, each slice is swapped on schedule and the output is sent to the order owner.
+
+## Installation
+
+```npm
+npm install @naviprotocol/astros-dca-sdk @mysten/sui
+```
+
+`@mysten/sui` 2.x is a peer dependency. Functions that read the chain take a Sui v2 client with the Core API, such as `SuiGrpcClient`:
+
+```typescript
+import { SuiGrpcClient } from '@mysten/sui/grpc'
+
+const client = new SuiGrpcClient({
+  network: 'mainnet',
+  baseUrl: 'https://fullnode.mainnet.sui.io:443'
+})
+```
+
+## Order and receipt
+
+Creating an order creates two objects on chain:
+
+| Object  | Owner                                | Used for                                                                                         |
+| ------- | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Order   | Shared, stored in the order registry | Holds the deposit, schedule, price limits and status. Its ID is the order `id` in API responses. |
+| Receipt | The order creator                    | Proof of ownership. Its ID is `receiptId` in API responses and is required to cancel.            |
+
+## Units
+
+- Parameters to `createDcaOrder` are in **atomic units**: 1 SUI is `1000000000` (9 decimals), 1 USDC is `1000000` (6 decimals).
+- Amounts returned by the query functions (`depositedAmount`, `originalAmountPerCycle`, `fills[].amountIn`, `fills[].amountOut`) are **decimal strings in whole tokens**, for example `"5.5"`.
+
+## Next steps
+
+- [Create an order](/dca/create-order)
+- [Query orders](/dca/query-orders)
+- [Cancel an order](/dca/cancel-order)
+- [Simulate a transaction](/dca/simulate)
+- [API reference](/typedoc/modules/_naviprotocol_astros-dca-sdk.html)
+
+## Support
+
+- Issues: [GitHub Issues](https://github.com/naviprotocol/naviprotocol-monorepo/issues)

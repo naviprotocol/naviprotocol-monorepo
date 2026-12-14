@@ -1,0 +1,107 @@
+---
+title: Query Orders
+---
+
+The query functions read DCA orders from the Astros API. They need no Sui client.
+
+## getUserDcaOrders
+
+Get one user's orders with pagination. See the [documentation](/typedoc/functions/_naviprotocol_astros-dca-sdk.getUserDcaOrders.html) for details.
+
+```typescript
+import { getUserDcaOrders } from '@naviprotocol/astros-dca-sdk'
+
+const result = await getUserDcaOrders(userAddress, {
+  status: 'active', // 'active' | 'completed' | 'canceled'; omit for all
+  page: 1,
+  pageSize: 20
+})
+
+for (const order of result.data) {
+  console.log(order.id, order.fromCoinSymbol, '→', order.toCoinSymbol, order.progress.percentage)
+}
+console.log(result.pagination) // { page, pageSize, total, totalPages }
+```
+
+### Pagination
+
+The API reads `page` as **1-based**: `page: 1` returns the first page and `page: 2` the second. `page: 0` and an omitted `page` also return the first page. The `pagination.page` field in the response is **0-based**, so the second page reports `page: 1`. Use `totalPages` to stop:
+
+```typescript
+const orders = []
+for (let page = 1; ; page++) {
+  const result = await getUserDcaOrders(userAddress, { page, pageSize: 50 })
+  orders.push(...result.data)
+  if (page >= result.pagination.totalPages) break
+}
+```
+
+## getDcaOrderDetails
+
+Get one order with its execution history. See the [documentation](/typedoc/functions/_naviprotocol_astros-dca-sdk.getDcaOrderDetails.html) for details.
+
+```typescript
+import { getDcaOrderDetails } from '@naviprotocol/astros-dca-sdk'
+
+const order = await getDcaOrderDetails(orderId)
+
+console.log(order.status, `${order.totalSucceeded}/${order.orderNum}`, order.lastExecutionStatus)
+for (const fill of order.fills) {
+  console.log(fill.cycleNumber, fill.status, fill.amountIn, '→', fill.amountOut, fill.txDigest)
+}
+```
+
+`DcaOrderDetails` adds `currentCycle`, `totalSucceeded` and `lastExecutionStatus` to the order summary below.
+
+## listDcaOrders
+
+List orders across all users. See the [documentation](/typedoc/functions/_naviprotocol_astros-dca-sdk.listDcaOrders.html) for details.
+
+```typescript
+import { listDcaOrders } from '@naviprotocol/astros-dca-sdk'
+
+// With a status: an array
+const completed = await listDcaOrders({ status: 'completed' })
+
+// Without a status: an object grouped by status
+const grouped = await listDcaOrders()
+if (!Array.isArray(grouped)) {
+  console.log(grouped.active.length, grouped.completed.length, grouped.canceled.length)
+}
+```
+
+The return type is a union, so narrow it with `Array.isArray` before use. `creator` filters by order owner.
+
+## Order fields
+
+Amounts in responses are decimal strings in **whole tokens** (for example `"5.5"`), not atomic units.
+
+| Field                                               | Description                                                                                                                                    |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                                                | Order object ID.                                                                                                                               |
+| `receiptId`                                         | Receipt object ID, needed to [cancel](/dca/cancel-order). `null` for orders created before the API recorded receipts.                          |
+| `status`                                            | `active`, `completed` or `canceled`.                                                                                                           |
+| `user`                                              | Order owner.                                                                                                                                   |
+| `fromCoinType`, `fromCoinSymbol`, `fromCoinLogoURI` | Coin being sold.                                                                                                                               |
+| `toCoinType`, `toCoinSymbol`, `toCoinLogoURI`       | Coin being bought.                                                                                                                             |
+| `depositedAmount`                                   | Total deposit.                                                                                                                                 |
+| `originalAmountPerCycle`                            | Amount sold per execution.                                                                                                                     |
+| `orderNum`                                          | Total executions.                                                                                                                              |
+| `gap`                                               | Interval, `{ value, unit }`.                                                                                                                   |
+| `cliff`                                             | Delay before the first execution, `{ value, unit }`.                                                                                           |
+| `priceOutPerIn`, `priceInPerOut`                    | The order's price limits as `{ min, max }`. Empty when the order has no price range.                                                           |
+| `progress`                                          | `{ succeededInput, depositedInput, percentage }`; `percentage` is a fraction from 0 to 1.                                                      |
+| `fills`                                             | Executions: `cycleNumber`, `status`, `amountIn`, `amountOut`, `protocolFeeCharged`, `priceOutPerIn`, `priceInPerOut`, `txDigest`, `createdAt`. |
+| `createTxDigest`, `cancelTxDigest`                  | Digests of the create and cancel transactions.                                                                                                 |
+| `createdAt`, `updatedAt`                            | ISO 8601 timestamps.                                                                                                                           |
+
+## API endpoint
+
+All three functions call `https://open-aggregator-api.naviprotocol.io`. Override it per call: `baseUrl` in the options of `getUserDcaOrders` and `listDcaOrders`, or the second argument of `getDcaOrderDetails`.
+
+```typescript
+await getUserDcaOrders(userAddress, { baseUrl: 'https://your-test-api.example.com' })
+await getDcaOrderDetails(orderId, 'https://your-test-api.example.com')
+```
+
+The functions return the API response body unchanged and let request errors (for example an HTTP 404 for an unknown order) propagate from axios.

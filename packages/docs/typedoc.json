@@ -2,6 +2,7 @@
   "entryPoints": [
     "../astros-aggregator-sdk",
     "../astros-bridge-sdk",
+    "../astros-dca-sdk",
     "../lending",
     "../vault",
     "../wallet-client"

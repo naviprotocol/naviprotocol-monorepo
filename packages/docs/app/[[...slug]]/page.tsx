@@ -47,7 +47,8 @@ export async function generateStaticParams() {
 
 const faviconMap = {
   swap: '/astros-favicon.svg',
-  bridge: '/astros-favicon.svg'
+  bridge: '/astros-favicon.svg',
+  dca: '/astros-favicon.svg'
 } as { [key in string]: string }
 
 export async function generateMetadata(props: {

@@ -1,0 +1,35 @@
+---
+title: Cancel Order
+---
+
+Build a transaction that cancels an active order and returns the unspent input. See the [documentation](/typedoc/functions/_naviprotocol_astros-dca-sdk.cancelDcaOrder.html) for details.
+
+## cancelDcaOrder
+
+```typescript
+import { cancelDcaOrder, getUserDcaOrders } from '@naviprotocol/astros-dca-sdk'
+
+const { data } = await getUserDcaOrders(userAddress, { status: 'active' })
+const order = data[0]
+if (!order.receiptId) throw new Error('This order has no receipt ID recorded')
+
+const tx = await cancelDcaOrder(
+  { fromCoinType: order.fromCoinType, toCoinType: order.toCoinType },
+  order.receiptId,
+  userAddress // receives the remaining input coin
+)
+
+// Sign and execute `tx` with the wallet that owns the receipt.
+```
+
+`cancelDcaOrder(params, receiptId, ownerAddress, dcaOptions?)` calls `order_registry::cancel_order` with the receipt, turns the remaining input balance into a coin and transfers it to `ownerAddress`. Output from executions that already filled was sent to the owner when each execution ran, so cancelling returns only the input that has not been sold yet.
+
+| Argument              | Description                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------- |
+| `params.fromCoinType` | The order's input coin type.                                                                |
+| `params.toCoinType`   | The order's output coin type. Required by the SDK's validation.                             |
+| `receiptId`           | The order's receipt object ID, from `receiptId` in any [query response](/dca/query-orders). |
+| `ownerAddress`        | Address that receives the returned coin.                                                    |
+| `dcaOptions`          | Optional contract overrides for [test deployments](/dca/create-order#test-deployments).     |
+
+Only the receipt's owner can sign this transaction: the receipt is an owned object. The function throws `receiptId is required…` when `receiptId` is empty and `fromCoinType and toCoinType are required` when either type is missing.
