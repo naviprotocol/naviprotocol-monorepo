@@ -42,8 +42,8 @@
     "test:e2e:stage": "node e2e/stage.mjs"
   },
   "dependencies": {
-    "@naviprotocol/lending": "2.2.0",
-    "@naviprotocol/astros-aggregator-sdk": "2.0.9",
+    "@naviprotocol/lending": "workspace:*",
+    "@naviprotocol/astros-aggregator-sdk": "workspace:*",
     "bignumber.js": "9.1.2"
   },
   "peerDependencies": {
