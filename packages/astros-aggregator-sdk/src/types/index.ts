@@ -11,6 +11,7 @@ import type {
   TransactionObjectArgument as TransactionObjectArgumentType,
   TransactionResult as TransactionResultType
 } from '@mysten/sui/transactions'
+import type { OriginLookup } from '../libs/Aggregator/routeContracts'
 
 export type SingleCoinTransactionResult = TransactionResultType &
   readonly [TransactionObjectArgumentType]
@@ -140,6 +141,7 @@ export enum Dex {
   CETUS_DLMM = 'cetusDlmm',
   /** AlphaFi liquid staking (SUI <-> stSUI) */
   ALPHAFI = 'alphafi',
+  /** SpringSui liquid staking (SUI <-> Suilend LSTs: sSUI, xSUI, lofiSUI, ...) */
   SPRINGSUI = 'springSui',
   /** Haedal WAL liquid staking (WAL -> haWAL only) */
   HAWAL = 'haWal',
@@ -257,6 +259,13 @@ export type SwapOptions = {
   serviceFee?: FeeOption
   /** Slippage tolerance as a ratio (e.g., 0.01 for 1%). Only used in swapPTB, not in getQuote. If provided, it will be used to calculate minAmountOut instead of using the minAmountOut parameter. */
   slippage?: number
+  /**
+   * Lineage lookup for contract addresses delivered with the route (`quote.contracts`). Defaults to
+   * the public mainnet fullnode; production apps should pass their own node, e.g.
+   * `originLookupFromGrpcClient(suiGrpcClient)`. Only called when the router delivers a package
+   * that differs from the built-in one.
+   */
+  routeContractLookup?: OriginLookup
   /** Optional NAVI service endpoints used by SDK-internal API calls. */
   services?: {
     naviOpenApi?: {

@@ -3,15 +3,18 @@
  *
  * When a protocol upgrades its package, the router API can tell the SDK which package to call,
  * so an address-only upgrade no longer needs an SDK release. The SDK only accepts a delivered
- * package when all of these hold, per DEX; otherwise it silently uses the built-in address:
+ * package when all of these hold, per DEX; otherwise it uses the built-in address and warns:
  *   1. the DEX is in OVERRIDABLE below (which config key it replaces, which lineages are official);
  *   2. the address is a well-formed 32-byte id;
  *   3. `api` equals the call interface this SDK knows how to build (a signature change bumps it);
  *   4. it is the built-in address (no lookup), or its on-chain original id is one of the official
  *      lineages. Only the holder of a protocol's UpgradeCap can publish a package with that
  *      original id, so a tampered response cannot point the swap at someone else's code.
+ *   5. when the lookup reports package versions, it is not older than the built-in package.
  * Lookups only happen while the router is ahead of this SDK (address != built-in), are cached per
- * address, time out after LOOKUP_TIMEOUT_MS and fall back on any error.
+ * address, time out after LOOKUP_TIMEOUT_MS (the request is aborted) and fall back on any error;
+ * a failed lookup is not retried for FAILURE_TTL_MS. Pass your own node with
+ * `swapOptions.routeContractLookup` (see originLookupFromGrpcClient) or setRouteContractLookup.
  */
 import { SuiGrpcClient } from '@mysten/sui/grpc'
 import { AggregatorConfig } from './config'
@@ -125,21 +128,59 @@ export const OVERRIDABLE: Record<string, { key: ConfigKey; api: number; origins:
 
 const PACKAGE_RE = /^0x[0-9a-f]{64}$/
 const LOOKUP_TIMEOUT_MS = 5_000
+/** A failed lookup is not retried for this long, so a dead or rate-limited node costs one timeout, not one per swap */
+const FAILURE_TTL_MS = 60_000
 const DEFAULT_GRPC_URL = 'https://fullnode.mainnet.sui.io:443'
 
-/** Resolves a package id to its original id; injectable for tests and for callers with their own node */
-export type OriginLookup = (packageId: string) => Promise<string>
+/** What a lineage lookup returns for a package: its original id and, when known, its version */
+export type PackageLineage = { originalId: string; version?: bigint | number | string }
+
+/**
+ * Resolves a package id to its original id (a plain string) or to `{ originalId, version }`.
+ * With a version for both the delivered and the built-in package, a delivered package older than
+ * the built-in one is rejected. `signal` aborts when the lookup times out.
+ * Injectable for tests and for callers with their own node; see originLookupFromGrpcClient.
+ */
+export type OriginLookup = (
+  packageId: string,
+  signal?: AbortSignal
+) => Promise<string | PackageLineage>
+
+/** The part of a SuiGrpcClient used for lineage lookups */
+export type PackageServiceClient = {
+  movePackageService: {
+    getPackage(
+      input: { packageId: string },
+      options?: { abort?: AbortSignal }
+    ): PromiseLike<{
+      response: { package?: { originalId?: string; version?: bigint } }
+    }>
+  }
+}
+
+/**
+ * Builds an OriginLookup on your own Sui gRPC client (for example the SuiGrpcClient your app already
+ * uses), so lineage checks do not depend on the public fullnode. Pass it as
+ * `swapOptions.routeContractLookup`, or globally with setRouteContractLookup.
+ */
+export function originLookupFromGrpcClient(client: PackageServiceClient): OriginLookup {
+  return async (packageId, signal) => {
+    const { response } = await client.movePackageService.getPackage(
+      { packageId },
+      { abort: signal }
+    )
+    const originalId = response.package?.originalId
+    if (!originalId) throw new Error(`no package ${packageId}`)
+    return { originalId, version: response.package?.version }
+  }
+}
 
 let defaultLookup: OriginLookup | undefined
 function getDefaultLookup(): OriginLookup {
   if (!defaultLookup) {
-    const client = new SuiGrpcClient({ network: 'mainnet', baseUrl: DEFAULT_GRPC_URL })
-    defaultLookup = async (packageId) => {
-      const { response } = await client.movePackageService.getPackage({ packageId })
-      const originalId = response.package?.originalId
-      if (!originalId) throw new Error(`no package ${packageId}`)
-      return originalId
-    }
+    defaultLookup = originLookupFromGrpcClient(
+      new SuiGrpcClient({ network: 'mainnet', baseUrl: DEFAULT_GRPC_URL })
+    )
   }
   return defaultLookup
 }
@@ -147,45 +188,78 @@ function getDefaultLookup(): OriginLookup {
 /**
  * Use your own node (or a test double) for lineage lookups. Pass undefined to restore the public
  * mainnet fullnode. Only called while the router delivers a package that differs from the built-in one.
+ * `swapOptions.routeContractLookup` takes precedence for a single swap.
  */
 export function setRouteContractLookup(lookup?: OriginLookup) {
   defaultLookup = lookup
-  originCache.clear()
+  lineageCache.clear()
 }
 
-/** Verified lineage per package id; failures are not cached so the next swap retries */
-const originCache = new Map<string, Promise<string>>()
+type Lineage = { originalId: string; version?: bigint }
 
-function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+/** Verified lineage per package id (immutable on chain, so successes are kept) */
+const lineageCache = new Map<string, Promise<Lineage>>()
+/** Per lookup: package id -> time until which a failed lookup is not retried */
+const failedUntil = new WeakMap<OriginLookup, Map<string, number>>()
+
+function withTimeout<T>(run: (signal: AbortSignal) => Promise<T>, ms: number): Promise<T> {
+  const controller = new AbortController()
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error(`timed out after ${ms}ms`)), ms)
-    p.then(
-      (v) => {
-        clearTimeout(timer)
-        resolve(v)
-      },
-      (e) => {
-        clearTimeout(timer)
-        reject(e)
-      }
-    )
+    const timer = setTimeout(() => {
+      controller.abort()
+      reject(new Error(`timed out after ${ms}ms`))
+    }, ms)
+    // Called inside the promise chain, so a lookup that throws synchronously falls back like a rejected one.
+    Promise.resolve()
+      .then(() => run(controller.signal))
+      .then(
+        (v) => {
+          clearTimeout(timer)
+          resolve(v)
+        },
+        (e) => {
+          clearTimeout(timer)
+          reject(e)
+        }
+      )
   })
 }
 
-async function originOf(packageId: string, lookup: OriginLookup): Promise<string | null> {
-  let p = originCache.get(packageId)
+function toLineage(value: unknown): Lineage {
+  const raw =
+    typeof value === 'string'
+      ? { originalId: value }
+      : value && typeof value === 'object'
+        ? (value as PackageLineage)
+        : undefined
+  if (!raw || typeof raw.originalId !== 'string') throw new Error('lookup returned no package id')
+  let version: bigint | undefined
+  try {
+    version = raw.version === undefined || raw.version === null ? undefined : BigInt(raw.version)
+  } catch {
+    version = undefined
+  }
+  return { originalId: raw.originalId.toLowerCase(), version }
+}
+
+async function lineageOf(packageId: string, lookup: OriginLookup): Promise<Lineage | null> {
+  let failures = failedUntil.get(lookup)
+  if (!failures) failedUntil.set(lookup, (failures = new Map()))
+  const until = failures.get(packageId)
+  if (until !== undefined) {
+    if (Date.now() < until) return null
+    failures.delete(packageId)
+  }
+  let p = lineageCache.get(packageId)
   if (!p) {
-    // Called inside the promise chain, so a lookup that throws synchronously or resolves to
-    // something other than an id falls back like a rejected one.
-    const looked = Promise.resolve()
-      .then(() => lookup(packageId))
-      .then((origin) => {
-        if (typeof origin !== 'string') throw new Error('lookup returned no package id')
-        return origin
-      })
-    p = withTimeout(looked, LOOKUP_TIMEOUT_MS)
-    originCache.set(packageId, p)
-    p.catch(() => originCache.delete(packageId))
+    p = withTimeout((signal) => lookup(packageId, signal), LOOKUP_TIMEOUT_MS).then(toLineage)
+    const pending = p
+    lineageCache.set(packageId, pending)
+    pending.catch(() => {
+      // Only drop our own entry: setRouteContractLookup may have replaced it meanwhile.
+      if (lineageCache.get(packageId) === pending) lineageCache.delete(packageId)
+      failures!.set(packageId, Date.now() + FAILURE_TTL_MS)
+    })
   }
   try {
     return await p
@@ -236,9 +310,17 @@ export async function resolveRouteContracts(
       if (!PACKAGE_RE.test(pkg)) return fallback('malformed_package')
       if (item.api !== rule.api) return fallback(`unsupported_api_${item.api}`)
       if (pkg === builtin) return decisions.push({ dex, used: 'delivered', package: pkg })
-      const origin = await originOf(pkg, lookup)
-      if (origin === null) return fallback('lookup_failed')
-      if (!rule.origins.includes(origin.toLowerCase())) return fallback('foreign_lineage')
+      const delivered = await lineageOf(pkg, lookup)
+      if (delivered === null) return fallback('lookup_failed')
+      if (!rule.origins.includes(delivered.originalId)) return fallback('foreign_lineage')
+      // Same lineage is not enough: an older version of it may lack fixes or abort on chain.
+      // Compare with the built-in package when the lookup reports versions.
+      if (delivered.version !== undefined) {
+        const current = await lineageOf(builtin, lookup)
+        if (current === null) return fallback('lookup_failed')
+        if (current.version !== undefined && delivered.version < current.version)
+          return fallback('older_than_builtin')
+      }
       overrides.set(dex, { [rule.key]: pkg } as Partial<typeof AggregatorConfig>)
       decisions.push({ dex, used: 'delivered', package: pkg })
     })
