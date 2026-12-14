@@ -1,4 +1,5 @@
-// Builds Multiply, installs its tarball with published dependencies, then runs public API E2E.
+// Builds Multiply, packs it with pnpm (workspace:* becomes the published version), installs
+// the tarball with published dependencies, then runs public API E2E.
 // No credentials, signing or broadcast code exists in this runner.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -32,7 +33,9 @@ const packages = []
 for (const name of names) {
   const folder = path.join(root, 'packages', name)
   const pkg = JSON.parse(await readFile(path.join(folder, 'package.json'), 'utf8'))
-  run('npm', ['pack', '--ignore-scripts', '--pack-destination', bundle], folder)
+  // pnpm pack rewrites workspace:* to the workspace version; npm pack would keep the
+  // specifier and the consumer install would fail with EUNSUPPORTEDPROTOCOL.
+  run('pnpm', ['pack', '--pack-destination', bundle], folder)
   const filename = `naviprotocol-${name}-${pkg.version}.tgz`
   const file = path.join(bundle, filename)
   const sha256 = createHash('sha256')
