@@ -72,6 +72,8 @@ Comprehensive Wallet Client SDK that provides a unified interface for DeFi opera
 4. Push to the branch (`git push origin feat/amazing-feature`)
 5. Open a Pull Request
 
+Maintainers: see [RELEASING.md](./RELEASING.md) for releases and test packages.
+
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details
