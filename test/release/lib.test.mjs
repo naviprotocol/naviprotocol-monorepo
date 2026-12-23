@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   assertPublishable,
   fetchPublishedVersions,
+  pendingPackages,
+  pinInternalDependencies,
   previewVersion,
   selectPackages,
   sortByDependencies
@@ -45,10 +47,59 @@ describe('fetchPublishedVersions', () => {
     expect(fetch).toHaveBeenCalledTimes(3)
   })
 
-  it('explains that a new package needs a first manual publish', async () => {
+  it('returns nothing for a package that does not exist', async () => {
     const fetch = vi.fn(async () => json({ error: 'Not found' }, 404))
-    await expect(read(fetch)).rejects.toThrow('does not exist on npm yet')
+    expect(await read(fetch)).toEqual(new Set())
     expect(fetch).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('pendingPackages', () => {
+  const bridge = pkg('astros-bridge-sdk', '2.3.0')
+  const published = new Map([[bridge.name, new Set(['2.2.0', '2.3.0'])]])
+  const pending = (previous) =>
+    pendingPackages([bridge], published, new Map([[bridge.name, previous]]))
+
+  it('includes a package whose changeset leads to a version npm already has', () => {
+    expect(pending('2.2.0')).toEqual(new Set([bridge.name]))
+  })
+
+  it('leaves out a published package without a changeset', () => {
+    expect(pending('2.3.0')).toEqual(new Set())
+  })
+
+  it('includes a version npm does not have, and a package npm does not know', () => {
+    const bumped = pkg('lending', '2.3.0')
+    const created = pkg('new-sdk', '0.1.0')
+    const packages = [bumped, created]
+    const versions = new Map(packages.map(({ name, version }) => [name, version]))
+    const onNpm = new Map([
+      [bumped.name, new Set(['2.2.2'])],
+      [created.name, new Set()]
+    ])
+    expect(pendingPackages(packages, onNpm, versions)).toEqual(new Set([bumped.name, created.name]))
+  })
+})
+
+describe('pinInternalDependencies', () => {
+  it('pins only the packages published together', () => {
+    const manifest = {
+      dependencies: {
+        '@naviprotocol/lending': 'workspace:^',
+        '@naviprotocol/vault': 'workspace:^',
+        axios: '^1.0.0'
+      },
+      peerDependencies: { '@naviprotocol/lending': 'workspace:~' }
+    }
+    pinInternalDependencies(manifest, new Set(['@naviprotocol/lending', 'axios']))
+    expect(manifest).toEqual({
+      dependencies: {
+        '@naviprotocol/lending': 'workspace:*',
+        '@naviprotocol/vault': 'workspace:^',
+        axios: '^1.0.0'
+      },
+      peerDependencies: { '@naviprotocol/lending': 'workspace:*' }
+    })
   })
 })
 
@@ -60,27 +111,23 @@ describe('selectPackages', () => {
     '@naviprotocol/astros-aggregator-sdk': 'workspace:*'
   })
   const all = [aggregator, lending, multiply]
-  const published = new Map([
-    [lending.name, new Set(['2.2.2'])],
-    [aggregator.name, new Set(['2.0.12'])],
-    [multiply.name, new Set(['0.3.2'])]
-  ])
+  const pending = new Set([lending.name])
 
-  it('defaults to the versions npm does not have', () => {
-    expect(names(selectPackages(all, published))).toEqual(['lending'])
+  it('defaults to the pending packages', () => {
+    expect(names(selectPackages(all, pending))).toEqual(['lending'])
   })
 
-  it('adds unpublished internal dependencies of the requested package, and only those', () => {
-    expect(names(selectPackages(all, published, ['multiply']))).toEqual(['lending', 'multiply'])
+  it('adds pending internal dependencies of the requested package, and only those', () => {
+    expect(names(selectPackages(all, pending, ['multiply']))).toEqual(['lending', 'multiply'])
   })
 
   it('accepts full names and "all"', () => {
-    expect(names(selectPackages(all, published, [aggregator.name]))).toEqual([aggregator.dir])
-    expect(selectPackages(all, published, ['all'])).toEqual(all)
+    expect(names(selectPackages(all, pending, [aggregator.name]))).toEqual([aggregator.dir])
+    expect(selectPackages(all, pending, ['all'])).toEqual(all)
   })
 
   it('rejects unknown packages', () => {
-    expect(() => selectPackages(all, published, ['landing'])).toThrow('Unknown package "landing"')
+    expect(() => selectPackages(all, pending, ['landing'])).toThrow('Unknown package "landing"')
   })
 })
 

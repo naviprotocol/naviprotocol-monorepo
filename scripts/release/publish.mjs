@@ -51,11 +51,23 @@ if (tarballs.length === 0) throw new Error(`No tarballs in ${dir}`)
 
 // Check everything before publishing anything: npm versions cannot be taken back.
 for (const { manifest } of tarballs) assertPublishable(manifest, { channel, trustedPackages })
+const onNpm = new Map(
+  await Promise.all(
+    tarballs.map(async ({ manifest: { name } }) => [name, await fetchPublishedVersions(name)])
+  )
+)
+const missing = [...onNpm.keys()].filter((name) => onNpm.get(name).size === 0)
+if (missing.length > 0 && !values['dry-run']) {
+  throw new Error(
+    `Not on npm yet: ${missing.join(', ')}. Trusted publishing cannot create a package: publish ` +
+      'its first version by hand, then add its trusted publisher (see RELEASING.md)'
+  )
+}
 
 const published = []
 for (const { path, manifest } of sortByDependencies(tarballs)) {
   const id = `${manifest.name}@${manifest.version}`
-  if ((await fetchPublishedVersions(manifest.name)).has(manifest.version)) {
+  if (onNpm.get(manifest.name).has(manifest.version)) {
     console.log(`Skipping ${id}: already on npm`)
     continue
   }

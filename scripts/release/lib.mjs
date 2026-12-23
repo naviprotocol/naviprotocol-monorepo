@@ -8,6 +8,8 @@ const REGISTRY = (process.env.NPM_CONFIG_REGISTRY ?? 'https://registry.npmjs.org
 )
 export const CHANNELS = ['release', 'preview']
 
+const DEPENDENCY_FIELDS = ['dependencies', 'optionalDependencies', 'peerDependencies']
+
 const STABLE_VERSION = /^\d+\.\d+\.\d+$/
 const PREVIEW_VERSION = /^\d+\.\d+\.\d+-preview\.\d{14}\.[0-9a-z]+$/
 
@@ -34,8 +36,8 @@ export function readJson(file) {
 }
 
 /**
- * Every version of `name` on npm. Anything but a definite answer throws: reading an outage as
- * "not published" would publish the wrong set of packages.
+ * Every version of `name` on npm, none if the package does not exist. Anything but a definite
+ * answer throws: reading an outage as "not published" would publish the wrong set of packages.
  */
 export async function fetchPublishedVersions(
   name,
@@ -56,12 +58,7 @@ export async function fetchPublishedVersions(
       lastError = error
       continue
     }
-    if (response.status === 404) {
-      throw new Error(
-        `${name} does not exist on npm yet. Trusted publishing cannot create a package: ` +
-          `publish the first version by hand, then configure its trusted publisher (see RELEASING.md)`
-      )
-    }
+    if (response.status === 404) return new Set()
     if (body?.versions && Object.keys(body.versions).length > 0) {
       return new Set(Object.keys(body.versions))
     }
@@ -74,26 +71,50 @@ export async function fetchPublishedVersions(
 
 /** Names of the monorepo packages that `manifest` needs at install time. */
 export function internalDependencies(manifest, names) {
-  const dependencies = {
-    ...manifest.dependencies,
-    ...manifest.optionalDependencies,
-    ...manifest.peerDependencies
-  }
+  const dependencies = Object.assign({}, ...DEPENDENCY_FIELDS.map((field) => manifest[field]))
   return Object.keys(dependencies).filter((name) => names.has(name))
 }
 
 /**
- * Packages to publish. Without `requested`: every package whose version is not on npm.
- * With it: those packages, plus the internal dependencies that npm does not have yet, since the
- * published manifest would otherwise point at a version nobody can install.
+ * Makes `manifest` depend on exactly the packages in `names` that are published with it. A range
+ * such as `^2.3.0-preview.1` would also accept a later preview built from another branch.
  */
-export function selectPackages(packages, published, requested = []) {
+export function pinInternalDependencies(manifest, names) {
+  for (const field of DEPENDENCY_FIELDS) {
+    for (const [name, range] of Object.entries(manifest[field] ?? {})) {
+      // pnpm pack turns workspace:* into the exact version.
+      if (names.has(name) && range.startsWith('workspace:')) manifest[field][name] = 'workspace:*'
+    }
+  }
+}
+
+/**
+ * Names of the packages with something to publish: the version is not on npm, or a changeset just
+ * changed it from `previousVersions`. The second case matters when npm already has the version the
+ * changeset leads to, for example because a release was never committed back.
+ */
+export function pendingPackages(packages, published, previousVersions) {
+  return new Set(
+    packages
+      .filter(
+        ({ name, version }) =>
+          !published.get(name).has(version) || version !== previousVersions.get(name)
+      )
+      .map(({ name }) => name)
+  )
+}
+
+/**
+ * Packages to publish. Without `requested`: every pending package. With it: those packages, plus
+ * their pending internal dependencies, since the published manifest would otherwise point at a
+ * version that nobody can install or that lacks the changes.
+ */
+export function selectPackages(packages, pending, requested = []) {
   const byName = new Map(packages.map((pkg) => [pkg.name, pkg]))
-  const isUnpublished = (pkg) => !published.get(pkg.name).has(pkg.version)
 
   let initial
   if (requested.length === 0) {
-    initial = packages.filter(isUnpublished)
+    initial = packages.filter(({ name }) => pending.has(name))
   } else if (requested.includes('all')) {
     initial = packages
   } else {
@@ -111,7 +132,7 @@ export function selectPackages(packages, published, requested = []) {
   // A Set visits entries added during iteration, so this follows transitive dependencies too.
   for (const name of selected) {
     for (const dependency of internalDependencies(byName.get(name).manifest, byName)) {
-      if (isUnpublished(byName.get(dependency))) selected.add(dependency)
+      if (pending.has(dependency)) selected.add(dependency)
     }
   }
   return packages.filter(({ name }) => selected.has(name))

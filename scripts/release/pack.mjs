@@ -12,6 +12,8 @@ import { parseArgs } from 'node:util'
 import {
   assertChannel,
   fetchPublishedVersions,
+  pendingPackages,
+  pinInternalDependencies,
   previewVersion,
   readPublicPackages,
   selectPackages
@@ -37,6 +39,7 @@ if (channel === 'release' && requested.length > 0) {
 
 const run = (command, args) => execFileSync(command, args, { cwd: root, stdio: 'inherit' })
 
+const previousVersions = new Map(readPublicPackages(root).map((pkg) => [pkg.name, pkg.version]))
 // Apply pending changesets first, so a preview is numbered after the version it will become.
 if (channel === 'preview') run('pnpm', ['changeset', 'version'])
 
@@ -44,7 +47,8 @@ const packages = readPublicPackages(root)
 const published = new Map(
   await Promise.all(packages.map(async ({ name }) => [name, await fetchPublishedVersions(name)]))
 )
-const selected = selectPackages(packages, published, requested)
+const pending = pendingPackages(packages, published, previousVersions)
+const selected = selectPackages(packages, pending, requested)
 
 if (selected.length === 0 && channel === 'preview') {
   throw new Error(
@@ -58,9 +62,11 @@ if (channel === 'preview') {
     .toString()
     .trim()
   const now = new Date()
+  const names = new Set(selected.map(({ name }) => name))
   for (const pkg of selected) {
     pkg.version = previewVersion(pkg.version, published.get(pkg.name), { commit, now })
     pkg.manifest.version = pkg.version
+    pinInternalDependencies(pkg.manifest, names)
     writeFileSync(join(pkg.path, 'package.json'), `${JSON.stringify(pkg.manifest, null, 2)}\n`)
   }
 }

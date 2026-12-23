@@ -56,7 +56,8 @@ npm trust github @naviprotocol/<package> --repo naviprotocol/naviprotocol-monore
 of the package right after configuring it.
 
 A new package has to exist on npm first: publish its first version by hand, then add its trusted
-publisher.
+publisher. Do this before merging the package, because a release that includes it fails before
+publishing anything.
 
 If publishing fails with `ENEEDAUTH`, npm refused the OIDC exchange. The log line starting with
 `oidc` has the reason, usually a trusted publisher that is missing, expired, or does not match.

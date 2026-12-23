@@ -34,9 +34,10 @@ env:
   CHANNEL: ${{ inputs.channel || 'release' }}
 
 concurrency:
-  # Releases queue up; a preview never waits for a release that is pending approval.
+  # Releases run one at a time and all of them wait their turn; by default GitHub cancels a waiting
+  # run when a newer one arrives, which would lose its version. Previews never wait.
   group: publish-${{ inputs.channel == 'preview' && github.run_id || 'release' }}
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   # Runs code from the branch, so it gets no credentials and shares no cache with other workflows.
