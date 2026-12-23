@@ -5,14 +5,16 @@
 //
 // Safe to run again after a partial failure: versions already on npm are skipped.
 import { execFileSync } from 'node:child_process'
-import { appendFileSync, readdirSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { appendFileSync, mkdirSync, mkdtempSync, readdirSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import {
   assertChannel,
   assertPublishable,
   fetchPublishedVersions,
+  readJson,
   readPublicPackages,
   sortByDependencies
 } from './lib.mjs'
@@ -33,12 +35,17 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const dir = resolve(values.dir)
 const trustedPackages = readPublicPackages(root)
 
+// Unpack like npm does, ignoring the name of the top directory, and publish the result. Publishing
+// the tarball itself would let one with two package.json files show npm a different one.
+const unpacked = mkdtempSync(join(tmpdir(), 'publish-'))
 const tarballs = readdirSync(dir)
   .filter((file) => file.endsWith('.tgz'))
   .map((file) => {
-    const path = join(dir, file)
-    const manifest = JSON.parse(execFileSync('tar', ['-xzOf', path, 'package/package.json']))
-    return { path, manifest }
+    // Without the extension: npm takes a path ending in .tgz for a file.
+    const path = join(unpacked, basename(file, '.tgz'))
+    mkdirSync(path)
+    execFileSync('tar', ['-xzf', join(dir, file), '-C', path, '--strip-components=1'])
+    return { path, manifest: readJson(join(path, 'package.json')) }
   })
 if (tarballs.length === 0) throw new Error(`No tarballs in ${dir}`)
 

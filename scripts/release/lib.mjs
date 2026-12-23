@@ -150,6 +150,12 @@ export function assertPublishable(manifest, { channel, trustedPackages }) {
   if (channel === 'release' && version !== trusted.version) {
     throw new Error(`${name}@${version} does not match package.json (${trusted.version})`)
   }
+  // npm lets these fields override the dist-tag and registry that publish.mjs asks for.
+  const { access, ...overrides } = manifest.publishConfig ?? {}
+  if ('tag' in manifest) overrides.tag = manifest.tag
+  if (Object.keys(overrides).length > 0) {
+    throw new Error(`${name}@${version} overrides publish settings: ${JSON.stringify(overrides)}`)
+  }
   for (const [dependency, range] of Object.entries(manifest.dependencies ?? {})) {
     if (range.startsWith('workspace:')) {
       throw new Error(`${name}@${version} still depends on ${dependency}@${range}`)

@@ -134,6 +134,19 @@ describe('assertPublishable', () => {
     expect(() => check('release', '2.3.0', { name: '@naviprotocol/docs' })).toThrow('not a public')
   })
 
+  it.each([
+    ['tag', { tag: 'latest' }],
+    ['publishConfig.tag', { publishConfig: { access: 'public', tag: 'latest' } }],
+    ['publishConfig.registry', { publishConfig: { registry: 'https://example.com/' } }]
+  ])('rejects a manifest that overrides publish settings through %s', (_, extra) => {
+    const version = '2.3.1-preview.20261210033921.9066d28'
+    expect(() => check('preview', version, extra)).toThrow('overrides publish settings')
+  })
+
+  it('accepts the publishConfig our packages use', () => {
+    expect(() => check('release', '2.3.0', { publishConfig: { access: 'public' } })).not.toThrow()
+  })
+
   it('rejects an unresolved workspace range', () => {
     const dependencies = { '@naviprotocol/vault': 'workspace:*' }
     expect(() => check('release', '2.3.0', { dependencies })).toThrow('workspace:*')
