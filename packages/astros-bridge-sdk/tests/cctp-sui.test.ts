@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const pending = vi.hoisted(() => ({ registerPendingBurn: vi.fn(async () => true) }))
 vi.mock('../src/providers/cctp/pending', () => pending)
+import { MLDSA65Keypair } from '@mysten/sui/keypairs/mldsa65'
 import { Transaction, TransactionDataBuilder } from '@mysten/sui/transactions'
 import { SUI_DENY_LIST_OBJECT_ID, toBase64 } from '@mysten/sui/utils'
+import { verifyTransactionSignature } from '@mysten/sui/verify'
 import { buildCctpSuiBurn, burnFromSui } from '../src/providers/cctp/sui'
 import { getCctpChain, SUI_STABLECOIN_HANDLER_ORIGINAL } from '../src/providers/cctp/constants'
 import type { CctpBurnParams } from '../src/providers/cctp/index'
@@ -209,6 +211,29 @@ describe('burnFromSui', () => {
       digest: 'DIGEST',
       include: { effects: true }
     })
+  })
+
+  it('submits the ML-DSA-65 signature of a post-quantum wallet unchanged', async () => {
+    const keypair = MLDSA65Keypair.generate()
+    vi.mocked(Transaction.prototype.build).mockRestore()
+    const tx = new Transaction()
+    tx.setSender(keypair.toSuiAddress())
+    tx.setGasPrice(1000)
+    tx.setGasBudget(10_000_000)
+    tx.setGasPayment([
+      { objectId: '0x1', version: '1', digest: '11111111111111111111111111111111' }
+    ])
+    const bytes = await tx.build()
+    vi.spyOn(Transaction.prototype, 'build').mockResolvedValue(bytes)
+    signTransaction.mockResolvedValue(await keypair.signTransaction(bytes))
+
+    await expect(burnFromSui(params())).resolves.toBe('DIGEST')
+
+    const [{ transaction, signatures }] = provider.executeTransaction.mock.calls[0]
+    const publicKey = await verifyTransactionSignature(transaction, signatures[0], {
+      address: keypair.toSuiAddress()
+    })
+    expect(publicKey.flag()).toBe(0x07)
   })
 
   it("ignores preswapRouting: 'mayan' (CCTP only takes USDC, no pre-swap)", async () => {

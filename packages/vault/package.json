@@ -1,6 +1,6 @@
 {
   "name": "@naviprotocol/vault",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Unified Vault SDK",
   "license": "MIT",
   "homepage": "https://sdk.naviprotocol.io/vault",
@@ -56,7 +56,7 @@
     "typedoc": "typedoc"
   },
   "devDependencies": {
-    "@mysten/sui": "2.20.2",
+    "@mysten/sui": "2.39.1",
     "@types/node": "22.7.5",
     "tsconfig-paths": "4.2.0",
     "typescript": "5.8.3",

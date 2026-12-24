@@ -168,24 +168,23 @@ describe('GraphQL capability guard', () => {
 })
 
 describe('NaviSuiClientOptions', () => {
-  it('passes grpc.headers as grpc-web metadata for private providers', () => {
+  it('sends grpc.headers with every request to a private provider', async () => {
+    const fetch = vi.fn(async () => new Response(null, { status: 503 }))
     const bundle = createNaviSuiClientBundle({
       network: 'mainnet',
       grpc: {
         url: 'https://grpc.example',
         headers: {
           'x-token': 'redacted'
-        }
+        },
+        fetch
       }
     })
 
-    const transport = (bundle.grpc as any).stateService?._transport
+    await expect((bundle.grpc as any).core.getReferenceGasPrice()).rejects.toThrow()
 
-    expect(transport?.defaultOptions).toMatchObject({
-      baseUrl: 'https://grpc.example',
-      meta: {
-        'x-token': 'redacted'
-      }
-    })
+    const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit]
+    expect(url).toMatch(/^https:\/\/grpc\.example\//)
+    expect(new Headers(init.headers).get('x-token')).toBe('redacted')
   })
 })

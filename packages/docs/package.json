@@ -15,7 +15,7 @@
     "verify:fix": "run-p prettier:fix lint:fix"
   },
   "dependencies": {
-    "@mysten/sui": "2.20.2",
+    "@mysten/sui": "2.39.1",
     "@naviprotocol/lending": "workspace:*",
     "@naviprotocol/vault": "workspace:*",
     "fumadocs-core": "15.6.3",

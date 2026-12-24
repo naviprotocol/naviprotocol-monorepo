@@ -4,9 +4,6 @@ settings:
   autoInstallPeers: false
   excludeLinksFromLockfile: false
 
-overrides:
-  graphql: 16.8.1
-
 importers:
 
   .:
@@ -145,8 +142,8 @@ importers:
         version: 1.0.9
     devDependencies:
       '@mysten/sui':
-        specifier: 2.20.2
-        version: 2.20.2(typescript@5.8.3)
+        specifier: 2.39.1
+        version: 2.39.1(typescript@5.8.3)
       '@types/crypto-js':
         specifier: 4.2.2
         version: 4.2.2
@@ -191,8 +188,8 @@ importers:
         specifier: 15.3.0
         version: 15.3.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10)
       '@mysten/sui':
-        specifier: 2.20.2
-        version: 2.20.2(typescript@5.8.3)
+        specifier: 2.39.1
+        version: 2.39.1(typescript@5.8.3)
       '@types/node':
         specifier: 22.7.5
         version: 22.7.5
@@ -228,8 +225,8 @@ importers:
         version: 1.0.9
     devDependencies:
       '@mysten/sui':
-        specifier: 2.20.2
-        version: 2.20.2(typescript@5.8.3)
+        specifier: 2.39.1
+        version: 2.39.1(typescript@5.8.3)
       '@types/crypto-js':
         specifier: 4.2.2
         version: 4.2.2
@@ -258,8 +255,8 @@ importers:
   packages/docs:
     dependencies:
       '@mysten/sui':
-        specifier: 2.20.2
-        version: 2.20.2(typescript@5.8.3)
+        specifier: 2.39.1
+        version: 2.39.1(typescript@5.8.3)
       '@naviprotocol/lending':
         specifier: workspace:*
         version: link:../lending
@@ -332,8 +329,8 @@ importers:
         version: 4.3.0
     devDependencies:
       '@mysten/sui':
-        specifier: 2.20.2
-        version: 2.20.2(typescript@5.8.3)
+        specifier: 2.39.1
+        version: 2.39.1(typescript@5.8.3)
       '@types/lodash.camelcase':
         specifier: 4.3.9
         version: 4.3.9
@@ -366,8 +363,8 @@ importers:
         version: 9.1.2
     devDependencies:
       '@mysten/sui':
-        specifier: 2.20.2
-        version: 2.20.2(typescript@5.8.3)
+        specifier: 2.39.1
+        version: 2.39.1(typescript@5.8.3)
       '@types/node':
         specifier: 22.7.5
         version: 22.7.5
@@ -382,8 +379,8 @@ importers:
         version: link:../lending
     devDependencies:
       '@mysten/sui':
-        specifier: 2.20.2
-        version: 2.20.2(typescript@5.8.3)
+        specifier: 2.39.1
+        version: 2.39.1(typescript@5.8.3)
       '@types/node':
         specifier: 22.7.5
         version: 22.7.5
@@ -425,17 +422,17 @@ importers:
         specifier: 2.0.1
         version: 2.0.1
       '@mysten/sui':
-        specifier: 2.20.2
-        version: 2.20.2(typescript@5.8.3)
+        specifier: 2.39.1
+        version: 2.39.1(typescript@5.8.3)
       '@pythnetwork/pyth-sui-js':
         specifier: 2.2.0
         version: 2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10)
       '@suilend/sdk':
         specifier: 3.0.4
-        version: 3.0.4(@mysten/bcs@2.0.1)(@mysten/sui@2.20.2(typescript@5.8.3))(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))(@suilend/sui-fe@3.0.7(@mysten/sui@2.20.2(typescript@5.8.3)))(axios@1.13.2)(graphql@16.8.1)(typescript@5.8.3)
+        version: 3.0.4(@mysten/bcs@2.0.1)(@mysten/sui@2.39.1(typescript@5.8.3))(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))(@suilend/sui-fe@3.0.7(@mysten/sui@2.39.1(typescript@5.8.3)))(axios@1.13.2)(graphql@17.1.0)(typescript@5.8.3)
       '@suilend/sui-fe':
         specifier: 3.0.7
-        version: 3.0.7(@mysten/sui@2.20.2(typescript@5.8.3))
+        version: 3.0.7(@mysten/sui@2.39.1(typescript@5.8.3))
       '@types/node':
         specifier: 22.7.5
         version: 22.7.5
@@ -460,7 +457,7 @@ packages:
   '@0no-co/graphql.web@1.3.2':
     resolution: {integrity: sha512-Q1+pRlLhE31GOY/2c9BAEnFTNxO7Awtc6fhhEDlxyCBQ2N0IhD32cPVvPChrK9mwBNSgRdW/sF1kd2e0ojHj1Q==}
     peerDependencies:
-      graphql: 16.8.1
+      graphql: ^14.0.0 || ^15.0.0 || ^16.0.0
     peerDependenciesMeta:
       graphql:
         optional: true
@@ -468,8 +465,15 @@ packages:
   '@0no-co/graphqlsp@1.17.3':
     resolution: {integrity: sha512-4PPvxDPmbntddpgMyA3VId5/E9YGdRuuS/mW+THOvtTx/C79Pf+lN28LkNNACJrF9L7YACiAJelyOkC6LqUzvw==}
     peerDependencies:
-      graphql: 16.8.1
+      graphql: ^15.5.0 || ^16.0.0 || ^17.0.0
       typescript: ^5.0.0 || ^6.0.0
+
+  '@0no-co/graphqlsp@1.20.0':
+    resolution: {integrity: sha512-b81MgySwL/xa92fnKe4HShW+uO4MOKusqSOIvZAdXSuMvf45IMpfboItgIl1nma9I/Ud0l0GLzJX187xbOsLZg==}
+    hasBin: true
+    peerDependencies:
+      graphql: ^15.5.0 || ^16.0.0 || ^17.0.0
+      typescript: ^5.0.0 || ^6.0.0 || ^7.1.0-0
 
   '@adraffy/ens-normalize@1.10.1':
     resolution: {integrity: sha512-96Z2IP3mYmF1Xg2cDm8f1gWGf/HUVedQ3FMifV4kG/PQ4yEP51xDtRAEfhVNt5f/uzpNkZHwWQuUcu6D6K+Ekw==}
@@ -1793,12 +1797,27 @@ packages:
   '@gerrit0/mini-shiki@3.13.0':
     resolution: {integrity: sha512-mCrNvZNYNrwKer5PWLF6cOc0OEe2eKzgy976x+IT2tynwJYl+7UpHTSeXQJGijgTcoOf+f359L946unWlYRnsg==}
 
+  '@gql.tada/cli-utils@1.10.0':
+    resolution: {integrity: sha512-xQdAzM0fXlXPpYsC/FOkCqtZfGRpwAnLtM+8cGy90o0x5RkeyH0sYnXPCD8R1fVfa9UQQ8dWlXASnIUjqXoPOg==}
+    peerDependencies:
+      '@gql.tada/svelte-support': 1.0.4
+      '@gql.tada/vue-support': 1.0.4
+      graphql: ^15.5.0 || ^16.0.0 || ^17.0.0
+      typescript: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^7.1.0-0 || ^8.0.0
+    peerDependenciesMeta:
+      '@gql.tada/svelte-support':
+        optional: true
+      '@gql.tada/vue-support':
+        optional: true
+      typescript:
+        optional: true
+
   '@gql.tada/cli-utils@1.9.2':
     resolution: {integrity: sha512-cVNs4v8ewLRYJfyAsaHbiAmd5Hm+zXEMvMhBksH58ZU87d6f8crsp2CQG6QtIqnJJw1q0CBWfWTZepGWNcL3QA==}
     peerDependencies:
       '@gql.tada/svelte-support': 1.0.3
       '@gql.tada/vue-support': 1.0.3
-      graphql: 16.8.1
+      graphql: ^15.5.0 || ^16.0.0 || ^17.0.0
       typescript: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
     peerDependenciesMeta:
       '@gql.tada/svelte-support':
@@ -1809,13 +1828,22 @@ packages:
   '@gql.tada/internal@1.2.1':
     resolution: {integrity: sha512-1kPMv9KRpD6mfVwtXK+iy43U/gi4bpr4ganfhPLD0TjxpbuVJm7CtZ9wMFdwy3FjLBFN2QhwscNnL7lRPHg4vg==}
     peerDependencies:
-      graphql: 16.8.1
+      graphql: ^15.5.0 || ^16.0.0 || ^17.0.0
       typescript: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+
+  '@gql.tada/internal@1.3.1':
+    resolution: {integrity: sha512-vSyUUZth0vxAkv7Ctkv1wmtl49TWcFHuiQMm5K/lhLdmq6ECMl8h7qRPp37l0zbxRd8f4Y5UsgGpiYD2R5OTDw==}
+    peerDependencies:
+      graphql: ^15.5.0 || ^16.0.0 || ^17.0.0
+      typescript: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^7.1.0-0 || ^8.0.0
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   '@graphql-typed-document-node/core@3.2.0':
     resolution: {integrity: sha512-mB9oAsNCm9aM3/SOv4YtBMqZbYj10R7dkq8byBqxGY/ncFwhf2oQzMV+LCRlWoDSEBJ3COiR1yeDvMtsoOsuFQ==}
     peerDependencies:
-      graphql: 16.8.1
+      graphql: ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
   '@humanwhocodes/config-array@0.11.14':
     resolution: {integrity: sha512-3T8LkOmg45BV5FICb15QQMsyUSWrQ8AygVfC7ZG32zOalnqrilm018ZVCw0eapXux8FtA33q8PSRSstjee3jSg==}
@@ -2024,8 +2052,8 @@ packages:
   '@mysten/bcs@2.0.1':
     resolution: {integrity: sha512-/q1uC5Vw/RjXzR4fE9QiIwmTvRx9BstduxkR1j1Z5EbE7ZJynLkFKcJJlXRcnnEytIPcsyiR+TkQixzSbz3msQ==}
 
-  '@mysten/bcs@2.1.0':
-    resolution: {integrity: sha512-rIR/cDAqDfBDxmYEZXppN/on8gmh1OW0dYi/Bk2kMBZcYMTaBaEtEX1VR6g7HicVxuMbFAIP0/SQkdH7J9Y5dQ==}
+  '@mysten/bcs@2.1.4':
+    resolution: {integrity: sha512-ksfm0HGy82iDcuLaf4kAduaeTNqALH8D8WCdxxwU/L2Gpk4SnqoC7D8R4qMoMpCSkh56CFVG3Tme343Iz2P8PA==}
 
   '@mysten/sui.js@0.54.1':
     resolution: {integrity: sha512-TSmGIX7U9O/uS9EKIQdv7/S69KTbBhMJVelXCafJE6IJw8iB9cN9uLu0+uklkBSDrbRmLSEY70jMr3uRFjReIg==}
@@ -2036,8 +2064,8 @@ packages:
     resolution: {integrity: sha512-tH6V4BJsYi5d97MOiLoOhyldrYxkm/cu8dYV52asqh1i88HrSVMbPAJ9sVoeWN2Ju+QsJ/Go4ldSjdCkaBCyJQ==}
     engines: {node: '>=18'}
 
-  '@mysten/sui@2.20.2':
-    resolution: {integrity: sha512-yzvxhcnds6PRZd6jrTtp6AdXXfqtXPHhxR372Dejtu/4JtZYBynhdcJRZkTNGW4Gy7R/7k6VQzt7IBe4HsyHJQ==}
+  '@mysten/sui@2.39.1':
+    resolution: {integrity: sha512-cFhIn7WJcT6thzKlBO2OtqyLX5uigY/1IK0PRTa6o50Bcy0qLhacu+fjhqY7uHeXlXGrjc/kIsXs5o4KtPcieg==}
     engines: {node: '>=22'}
 
   '@mysten/utils@0.2.0':
@@ -2046,8 +2074,8 @@ packages:
   '@mysten/utils@0.3.3':
     resolution: {integrity: sha512-gVHn5toh24eXXLEyBknwwM2F/tbDgqPX0yj77KtHjuoYUallcQ9vSwGfGsAy39IcTB259Yprt/ZOEwdup+zrpA==}
 
-  '@mysten/utils@0.4.0':
-    resolution: {integrity: sha512-nHlXECBl9kE+AHF/aw5a7JVNizae8Kb71A4H18BV/sXd5/l2BaWNGWVatq05fzJo3hF78AWorDxa++1TgcBKWw==}
+  '@mysten/utils@0.4.2':
+    resolution: {integrity: sha512-K/5eBuYKxUFCrYcic1lvYvWE9OVSH581cjVjwsSJGUqPit91nZq2acUwes+B4lo98VE/CILIUeBcyEIvuNxMhA==}
 
   '@mysten/wallet-standard@0.20.0':
     resolution: {integrity: sha512-GtPDZu212uRjcKFEgYh6sOkSOIv1jhO62DqmDYQ+IyzHb2Kqa/6pzaWsKBY0Ij2FYUQPrTdo4PJuoASPbqpICw==}
@@ -2114,6 +2142,10 @@ packages:
   '@nicolo-ribaudo/eslint-scope-5-internals@5.1.1-v1':
     resolution: {integrity: sha512-54/JRvkLIzzDWshCWfuhadfrfZVPiElY8Fcgmg1HroEly/EDSszzhBAsarCux+D/kOslTRquNzuyGSmUSTTHGg==}
 
+  '@noble/ciphers@2.4.0':
+    resolution: {integrity: sha512-AnjFn0Jv92laAkvMrghlFZq4qQCIN/4DxFV/eooqtC2YTjB7kBeLMS2T9KJX4Dn+ZVXLOwK0lSgqDtx9gvxtiw==}
+    engines: {node: '>= 20.19.0'}
+
   '@noble/curves@1.2.0':
     resolution: {integrity: sha512-oYclrNgRaM9SsBUBVbb8M6DTV7ZHRTKugureoYEncY5c65HOmRzvSiTE3y5CYaPYJA/GVkrhXEoF0M3Ya9PMnw==}
 
@@ -2121,8 +2153,16 @@ packages:
     resolution: {integrity: sha512-gbKGcRUYIjA3/zCCNaWDciTMFI0dCkvou3TL8Zmy5Nc7sJ47a0jtOeZoTaMxkuqRo9cRhjOdZJXegxYE5FN/xw==}
     engines: {node: ^14.21.3 || >=16}
 
-  '@noble/curves@2.2.0':
-    resolution: {integrity: sha512-T/BoHgFXirb0ENSPBquzX0rcjXeM6Lo892a2jlYJkqk83LqZx0l1Of7DzlKJ6jkpvMrkHSnAcgb5JegL8SeIkQ==}
+  '@noble/curves@2.4.0':
+    resolution: {integrity: sha512-P4/62zrgfH33CneE3Dn4WhJVA22YUU0eR51wKIan4NVRvwsA0YnPTwWGpNbpuacSujmSFLvyzpyuR30+fbq2Ew==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/curves@2.5.0':
+    resolution: {integrity: sha512-5PmvPl+TYtKIANX9oGbLxmwjRI2LDwO4jtu5KdHZxm+jVKpRcs8BGlBj3kZjIPkYnVMyEzEzdSXHtsuhcMuidQ==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/curves@2.5.2':
+    resolution: {integrity: sha512-3bU/EFdhd0MOqZOtnbY3LleUMT4ZFoGJxSWo8vZkmDnsxcQ3iUPHJ0F9PV6nQHo3RAaAG9VGy/OJYQUCk93meQ==}
     engines: {node: '>= 20.19.0'}
 
   '@noble/hashes@1.3.2':
@@ -2133,8 +2173,20 @@ packages:
     resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
     engines: {node: ^14.21.3 || >=16}
 
-  '@noble/hashes@2.2.0':
-    resolution: {integrity: sha512-IYqDGiTXab6FniAgnSdZwgWbomxpy9FtYvLKs7wCUs2a8RkITG+DFGO1DM9cr+E3/RgADRpFjrKVaJ1z6sjtEg==}
+  '@noble/hashes@2.4.0':
+    resolution: {integrity: sha512-X5XaVWZIBCT7HHZGm5I7ZQXDwLG+bGXuSrMQAW+7Zvl87h1kmc1ZB1VSRJcpUfoUrGQp4Fkoxm5kZ+Ms+aW+eA==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/hashes@2.5.0':
+    resolution: {integrity: sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/hashes@2.5.1':
+    resolution: {integrity: sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/post-quantum@0.7.1':
+    resolution: {integrity: sha512-+P9981IiAnVh+rmcubozzVwrEy3XsN/tMhTnvsjV9VDaYpOnNCqWqKo2FLWxbu92YHfjGIlE5XnW175UK+ln+Q==}
     engines: {node: '>= 20.19.0'}
 
   '@nodelib/fs.scandir@2.1.5':
@@ -2702,17 +2754,20 @@ packages:
   '@scure/base@2.2.0':
     resolution: {integrity: sha512-b8XEupJibegiXV+tDUseI8oLQc8ei3d/4Jkb2RpbHh3MfE054ov3uIz2dhFkB3FI8iwYkEh0gGCApkrYggkPNg==}
 
+  '@scure/base@2.5.1':
+    resolution: {integrity: sha512-pi38Cjk4fPUzffos11L3gf7w5WQMcY1PUG96T7FNb7OOdUxpvJaKg/SCSU/O8xaDqoJdcfDj1w3bz75wYW6fqQ==}
+
   '@scure/bip32@1.7.0':
     resolution: {integrity: sha512-E4FFX/N3f4B80AKWp5dP6ow+flD1LQZo/w8UnLGYZO674jS6YnYeepycOOksv+vLPSpgN35wgKgy+ybfTb2SMw==}
 
-  '@scure/bip32@2.2.0':
-    resolution: {integrity: sha512-zFr7t2F+a9+5tB7QbarF2HQNYrgjCNaoLAupZdKkrFMYMozJf5zqH2WJCQibMzm1qQ0QogrxVGO3qXfQDYMaQg==}
+  '@scure/bip32@2.5.0':
+    resolution: {integrity: sha512-ZdQ3fO9XtSEu1iyJLMAmR3r0Io7UYqIXrOod+SJnlYqtTaWNXqcuVOFanSIGXQ5C6a8ZjkunHWu8be5X7eAElg==}
 
   '@scure/bip39@1.6.0':
     resolution: {integrity: sha512-+lF0BbLiJNwVlev4eKelw1WWLaiKXw7sSl8T6FvBlWkdX+94aGJ4o8XjUdlyhTCjd8c+B3KT3JfS8P0bLRNU6A==}
 
-  '@scure/bip39@2.2.0':
-    resolution: {integrity: sha512-T/Bj/YvYMNkIPq6EENO6/rcs2e7qTNuyoUXf0KBFDmp0ZDu0H2X4Lq6yC3i0c8PcWkov5EbW+yQZZbdMmk154A==}
+  '@scure/bip39@2.5.0':
+    resolution: {integrity: sha512-xkr8ksnPEvrofXL/xO/hPejbGKQgWY7+trEyCOdV7ZcY+mZFbTHCgZEcEaRg73gU8UXXl1NxAlNRKwalsksLnA==}
 
   '@shikijs/core@3.13.0':
     resolution: {integrity: sha512-3P8rGsg2Eh2qIHekwuQjzWhKI4jV97PhvYjYUzGqjvJfqdQPz+nMlfWahU24GZAyW1FxFI1sYjyhfh5CoLmIUA==}
@@ -4634,6 +4689,15 @@ packages:
     peerDependencies:
       typescript: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
 
+  gql.tada@1.11.7:
+    resolution: {integrity: sha512-pb3FnETChNnbOpi2MNEddXwLLz1Cb2pXIGy3oTPGggIq1wJpag4cny3I0wvXNcoWGhgC2cGt1DVTkvae4PGAiA==}
+    hasBin: true
+    peerDependencies:
+      typescript: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^7.1.0-0 || ^8.0.0
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   graceful-fs@4.2.11:
     resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
 
@@ -4643,11 +4707,19 @@ packages:
   graphql-request@6.1.0:
     resolution: {integrity: sha512-p+XPfS4q7aIpKVcgmnZKhMNqhltk20hfXtkaIkTfjjmiKMJ5xrt5c743cL03y/K7y1rg3WrIC49xGiEQ4mxdNw==}
     peerDependencies:
-      graphql: 16.8.1
+      graphql: 14 - 16
+
+  graphql@16.15.0:
+    resolution: {integrity: sha512-32kz9FecohDiC/tgcViwnRXM7HFBVTPiW7pHO+DikKOI5KjhU/jNULOReXsrFqt2WAYbE9xFXsTffJw6iTO8qw==}
+    engines: {node: ^12.22.0 || ^14.16.0 || ^16.0.0 || >=17.0.0}
 
   graphql@16.8.1:
     resolution: {integrity: sha512-59LZHPdGZVh695Ud9lRzPBVTtlX9ZCV150Er2W43ro37wVof0ctenSaskPPjN7lVTIN8mSZt8PHUNKZuNQUuxw==}
     engines: {node: ^12.22.0 || ^14.16.0 || ^16.0.0 || >=17.0.0}
+
+  graphql@17.1.0:
+    resolution: {integrity: sha512-JKCOa7rSQNrket/JFhuua86hljUO+IIpyUHfKxlKD6FEfbrLX8jc1FDrA0KPKI+s8OspBCF/5npYccAICHXPpQ==}
+    engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
 
   has-bigints@1.1.0:
     resolution: {integrity: sha512-R3pbpkcIqv2Pm3dUwgjclDRVmWpTJW2DcMzcIhEXEx1oh/CEMObMm3KLmRJOdvhM7o4uQBnwr8pzRK2sJWIqfg==}
@@ -5042,6 +5114,9 @@ packages:
     resolution: {integrity: sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==}
     engines: {node: '>=6'}
     hasBin: true
+
+  jsonc-parser@3.3.1:
+    resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
 
   jsonfile@4.0.0:
     resolution: {integrity: sha512-m6F1R3z8jjlf2imQHS2Qez5sjKWQzbuuhuJ/FKYFRZvPE3PuHcSMVZzfsLhGVOkfd20obL5SWEBew5ShlquNxg==}
@@ -5731,6 +5806,9 @@ packages:
 
   poseidon-lite@0.2.1:
     resolution: {integrity: sha512-xIr+G6HeYfOhCuswdqcFpSX47SPhm0EpisWJ6h7fHlWwaVIvH3dLnejpatrtw6Xc6HaLrpq05y7VRfvDmDGIog==}
+
+  poseidon-lite@0.3.0:
+    resolution: {integrity: sha512-ilJj4MIve4uBEG7SrtPqUUNkvpJ/pLVbndxa0WvebcQqeIhe+h72JR4g0EvwchUzm9sOQDlOjiDNmRAgxNZl4A==}
 
   possible-typed-array-names@1.1.0:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
@@ -6710,8 +6788,8 @@ packages:
   valibot@0.36.0:
     resolution: {integrity: sha512-CjF1XN4sUce8sBK9TixrDqFM7RwNkuXdJu174/AwmQUB62QbCQADg5lLe8ldBalFgtj1uKj+pKwDJiNo4Mn+eQ==}
 
-  valibot@1.4.1:
-    resolution: {integrity: sha512-klCmFTz2jeDluy9RwX+F884TCiogtdBJ/YaxSx1EOBYXa3NXNWj8kR1jjN8rzluwojJVWWaHJ4r1U5LfICnM3g==}
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
     peerDependencies:
       typescript: '>=5'
     peerDependenciesMeta:
@@ -6999,14 +7077,34 @@ packages:
 
 snapshots:
 
+  '@0no-co/graphql.web@1.3.2(graphql@16.15.0)':
+    optionalDependencies:
+      graphql: 16.15.0
+
   '@0no-co/graphql.web@1.3.2(graphql@16.8.1)':
     optionalDependencies:
       graphql: 16.8.1
+
+  '@0no-co/graphql.web@1.3.2(graphql@17.1.0)':
+    optionalDependencies:
+      graphql: 17.1.0
+
+  '@0no-co/graphqlsp@1.17.3(graphql@16.15.0)(typescript@5.8.3)':
+    dependencies:
+      '@gql.tada/internal': 1.2.1(graphql@16.15.0)(typescript@5.8.3)
+      graphql: 16.15.0
+      typescript: 5.8.3
 
   '@0no-co/graphqlsp@1.17.3(graphql@16.8.1)(typescript@5.8.3)':
     dependencies:
       '@gql.tada/internal': 1.2.1(graphql@16.8.1)(typescript@5.8.3)
       graphql: 16.8.1
+      typescript: 5.8.3
+
+  '@0no-co/graphqlsp@1.20.0(graphql@17.1.0)(typescript@5.8.3)':
+    dependencies:
+      '@gql.tada/internal': 1.3.1(graphql@17.1.0)(typescript@5.8.3)
+      graphql: 17.1.0
       typescript: 5.8.3
 
   '@adraffy/ens-normalize@1.10.1': {}
@@ -7913,20 +8011,20 @@ snapshots:
 
   '@bcoe/v8-coverage@1.0.2': {}
 
-  '@bluefin-exchange/bluefin7k-aggregator-sdk@4.3.2(@mysten/sui@2.20.2(typescript@5.8.3))(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))':
+  '@bluefin-exchange/bluefin7k-aggregator-sdk@4.3.2(@mysten/sui@2.39.1(typescript@5.8.3))(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))':
     dependencies:
-      '@mysten/sui': 2.20.2(typescript@5.8.3)
+      '@mysten/sui': 2.39.1(typescript@5.8.3)
       '@pythnetwork/pyth-sui-js': 2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10)
 
-  '@bluefin-exchange/bluefin7k-aggregator-sdk@7.3.0(@mysten/sui@2.20.2(typescript@5.8.3))(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))':
+  '@bluefin-exchange/bluefin7k-aggregator-sdk@7.3.0(@mysten/sui@2.39.1(typescript@5.8.3))(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))':
     dependencies:
-      '@mysten/sui': 2.20.2(typescript@5.8.3)
+      '@mysten/sui': 2.39.1(typescript@5.8.3)
       '@pythnetwork/pyth-sui-js': 2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10)
       uuid: 13.0.2
 
   '@cetusprotocol/aggregator-sdk@1.5.8(axios@1.13.2)(typescript@5.8.3)':
     dependencies:
-      '@mysten/sui': 2.20.2(typescript@5.8.3)
+      '@mysten/sui': 2.39.1(typescript@5.8.3)
       '@pythnetwork/hermes-client': 3.1.0(axios@1.13.2)
       bip39: 3.1.0
       dotenv: 16.4.7
@@ -8389,18 +8487,18 @@ snapshots:
 
   '@floating-ui/utils@0.2.10': {}
 
-  '@flowx-finance/sdk@2.1.0(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))(axios@1.13.2)(graphql@16.8.1)(typescript@5.8.3)':
+  '@flowx-finance/sdk@2.1.0(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))(axios@1.13.2)(graphql@17.1.0)(typescript@5.8.3)':
     dependencies:
-      '@bluefin-exchange/bluefin7k-aggregator-sdk': 4.3.2(@mysten/sui@2.20.2(typescript@5.8.3))(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))
+      '@bluefin-exchange/bluefin7k-aggregator-sdk': 4.3.2(@mysten/sui@2.39.1(typescript@5.8.3))(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))
       '@cetusprotocol/aggregator-sdk': 1.5.8(axios@1.13.2)(typescript@5.8.3)
-      '@mysten/sui': 2.20.2(typescript@5.8.3)
+      '@mysten/sui': 2.39.1(typescript@5.8.3)
       '@mysten/sui.js': 0.54.1(typescript@5.8.3)
-      aftermath-ts-sdk: 1.3.23(@mysten/sui@2.20.2(typescript@5.8.3))
+      aftermath-ts-sdk: 1.3.23(@mysten/sui@2.39.1(typescript@5.8.3))
       bignumber.js: 9.1.2
       bn.js: 5.2.2
       crypto-js: 4.2.0
       d3: 7.9.0
-      graphql-request: 6.1.0(graphql@16.8.1)
+      graphql-request: 6.1.0(graphql@17.1.0)
       json-bigint: 1.0.0
       lodash: 4.17.21
       node-cache: 5.1.2
@@ -8428,11 +8526,32 @@ snapshots:
       '@shikijs/types': 3.13.0
       '@shikijs/vscode-textmate': 10.0.2
 
+  '@gql.tada/cli-utils@1.10.0(graphql@17.1.0)(typescript@5.8.3)':
+    dependencies:
+      '@0no-co/graphqlsp': 1.20.0(graphql@17.1.0)(typescript@5.8.3)
+      '@gql.tada/internal': 1.3.1(graphql@17.1.0)(typescript@5.8.3)
+      graphql: 17.1.0
+    optionalDependencies:
+      typescript: 5.8.3
+
+  '@gql.tada/cli-utils@1.9.2(graphql@16.15.0)(typescript@5.8.3)':
+    dependencies:
+      '@0no-co/graphqlsp': 1.17.3(graphql@16.15.0)(typescript@5.8.3)
+      '@gql.tada/internal': 1.2.1(graphql@16.15.0)(typescript@5.8.3)
+      graphql: 16.15.0
+      typescript: 5.8.3
+
   '@gql.tada/cli-utils@1.9.2(graphql@16.8.1)(typescript@5.8.3)':
     dependencies:
       '@0no-co/graphqlsp': 1.17.3(graphql@16.8.1)(typescript@5.8.3)
       '@gql.tada/internal': 1.2.1(graphql@16.8.1)(typescript@5.8.3)
       graphql: 16.8.1
+      typescript: 5.8.3
+
+  '@gql.tada/internal@1.2.1(graphql@16.15.0)(typescript@5.8.3)':
+    dependencies:
+      '@0no-co/graphql.web': 1.3.2(graphql@16.15.0)
+      graphql: 16.15.0
       typescript: 5.8.3
 
   '@gql.tada/internal@1.2.1(graphql@16.8.1)(typescript@5.8.3)':
@@ -8441,9 +8560,25 @@ snapshots:
       graphql: 16.8.1
       typescript: 5.8.3
 
+  '@gql.tada/internal@1.3.1(graphql@17.1.0)(typescript@5.8.3)':
+    dependencies:
+      '@0no-co/graphql.web': 1.3.2(graphql@17.1.0)
+      graphql: 17.1.0
+      jsonc-parser: 3.3.1
+    optionalDependencies:
+      typescript: 5.8.3
+
+  '@graphql-typed-document-node/core@3.2.0(graphql@16.15.0)':
+    dependencies:
+      graphql: 16.15.0
+
   '@graphql-typed-document-node/core@3.2.0(graphql@16.8.1)':
     dependencies:
       graphql: 16.8.1
+
+  '@graphql-typed-document-node/core@3.2.0(graphql@17.1.0)':
+    dependencies:
+      graphql: 17.1.0
 
   '@humanwhocodes/config-array@0.11.14':
     dependencies:
@@ -8600,7 +8735,7 @@ snapshots:
 
   '@mayanfinance/swap-sdk@15.3.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10)':
     dependencies:
-      '@mysten/sui': 2.20.2(typescript@5.8.3)
+      '@mysten/sui': 2.39.1(typescript@5.8.3)
       '@noble/hashes': 1.8.0
       '@solana/buffer-layout': 4.0.1
       '@solana/web3.js': 1.98.2(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10)
@@ -8695,10 +8830,10 @@ snapshots:
       '@mysten/utils': 0.3.3
       '@scure/base': 2.2.0
 
-  '@mysten/bcs@2.1.0':
+  '@mysten/bcs@2.1.4':
     dependencies:
-      '@mysten/utils': 0.4.0
-      '@scure/base': 2.2.0
+      '@mysten/utils': 0.4.2
+      '@scure/base': 2.5.1
 
   '@mysten/sui.js@0.54.1(typescript@5.8.3)':
     dependencies:
@@ -8721,7 +8856,7 @@ snapshots:
 
   '@mysten/sui@1.38.0(typescript@5.8.3)':
     dependencies:
-      '@graphql-typed-document-node/core': 3.2.0(graphql@16.8.1)
+      '@graphql-typed-document-node/core': 3.2.0(graphql@16.15.0)
       '@mysten/bcs': 1.8.0
       '@mysten/utils': 0.2.0
       '@noble/curves': 1.9.7
@@ -8729,8 +8864,8 @@ snapshots:
       '@scure/base': 1.2.6
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      gql.tada: 1.11.2(graphql@16.8.1)(typescript@5.8.3)
-      graphql: 16.8.1
+      gql.tada: 1.11.2(graphql@16.15.0)(typescript@5.8.3)
+      graphql: 16.15.0
       poseidon-lite: 0.2.1
       valibot: 0.36.0
     transitivePeerDependencies:
@@ -8738,23 +8873,24 @@ snapshots:
       - '@gql.tada/vue-support'
       - typescript
 
-  '@mysten/sui@2.20.2(typescript@5.8.3)':
+  '@mysten/sui@2.39.1(typescript@5.8.3)':
     dependencies:
-      '@graphql-typed-document-node/core': 3.2.0(graphql@16.8.1)
-      '@mysten/bcs': 2.1.0
-      '@mysten/utils': 0.4.0
-      '@noble/curves': 2.2.0
-      '@noble/hashes': 2.2.0
+      '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
+      '@mysten/bcs': 2.1.4
+      '@mysten/utils': 0.4.2
+      '@noble/curves': 2.5.2
+      '@noble/hashes': 2.5.1
+      '@noble/post-quantum': 0.7.1
       '@protobuf-ts/grpcweb-transport': 2.11.1
       '@protobuf-ts/runtime': 2.11.1
       '@protobuf-ts/runtime-rpc': 2.11.1
-      '@scure/base': 2.2.0
-      '@scure/bip32': 2.2.0
-      '@scure/bip39': 2.2.0
-      gql.tada: 1.11.2(graphql@16.8.1)(typescript@5.8.3)
-      graphql: 16.8.1
-      poseidon-lite: 0.2.1
-      valibot: 1.4.1(typescript@5.8.3)
+      '@scure/base': 2.5.1
+      '@scure/bip32': 2.5.0
+      '@scure/bip39': 2.5.0
+      gql.tada: 1.11.7(graphql@17.1.0)(typescript@5.8.3)
+      graphql: 17.1.0
+      poseidon-lite: 0.3.0
+      valibot: 1.6.0(typescript@5.8.3)
     transitivePeerDependencies:
       - '@gql.tada/svelte-support'
       - '@gql.tada/vue-support'
@@ -8768,13 +8904,11 @@ snapshots:
     dependencies:
       '@scure/base': 2.2.0
 
-  '@mysten/utils@0.4.0':
-    dependencies:
-      '@scure/base': 2.2.0
+  '@mysten/utils@0.4.2': {}
 
-  '@mysten/wallet-standard@0.20.0(@mysten/sui@2.20.2(typescript@5.8.3))':
+  '@mysten/wallet-standard@0.20.0(@mysten/sui@2.39.1(typescript@5.8.3))':
     dependencies:
-      '@mysten/sui': 2.20.2(typescript@5.8.3)
+      '@mysten/sui': 2.39.1(typescript@5.8.3)
       '@wallet-standard/core': 1.1.1
 
   '@napi-rs/wasm-runtime@0.2.12':
@@ -8818,6 +8952,8 @@ snapshots:
     dependencies:
       eslint-scope: 5.1.1
 
+  '@noble/ciphers@2.4.0': {}
+
   '@noble/curves@1.2.0':
     dependencies:
       '@noble/hashes': 1.3.2
@@ -8826,15 +8962,33 @@ snapshots:
     dependencies:
       '@noble/hashes': 1.8.0
 
-  '@noble/curves@2.2.0':
+  '@noble/curves@2.4.0':
     dependencies:
-      '@noble/hashes': 2.2.0
+      '@noble/hashes': 2.4.0
+
+  '@noble/curves@2.5.0':
+    dependencies:
+      '@noble/hashes': 2.5.0
+
+  '@noble/curves@2.5.2':
+    dependencies:
+      '@noble/hashes': 2.5.1
 
   '@noble/hashes@1.3.2': {}
 
   '@noble/hashes@1.8.0': {}
 
-  '@noble/hashes@2.2.0': {}
+  '@noble/hashes@2.4.0': {}
+
+  '@noble/hashes@2.5.0': {}
+
+  '@noble/hashes@2.5.1': {}
+
+  '@noble/post-quantum@0.7.1':
+    dependencies:
+      '@noble/ciphers': 2.4.0
+      '@noble/curves': 2.4.0
+      '@noble/hashes': 2.4.0
 
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
@@ -9375,27 +9529,28 @@ snapshots:
 
   '@scure/base@2.2.0': {}
 
+  '@scure/base@2.5.1': {}
+
   '@scure/bip32@1.7.0':
     dependencies:
       '@noble/curves': 1.9.7
       '@noble/hashes': 1.8.0
       '@scure/base': 1.2.6
 
-  '@scure/bip32@2.2.0':
+  '@scure/bip32@2.5.0':
     dependencies:
-      '@noble/curves': 2.2.0
-      '@noble/hashes': 2.2.0
-      '@scure/base': 2.2.0
+      '@noble/curves': 2.5.0
+      '@noble/hashes': 2.5.0
+      '@scure/base': 2.5.1
 
   '@scure/bip39@1.6.0':
     dependencies:
       '@noble/hashes': 1.8.0
       '@scure/base': 1.2.6
 
-  '@scure/bip39@2.2.0':
+  '@scure/bip39@2.5.0':
     dependencies:
-      '@noble/hashes': 2.2.0
-      '@scure/base': 2.2.0
+      '@noble/hashes': 2.5.0
 
   '@shikijs/core@3.13.0':
     dependencies:
@@ -9501,16 +9656,16 @@ snapshots:
 
   '@suchipi/femver@1.0.0': {}
 
-  '@suilend/sdk@3.0.4(@mysten/bcs@2.0.1)(@mysten/sui@2.20.2(typescript@5.8.3))(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))(@suilend/sui-fe@3.0.7(@mysten/sui@2.20.2(typescript@5.8.3)))(axios@1.13.2)(graphql@16.8.1)(typescript@5.8.3)':
+  '@suilend/sdk@3.0.4(@mysten/bcs@2.0.1)(@mysten/sui@2.39.1(typescript@5.8.3))(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))(@suilend/sui-fe@3.0.7(@mysten/sui@2.39.1(typescript@5.8.3)))(axios@1.13.2)(graphql@17.1.0)(typescript@5.8.3)':
     dependencies:
-      '@bluefin-exchange/bluefin7k-aggregator-sdk': 7.3.0(@mysten/sui@2.20.2(typescript@5.8.3))(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))
+      '@bluefin-exchange/bluefin7k-aggregator-sdk': 7.3.0(@mysten/sui@2.39.1(typescript@5.8.3))(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))
       '@cetusprotocol/aggregator-sdk': 1.5.8(axios@1.13.2)(typescript@5.8.3)
-      '@flowx-finance/sdk': 2.1.0(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))(axios@1.13.2)(graphql@16.8.1)(typescript@5.8.3)
+      '@flowx-finance/sdk': 2.1.0(@pythnetwork/pyth-sui-js@2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10))(axios@1.13.2)(graphql@17.1.0)(typescript@5.8.3)
       '@mysten/bcs': 2.0.1
-      '@mysten/sui': 2.20.2(typescript@5.8.3)
+      '@mysten/sui': 2.39.1(typescript@5.8.3)
       '@pythnetwork/pyth-sui-js': 2.2.0(bufferutil@4.0.9)(typescript@5.8.3)(utf-8-validate@5.0.10)
-      '@suilend/springsui-sdk': 3.0.4(@mysten/bcs@2.0.1)(@mysten/sui@2.20.2(typescript@5.8.3))(@suilend/sui-fe@3.0.7(@mysten/sui@2.20.2(typescript@5.8.3)))
-      '@suilend/sui-fe': 3.0.7(@mysten/sui@2.20.2(typescript@5.8.3))
+      '@suilend/springsui-sdk': 3.0.4(@mysten/bcs@2.0.1)(@mysten/sui@2.39.1(typescript@5.8.3))(@suilend/sui-fe@3.0.7(@mysten/sui@2.39.1(typescript@5.8.3)))
+      '@suilend/sui-fe': 3.0.7(@mysten/sui@2.39.1(typescript@5.8.3))
       bignumber.js: 9.1.2
       bn.js: 5.2.2
       crypto-js: 4.2.0
@@ -9525,17 +9680,17 @@ snapshots:
       - graphql
       - typescript
 
-  '@suilend/springsui-sdk@3.0.4(@mysten/bcs@2.0.1)(@mysten/sui@2.20.2(typescript@5.8.3))(@suilend/sui-fe@3.0.7(@mysten/sui@2.20.2(typescript@5.8.3)))':
+  '@suilend/springsui-sdk@3.0.4(@mysten/bcs@2.0.1)(@mysten/sui@2.39.1(typescript@5.8.3))(@suilend/sui-fe@3.0.7(@mysten/sui@2.39.1(typescript@5.8.3)))':
     dependencies:
       '@mysten/bcs': 2.0.1
-      '@mysten/sui': 2.20.2(typescript@5.8.3)
-      '@suilend/sui-fe': 3.0.7(@mysten/sui@2.20.2(typescript@5.8.3))
+      '@mysten/sui': 2.39.1(typescript@5.8.3)
+      '@suilend/sui-fe': 3.0.7(@mysten/sui@2.39.1(typescript@5.8.3))
       bignumber.js: 9.1.2
 
-  '@suilend/sui-fe@3.0.7(@mysten/sui@2.20.2(typescript@5.8.3))':
+  '@suilend/sui-fe@3.0.7(@mysten/sui@2.39.1(typescript@5.8.3))':
     dependencies:
-      '@mysten/sui': 2.20.2(typescript@5.8.3)
-      '@mysten/wallet-standard': 0.20.0(@mysten/sui@2.20.2(typescript@5.8.3))
+      '@mysten/sui': 2.39.1(typescript@5.8.3)
+      '@mysten/wallet-standard': 0.20.0(@mysten/sui@2.39.1(typescript@5.8.3))
       bignumber.js: 9.1.2
       blake2b: 2.1.4
       lodash: 4.17.21
@@ -10050,9 +10205,9 @@ snapshots:
 
   aes-js@4.0.0-beta.5: {}
 
-  aftermath-ts-sdk@1.3.23(@mysten/sui@2.20.2(typescript@5.8.3)):
+  aftermath-ts-sdk@1.3.23(@mysten/sui@2.39.1(typescript@5.8.3)):
     dependencies:
-      '@mysten/sui': 2.20.2(typescript@5.8.3)
+      '@mysten/sui': 2.39.1(typescript@5.8.3)
       bn.js: 5.2.2
       dayjs: 1.11.18
       node-fetch: 3.3.2
@@ -11817,6 +11972,18 @@ snapshots:
 
   gopd@1.2.0: {}
 
+  gql.tada@1.11.2(graphql@16.15.0)(typescript@5.8.3):
+    dependencies:
+      '@0no-co/graphql.web': 1.3.2(graphql@16.15.0)
+      '@0no-co/graphqlsp': 1.17.3(graphql@16.15.0)(typescript@5.8.3)
+      '@gql.tada/cli-utils': 1.9.2(graphql@16.15.0)(typescript@5.8.3)
+      '@gql.tada/internal': 1.2.1(graphql@16.15.0)(typescript@5.8.3)
+      typescript: 5.8.3
+    transitivePeerDependencies:
+      - '@gql.tada/svelte-support'
+      - '@gql.tada/vue-support'
+      - graphql
+
   gql.tada@1.11.2(graphql@16.8.1)(typescript@5.8.3):
     dependencies:
       '@0no-co/graphql.web': 1.3.2(graphql@16.8.1)
@@ -11829,19 +11996,36 @@ snapshots:
       - '@gql.tada/vue-support'
       - graphql
 
+  gql.tada@1.11.7(graphql@17.1.0)(typescript@5.8.3):
+    dependencies:
+      '@0no-co/graphql.web': 1.3.2(graphql@17.1.0)
+      '@0no-co/graphqlsp': 1.20.0(graphql@17.1.0)(typescript@5.8.3)
+      '@gql.tada/cli-utils': 1.10.0(graphql@17.1.0)(typescript@5.8.3)
+      '@gql.tada/internal': 1.3.1(graphql@17.1.0)(typescript@5.8.3)
+    optionalDependencies:
+      typescript: 5.8.3
+    transitivePeerDependencies:
+      - '@gql.tada/svelte-support'
+      - '@gql.tada/vue-support'
+      - graphql
+
   graceful-fs@4.2.11: {}
 
   graphemer@1.4.0: {}
 
-  graphql-request@6.1.0(graphql@16.8.1):
+  graphql-request@6.1.0(graphql@17.1.0):
     dependencies:
-      '@graphql-typed-document-node/core': 3.2.0(graphql@16.8.1)
+      '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
       cross-fetch: 3.2.0
-      graphql: 16.8.1
+      graphql: 17.1.0
     transitivePeerDependencies:
       - encoding
 
+  graphql@16.15.0: {}
+
   graphql@16.8.1: {}
+
+  graphql@17.1.0: {}
 
   has-bigints@1.1.0: {}
 
@@ -12284,6 +12468,8 @@ snapshots:
       minimist: 1.2.8
 
   json5@2.2.3: {}
+
+  jsonc-parser@3.3.1: {}
 
   jsonfile@4.0.0:
     optionalDependencies:
@@ -13201,6 +13387,8 @@ snapshots:
   pify@4.0.1: {}
 
   poseidon-lite@0.2.1: {}
+
+  poseidon-lite@0.3.0: {}
 
   possible-typed-array-names@1.1.0: {}
 
@@ -14264,7 +14452,7 @@ snapshots:
 
   valibot@0.36.0: {}
 
-  valibot@1.4.1(typescript@5.8.3):
+  valibot@1.6.0(typescript@5.8.3):
     optionalDependencies:
       typescript: 5.8.3
 

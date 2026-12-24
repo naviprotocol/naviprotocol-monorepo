@@ -1,5 +1,11 @@
 # @naviprotocol/vault
 
+## 0.2.1
+
+### Patch Changes
+
+- Read a Volo receipt that has no entry in the vault's `receipts` table as empty instead of throwing `CHAIN_QUERY_FAILED`. This needs `@mysten/sui` 2.26 or later, which reports a missing dynamic field as a structured not-found error.
+
 ## 0.2.0
 
 ### Minor Changes
