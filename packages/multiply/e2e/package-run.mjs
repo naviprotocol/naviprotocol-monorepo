@@ -28,7 +28,7 @@ run('pnpm', [
 ])
 run('pnpm', ['--filter', '@naviprotocol/multiply', 'typecheck'])
 const names = ['multiply']
-const dependencies = { '@mysten/sui': '2.20.2' }
+const dependencies = { '@mysten/sui': '2.39.1' }
 const packages = []
 for (const name of names) {
   const folder = path.join(root, 'packages', name)

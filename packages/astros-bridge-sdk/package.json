@@ -62,7 +62,7 @@
   },
   "devDependencies": {
     "@mayanfinance/swap-sdk": "15.3.0",
-    "@mysten/sui": "2.20.2",
+    "@mysten/sui": "2.39.1",
     "@types/node": "22.7.5",
     "tsconfig-paths": "4.2.0",
     "tslint": "6.1.3",
