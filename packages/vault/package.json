@@ -1,6 +1,6 @@
 {
   "name": "@naviprotocol/vault",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Unified Vault SDK",
   "license": "MIT",
   "homepage": "https://sdk.naviprotocol.io/vault",
@@ -63,7 +63,7 @@
     "vitest": "3.2.4"
   },
   "peerDependencies": {
-    "@mysten/sui": ">=2.16.0"
+    "@mysten/sui": ">=2.36.0"
   },
   "dependencies": {
     "@naviprotocol/lending": "workspace:^"

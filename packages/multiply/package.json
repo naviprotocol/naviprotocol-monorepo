@@ -1,6 +1,6 @@
 {
   "name": "@naviprotocol/multiply",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Composable AccountCap-based NAVI Multiply strategy engine",
   "type": "module",
   "license": "MIT",
@@ -47,7 +47,7 @@
     "bignumber.js": "9.1.2"
   },
   "peerDependencies": {
-    "@mysten/sui": ">=2.20.2 <3"
+    "@mysten/sui": ">=2.36.0 <3"
   },
   "devDependencies": {
     "@mysten/sui": "2.39.1",

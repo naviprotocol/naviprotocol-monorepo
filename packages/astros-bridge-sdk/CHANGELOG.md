@@ -1,5 +1,11 @@
 # @naviprotocol/astros-bridge-sdk
 
+## 2.4.0
+
+### Minor Changes
+
+- Require `@mysten/sui` 2.36.0 or later, the first version that supports post-quantum ML-DSA-65 accounts. Upgrade `@mysten/sui` together with this package; no other change is needed.
+
 ## 2.3.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@naviprotocol/astros-bridge-sdk",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "NAVI Astros Aggregator SDK",
   "license": "MIT",
   "type": "module",
@@ -70,6 +70,6 @@
     "vitest": "3.2.4"
   },
   "peerDependencies": {
-    "@mysten/sui": ">=2.0.0"
+    "@mysten/sui": ">=2.36.0"
   }
 }

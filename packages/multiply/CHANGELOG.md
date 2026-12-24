@@ -1,5 +1,17 @@
 # @naviprotocol/multiply
 
+## 0.4.0
+
+### Minor Changes
+
+- Require `@mysten/sui` 2.36.0 or later, the first version that supports post-quantum ML-DSA-65 accounts. Upgrade `@mysten/sui` together with this package; no other change is needed.
+
+### Patch Changes
+
+- Updated dependencies
+  - @naviprotocol/lending@2.3.0
+  - @naviprotocol/astros-aggregator-sdk@2.1.0
+
 ## 0.3.2
 
 ### Patch Changes
