@@ -33,6 +33,7 @@
 		"smoke:regression:execute": "node scripts/regression-smoke.mjs --mode=execute",
 		"smoke:regression:read": "node scripts/regression-smoke.mjs --only=read-snapshot",
 		"smoke:regression:update-baseline": "node scripts/regression-smoke.mjs --only=read-snapshot --update-baseline",
+		"smoke:ml-dsa": "node scripts/ml-dsa-e2e.mjs",
 		"benchmark:sdk-transport": "node scripts/sdk-transport-benchmark.mjs",
 		"changeset": "changeset",
 		"changeset-version": "pnpm changeset version",

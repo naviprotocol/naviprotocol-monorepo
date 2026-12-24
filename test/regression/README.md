@@ -49,6 +49,17 @@ SUI_GRAPHQL_URL=https://graphql.mainnet.sui.io/graphql \
 pnpm smoke:regression:update-baseline
 ```
 
+## Post-quantum accounts
+
+`pnpm smoke:ml-dsa` checks that the built SDKs work with ML-DSA-65 accounts, using throwaway keys:
+
+- **localnet** (executes): `WalletClient` and the aggregator send transactions, an Ed25519 account
+  moved to an ML-DSA-65 key keeps its address, and the replaced key is rejected. Start the network
+  first with `sui start --force-regenesis --with-faucet`.
+- **mainnet** (never sends): a NAVI deposit is simulated, and a node verifies its signature.
+
+Run one of them with `--only=localnet` or `--only=mainnet`.
+
 ## How read-snapshot works: freeze the contract, not live values
 
 `read-snapshot` calls every **public read-only method** of each package,
