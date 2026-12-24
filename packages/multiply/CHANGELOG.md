@@ -1,5 +1,13 @@
 # @naviprotocol/multiply
 
+## 0.3.3
+
+### Patch Changes
+
+- Updated dependencies
+  - @naviprotocol/lending@2.2.3
+  - @naviprotocol/astros-aggregator-sdk@2.0.13
+
 ## 0.3.2
 
 ### Patch Changes

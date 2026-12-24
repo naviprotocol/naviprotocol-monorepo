@@ -1,5 +1,11 @@
 # @naviprotocol/astros-dca-sdk
 
+## 2.0.3
+
+### Patch Changes
+
+- Raise the minimum `@mysten/sui` from 2.0.0 to 2.16.0, the same as the other NAVI SDKs. Post-quantum (ML-DSA-65) accounts need `@mysten/sui` 2.36.0 or later.
+
 ## 2.0.2
 
 ### Patch Changes

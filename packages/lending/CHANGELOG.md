@@ -1,5 +1,11 @@
 # @naviprotocol/lending
 
+## 2.2.3
+
+### Patch Changes
+
+- Raise the minimum `@mysten/sui` from 2.0.0 to 2.16.0. Versions before 2.15 were accepted but failed at import, because they lack an export this package uses. Post-quantum (ML-DSA-65) accounts need `@mysten/sui` 2.36.0 or later.
+
 ## 2.2.2
 
 ### Patch Changes
