@@ -8,7 +8,7 @@ Unified TypeScript SDK for NAVI Lending vaults and Volo vaults on Sui. Vault dis
 npm install @naviprotocol/vault @mysten/sui
 ```
 
-`@mysten/sui` is a peer dependency (`>=2.36.0`).
+`@mysten/sui` is a peer dependency (`>=2.16.0`).
 
 ## Usage
 

@@ -1,6 +1,6 @@
 {
   "name": "@naviprotocol/wallet-client",
-  "version": "2.1.0",
+  "version": "2.0.15",
   "description": "NAVI Wallet Client",
   "license": "MIT",
   "type": "module",
@@ -76,7 +76,7 @@
   },
   "peerDependencies": {
     "@mysten/bcs": "2.0.1",
-    "@mysten/sui": ">=2.36.0",
+    "@mysten/sui": ">=2.16.0",
     "@pythnetwork/pyth-sui-js": "2.2.0",
     "@suilend/sdk": "^3.0.4",
     "@suilend/sui-fe": "^3.0.7"
