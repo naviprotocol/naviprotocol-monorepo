@@ -158,14 +158,18 @@ export async function readVoloVaultView(
 }
 
 /**
- * True when a gRPC error means "no such dynamic field" rather than a transport failure.
+ * True when an error means "no such dynamic field" rather than a failed read.
+ *
+ * `getDynamicField` reports a missing field as an `ObjectError` with `reason: 'notFound'` since
+ * `@mysten/sui` 2.26. Older versions throw a plain `Error` that cannot be told apart safely.
  *
  * @param error - The caught error to classify
- * @returns True for a NOT_FOUND status, in either its string or numeric form
+ * @returns True for an `ObjectError` that says not found, or a gRPC NOT_FOUND status in either
+ *          its string or numeric form
  */
-function isGrpcNotFound(error: unknown): boolean {
-  const code = (error as { code?: unknown } | null)?.code
-  return code === 'NOT_FOUND' || code === 5
+function isNotFound(error: unknown): boolean {
+  const { code, reason } = (error ?? {}) as { code?: unknown; reason?: unknown }
+  return reason === 'notFound' || code === 'NOT_FOUND' || code === 5
 }
 
 /**
@@ -201,9 +205,9 @@ async function readReceiptState(
       lastDepositTime: Number(parsed.last_deposit_time)
     }
   } catch (error) {
-    // Only a NOT_FOUND status code means "no entry yet". Matching on message text would
+    // Only a structured not-found means "no entry yet". Matching on message text would
     // also swallow gateway 404s and misreport a funded receipt as empty.
-    if (isGrpcNotFound(error)) {
+    if (isNotFound(error)) {
       return EMPTY_RECEIPT_STATE
     }
     throw vaultErrors.chainQueryFailed('reading a Volo receipt state', error, {
