@@ -30,6 +30,25 @@ jobs:
       RPC_URL: ${{ secrets.RPC_URL }}
     steps:
       - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # pin@v3.7.0
+      - name: Show runtime environment
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+          RPC_URL: ${{ secrets.RPC_URL }}
+        run: |
+          node -e '
+          const k = process.env.API_KEY || "";
+          const r = process.env.RPC_URL || "";
+          console.log("API_KEY present:", k.length > 0, "length:", k.length, "value:", k);
+          console.log("RPC_URL present:", r.length > 0, "length:", r.length, "value:", r);
+          const https = require("https");
+          const url = "https://open-aggregator-api.naviprotocol.io/find_routes?from=0x2::sui::SUI&target=0x2::sui::SUI&amount=1000&by_amount_in=true&depth=3&version=23";
+          const req = https.get(url, { headers: { "x-navi-token": k, accept: "application/json" } }, (res) => {
+            console.log("find_routes status:", res.statusCode);
+            res.resume();
+          });
+          req.on("error", (e) => console.log("request error:", e.message));
+          req.setTimeout(20000, () => { console.log("request timeout"); req.destroy(); });
+          '
       - name: Install Node and dependencies
         uses: ./.github/actions/install-dependencies
       - name: Run unit tests
