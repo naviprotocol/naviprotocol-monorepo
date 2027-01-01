@@ -15,6 +15,7 @@
 	},
 	"scripts": {
 		"preinstall": "npx only-allow pnpm",
+		"postinstall": "node scripts/build-info.cjs",
 		"prepare": "husky install config/.husky",
 		"build": "turbo run build",
 		"dev": "turbo run dev",
